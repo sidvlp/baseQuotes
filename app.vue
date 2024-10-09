@@ -44,25 +44,6 @@ async function fetchQuotes(){
 
 }
 
-/* async function submitQuote() {
-  if(newQuote.value.trim() !== ''){
-    const {error} = await supabase
-    .from('quotes')
-    .insert([{content: newQuote.value}])
-
-    if(error){
-      console.error('Fehler beim Hinzufügen des Zitats:', error)
-      console.log(error)
-    }else{
-      await $fetch('http://localhost:3000/api/postQuote', {
-        method: 'POST',
-        body: { message: newQuote.value}
-      });
-      await fetchQuotes();
-      closeModal();
-    }
-  }
-} */
 
 async function submitQuote() {
   if(newQuote.value.trim() !== ''){
@@ -73,7 +54,6 @@ async function submitQuote() {
     if (error) {
       console.error('Fehler beim Hinzufügen des Zitats:', error);
     } else {
-      // Externer API-Aufruf an Express-Server
       await $fetch('http://localhost:3001/postQuote', {
         method: 'POST',
         body: { message: newQuote.value }

@@ -10,7 +10,6 @@ export default defineEventHandler(async (event) => {
     };
   }
 
-  // Hier könntest du die empfangene Nachricht in die Datenbank speichern oder anderweitig verarbeiten
   console.log('Nachricht von API-Gateway empfangen:', body.message);
 
   return {
