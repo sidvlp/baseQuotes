@@ -9,66 +9,21 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
-      countries: {
-        Row: {
-          created_at: string
-          id: number
-          name: string | null
-        }
-        Insert: {
-          created_at?: string
-          id?: number
-          name?: string | null
-        }
-        Update: {
-          created_at?: string
-          id?: number
-          name?: string | null
-        }
-        Relationships: []
-      }
-      images: {
-        Row: {
-          author: string | null
-          created_at: string
-          id: number
-          src: string | null
-          title: string | null
-        }
-        Insert: {
-          author?: string | null
-          created_at?: string
-          id?: number
-          src?: string | null
-          title?: string | null
-        }
-        Update: {
-          author?: string | null
-          created_at?: string
-          id?: number
-          src?: string | null
-          title?: string | null
-        }
-        Relationships: []
-      }
       quotes: {
         Row: {
-          author: string | null
-          content: string | null
           created_at: string
           id: number
+          quote: string | null
         }
         Insert: {
-          author?: string | null
-          content?: string | null
           created_at?: string
           id?: number
+          quote?: string | null
         }
         Update: {
-          author?: string | null
-          content?: string | null
           created_at?: string
           id?: number
+          quote?: string | null
         }
         Relationships: []
       }
@@ -168,4 +123,19 @@ export type Enums<
   ? Database[PublicEnumNameOrOptions["schema"]]["Enums"][EnumName]
   : PublicEnumNameOrOptions extends keyof PublicSchema["Enums"]
     ? PublicSchema["Enums"][PublicEnumNameOrOptions]
+    : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof PublicSchema["CompositeTypes"]
+    | { schema: keyof Database },
+  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+    schema: keyof Database
+  }
+    ? keyof Database[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never = never,
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof Database }
+  ? Database[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof PublicSchema["CompositeTypes"]
+    ? PublicSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
     : never

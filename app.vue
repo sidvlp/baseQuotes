@@ -13,72 +13,45 @@
     </div>
 
     <ul>
-      <li v-for="quote in quotes" :key="quote.id">{{ quote.content }}</li>
+      <li v-for="quote in quotes" :key="quote.id">{{ quote.quote }}</li>
     </ul>
- </div>
+  </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted} from 'vue'
-import { createClient } from '@supabase/supabase-js'
-import type { Database } from './database.types'
-import  { $fetch } from 'ohmyfetch'
 
-const supabase = createClient<Database>(
-  'https://zbymxltswiumzqqzotwz.supabase.co',
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpieW14bHRzd2l1bXpxcXpvdHd6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Mjc3MTA0MTEsImV4cCI6MjA0MzI4NjQxMX0.DXmznTJbau9fhclfqKin4EIWtUyTsA2dkXlTPIPfER8'
-)
+const quotesStore = useQuotesStore();
+const quotes = quotesStore.quotes; 
+const isModalOpen = ref(false);
+const newQuote = ref('');
 
-let quotes = ref<{id: number, content: string | null}[]>([])
-const isModalOpen = ref(false)
-const newQuote = ref('')
-
-async function fetchQuotes(){
-  const { data, error } = await supabase.from('quotes').select('id, content')
-
-  if(error){
-    console.error('Fehler beim Abrufen der Zitate:', error)
-  }else {
-    quotes.value = data || []
-  }
-
-}
 
 
 async function submitQuote() {
-  if(newQuote.value.trim() !== ''){
-    const { error } = await supabase
-      .from('quotes')
-      .insert([{ content: newQuote.value }]);
-
-    if (error) {
-      console.error('Fehler beim Hinzufügen des Zitats:', error);
-    } else {
-      await $fetch('http://localhost:3001/postQuote', {
+  if (newQuote.value.trim() !== '') {
+    try {
+      await $fetch('/api/supabaseService', {
         method: 'POST',
-        body: { message: newQuote.value }
+        body: { quote: newQuote.value }
       });
-      await fetchQuotes();
       closeModal();
+    } catch (error) {
+      console.error('Fehler beim Hinzufügen des Zitats:', error);
     }
   }
 }
 
+const openModal = () => {
+  isModalOpen.value = true;
+};
 
-  const openModal = () => {
-    isModalOpen.value = true
-  }
+const closeModal = () => {
+  isModalOpen.value = false;
+  newQuote.value = '';
+};
 
-  const closeModal = () => {
-    isModalOpen.value = false
-    newQuote.value = ''
-  }
-  
-
-  onMounted(() => {
-    fetchQuotes()
-  })
-
-
-
+onMounted(() => {
+  quotesStore.loadQuotes();
+  quotesStore.subscribeToQuotes(); 
+});
 </script>

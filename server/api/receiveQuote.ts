@@ -1,16 +1,19 @@
-import { defineEventHandler, readBody } from 'h3';
+import { defineEventHandler, readRawBody } from 'h3';
 
 export default defineEventHandler(async (event) => {
-  const body = await readBody(event);
+  const rawBody = await readRawBody(event); 
+  const body = new URLSearchParams(rawBody);
+  const message = body.get('text'); 
 
-  if (!body.message) {
+
+  if (!message) {
     return {
       success: false,
       message: 'Inhalt ist erforderlich'
     };
   }
 
-  console.log('Nachricht von API-Gateway empfangen:', body.message);
+  console.log('Nachricht von API-Gateway empfangen:', message);
 
   return {
     success: true,

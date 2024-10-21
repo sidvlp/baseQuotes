@@ -12,9 +12,10 @@
   "dependencies": {
     "@nuxtjs/supabase": "^1.4.0",
     "dotenv": "^16.4.5",
-    "nuxt": "^3.13.0",
+    "nuxt": "^3.13.2",
     "ohmyfetch": "^0.4.21",
     "vue": "latest",
-    "vue-router": "latest"
+    "vue-router": "latest",
+    "vuex": "^4.0.2"
   }
 }
