@@ -1,4 +1,4 @@
-import { supabase } from '../../composables/database';
+/* import { supabase } from '../../composables/database';
 import type { Database } from '../../database.types';
 import { defineEventHandler, readBody, sendError } from 'h3';
 import { $fetch } from 'ohmyfetch';
@@ -94,3 +94,4 @@ async function sendSlackNotification(quote: string) {
 
 
  
+ */

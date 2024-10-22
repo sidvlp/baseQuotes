@@ -1,15 +1,17 @@
 
-import type { Tables } from '../database.types';
-
-export type Quote = Tables<'quotes'>;
 
 export const useQuotesStore = () => {
   const quotes = useState<Quote[]>('quotes', () => []);
 
   const loadQuotes = async () => {
-    const { data, error } = await supabase.from('quotes').select('*');
-    if (!error) {
+
+    try {
+      const data = await $fetch<Quote[]>('/api/quotes/quotes', {
+        method: 'GET' 
+      });
       quotes.value = data;
+    } catch (error) {
+      console.error('Fehler beim Laden der Zitate:', error);
     }
   };
 

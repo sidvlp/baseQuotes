@@ -17,5 +17,8 @@
     "vue": "latest",
     "vue-router": "latest",
     "vuex": "^4.0.2"
+  },
+  "devDependencies": {
+    "@nuxtjs/tailwindcss": "^6.12.2"
   }
 }
