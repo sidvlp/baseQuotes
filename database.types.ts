@@ -9,21 +9,59 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      comments: {
+        Row: {
+          author: string | null
+          content: string
+          created_at: string
+          id: number
+          quote_id: number
+        }
+        Insert: {
+          author?: string | null
+          content: string
+          created_at?: string
+          id?: number
+          quote_id: number
+        }
+        Update: {
+          author?: string | null
+          content?: string
+          created_at?: string
+          id?: number
+          quote_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comments_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: false
+            referencedRelation: "quotes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       quotes: {
         Row: {
           created_at: string
           id: number
+          likes: number | null
           quote: string | null
+          showComments: boolean | null
         }
         Insert: {
           created_at?: string
           id?: number
+          likes?: number | null
           quote?: string | null
+          showComments?: boolean | null
         }
         Update: {
           created_at?: string
           id?: number
+          likes?: number | null
           quote?: string | null
+          showComments?: boolean | null
         }
         Relationships: []
       }

@@ -2,17 +2,20 @@ import { defineEventHandler, readBody } from 'h3';
 
 interface SlackResponse {
   ok: boolean;
+  ts?: string;
   error?: string;
 }
 
 interface ResponseBody {
   success: boolean;
+  ts?: string;
   message: string;
 }
 
 export default defineEventHandler(async (event): Promise<ResponseBody> => {
   const body = await readBody(event);
 
+  console.log("Body in der API", body);
   if (!body.message) {
     return {
       success: false,
@@ -21,7 +24,7 @@ export default defineEventHandler(async (event): Promise<ResponseBody> => {
   }
 
   try {
-    const response = await fetch('https://slack.com/api/chat.postMessage', {
+    const response = await $fetch<SlackResponse>('https://slack.com/api/chat.postMessage', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -32,19 +35,20 @@ export default defineEventHandler(async (event): Promise<ResponseBody> => {
         text: body.message
       })
     });
-
-    const data: SlackResponse = await response.json();
-    console.log('Slack response:', data);
-
-    if (!data.ok) {
+    const ts = response.ts
+    //const data: SlackResponse = await response.json();
+ //   console.log('Slack response:', response);
+  //  console.log('Slack TS:', ts);
+  /*   if (!data.ok) {
       return {
         success: false,
         message: data.error || 'Unbekannter Fehler bei Slack'
       };
-    }
-
+    } */
+     
     return {
       success: true,
+      ts: response.ts,
       message: 'Nachricht gesendet!'
     };
   } catch (error: any) {
@@ -54,4 +58,4 @@ export default defineEventHandler(async (event): Promise<ResponseBody> => {
     };
   }
 });
-``
+
