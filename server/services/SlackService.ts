@@ -6,12 +6,49 @@ interface SlackResponse {
 
 
 export class SlackService implements MessengerInterface {
-
-    sendComment(comment: Comment): Promise<boolean> {
-        throw new Error("Method not implemented.");
+   async deleteQuote(messageId: string): Promise<boolean> {
+        try {
+            const response = await $fetch<SlackResponse>('http://localhost:3000/api/slack/', {
+                method: 'DELETE',
+                body: { messageId: messageId}
+            });
+    
+                return true;
+           
+        } catch (error) {
+            console.error('Fehler beim Senden an Slack:', error);
+            return false;
+        }
     }
-    sendLike(quoteId: number): Promise<boolean> {
-        throw new Error("Method not implemented.");
+
+   async sendComment(messageId : string,comment: string): Promise<boolean> {
+        try {
+            const response = await $fetch<SlackResponse>('http://localhost:3000/api/slack/comment', {
+                method: 'POST',
+                body: { messageId: messageId, text : comment}
+            });
+    
+                return true;
+           
+        } catch (error) {
+            console.error('Fehler beim Senden an Slack:', error);
+            return false;
+        }
+    }
+    async sendLike(messageId: string): Promise<boolean> {
+        
+        try {
+            const response = await $fetch<SlackResponse>('http://localhost:3000/api/slack/like', {
+                method: 'POST',
+                body: { messageId: messageId}
+            });
+    
+                return true;
+           
+        } catch (error) {
+            console.error('Fehler beim Senden an Slack:', error);
+            return false;
+        }
     }
 
     async sendQuote(quote: Quote): Promise<SlackResponse> {

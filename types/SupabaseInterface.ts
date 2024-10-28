@@ -9,7 +9,11 @@ declare global {
 
         deleteQuote(id: number): Promise<boolean>;
 
-        likeQuote(id: number): Promise<boolean>;
+        likeQuote(id: string): Promise<boolean>;
+
+        getQuoteById(id: number): Promise<Quote | null>;
+
+        getQuoteBySlackId(id: string): Promise<Quote | null>;
 
         //comments
         getCommentsById(id: number): Promise<Comment[] | null>

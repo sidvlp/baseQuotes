@@ -8,6 +8,24 @@ const supabaseClient = createClient(supabaseUrl, supabaseKey);
 
 
 export class SupabaseService implements SupabaseInterface {
+    async getQuoteBySlackId(id: string): Promise<Quote | null> {
+        const { data, error } = await supabaseClient.from('quotes').select().eq('slack_id', id).single()
+        console.log("Slack id in SB", id);
+        if( error){
+            return null;
+        }
+        return data;
+    }
+    
+    
+   async getQuoteById(id: number): Promise<Quote | null> {
+        const { data, error } = await supabaseClient.from('quotes').select().eq('id', id).single()
+      
+        if( error){
+            return null;
+        }
+        return data;
+    }
     
     
     
@@ -24,11 +42,10 @@ export class SupabaseService implements SupabaseInterface {
 
    async saveQuote(quote: Quote): Promise<boolean> {
       // console.log("Zitat im SB Service:", quote);
-       
+       console.log("Slack ID im SB Service", quote.slack_id);
        const { created_at, id, likes, quote: quoteText, showComments, slack_id } = quote;
        const { data, error } = await supabaseClient.from('quotes').insert({
         created_at,
-        id,
         likes,
         quote: quoteText, 
         showComments,
@@ -51,11 +68,12 @@ export class SupabaseService implements SupabaseInterface {
         return true;
     }
 
-    async likeQuote(id: number): Promise<boolean> {
+    async likeQuote(slack_id: string): Promise<boolean> {
+        console.log("ID in Like SB", slack_id);
         const { data, error: fetchError } = await supabaseClient
         .from('quotes')
         .select('likes')
-        .eq('id', id)
+        .eq('slack_id', slack_id)
         .single(); 
 
         if (fetchError) {
@@ -68,7 +86,7 @@ export class SupabaseService implements SupabaseInterface {
         const { error } = await supabaseClient
          .from('quotes')
         .update({ likes: newLikes}) 
-        .eq('id', id);
+        .eq('slack_id', slack_id);
         if ( error) {
             console.error('Error liking the quote:', error);
             return false;
@@ -90,8 +108,8 @@ export class SupabaseService implements SupabaseInterface {
 
     async saveComment(quoteId: number, commentText: string): Promise<boolean> {
         const comment = {
-            quote_id: quoteId,   // Verknüpfe den Kommentar mit der Quote-ID
-            content: commentText, // Der eigentliche Kommentartext
+            quote_id: quoteId,   
+            content: commentText, 
         };
 
         console.log("Fertiger Kommentar", comment);

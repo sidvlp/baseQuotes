@@ -33,7 +33,7 @@
               <img @click="deleteQuote(quote.id)" src="./public/img/delete.png" alt="delete" class="h-6 w-6" />
             </button>
 
-            <button @click="likeQuote(quote.id)">
+            <button @click="likeQuote(quote.slack_id)">
               <img src="./public/img/like.png" alt="like" class="h-6 w-6" />
               <span>{{ quote.likes }}</span>
             </button>
@@ -53,7 +53,7 @@
 
           <div class="mt-4">
             <textarea v-model="newComment[quote.id]" placeholder="Kommentar hinzufügen..." class="w-full border p-2 rounded mb-2"></textarea>
-            <button @click="submitComment(quote.id)" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Kommentar hinzufügen</button>
+            <button @click="submitComment(quote.id, quote.slack_id)" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Kommentar hinzufügen</button>
           </div>
         </div>
       </li>
@@ -105,12 +105,12 @@ const selectQuote = (quote: Quote) => {
 async function submitQuote() {
   if (newQuote.value.trim() !== '') {
     const quote: Quote = {
-            created_at: new Date().toISOString(), // Erstelle einen Zeitstempel
-            id: Date.now(), // Beispiel-ID, die du nach Bedarf generieren kannst
-            likes: 0, // Initialwert für likes
+            created_at: new Date().toISOString(), 
+            id: Date.now(), 
+            likes: 0, 
             quote: newQuote.value, 
-            showComments: false, // oder true, je nach Bedarf
-            slack_id: null
+            showComments: false, 
+            slack_id: ""
         };
         console.log("Zitat nach erstelleung:", quote);
     try {
@@ -125,15 +125,15 @@ async function submitQuote() {
   }
 }
 
-async function submitComment(quoteId: number) {
+async function submitComment(quoteId: number, slack_id : string) {
   const comment = newComment.value[quoteId]?.trim();
 
   console.log('Neuer Kommentar:', comment);
   if (comment) {
     try {
-      await $fetch(`/api/comments/${quoteId}`, {
+      await $fetch('/api/comments/', {
         method: 'POST',
-        body: { comment: comment }
+        body: { comment: comment, slackId : slack_id }
       });
 
       newComment.value[quoteId] = '';
@@ -152,10 +152,11 @@ const closeModal = () => {
   newQuote.value = '';
 };
 
-async function likeQuote(id: number) {
+async function likeQuote(slack_id: string) {
   try {
-    await $fetch(`/api/quotes/${id}`, { 
-      method: 'PUT'
+    await $fetch('/api/quotes/', { 
+      method: 'PUT',
+      body: { slackId: slack_id}
     });
   } catch (error) {
     console.error('Fehler beim Liken des Zitats:', error);

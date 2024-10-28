@@ -4,9 +4,11 @@ declare global {
     interface MessengerInterface {
         sendQuote(quote: Quote): Promise<{ ok: boolean; ts?: string }>;
 
-        sendComment(comment: Comment): Promise<boolean>;
+        sendComment(messageId : string,comment: string): Promise<boolean>;
 
-        sendLike(quoteId: number): Promise<boolean>;
+        sendLike(messageId: string): Promise<boolean>;
+
+        deleteQuote(messageId: string): Promise<boolean>;
 
     }
 }

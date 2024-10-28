@@ -32,7 +32,7 @@ export default defineEventHandler(async (event): Promise<ResponseBody> => {
       },
       body: JSON.stringify({
         channel: process.env.SLACK_CHANNEL,
-        text: body.message
+        text: body.message.quote
       })
     });
     const ts = response.ts
