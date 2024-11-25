@@ -5,12 +5,11 @@ const controller: QuoteController = new QuoteController();
 export default defineEventHandler(async event => {
     const body = await readBody(event);
     const quote: Quote = {
-        created_at: body.created_at, // Stelle sicher, dass der Body diese Felder hat
+        created_at: body.created_at, 
         id: body.id,
         likes: body.likes,
         quote: body.quote,
-        showComments: body.showComments,
-        slack_id: body.slack_id || null // Initialisiere auf null, falls nicht vorhanden
+        showComments: body.showComments
     };
     console.log("Quote in der APi", quote);
    //const quote = body.quote || (body.message && body.message.quote);

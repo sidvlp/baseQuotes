@@ -7,9 +7,9 @@ declare global {
 
         saveQuote(quote: Quote): Promise<boolean>;
 
-        deleteQuote(id: number): Promise<boolean>;
+        deleteQuote(id: string): Promise<boolean>;
 
-        likeQuote(id: string): Promise<boolean>;
+        likeQuote(quoteId: number): Promise<boolean>;
 
         getQuoteById(id: number): Promise<Quote | null>;
 
@@ -19,5 +19,7 @@ declare global {
         getCommentsById(id: number): Promise<Comment[] | null>
 
         saveComment(quiteId: number, comment: string): Promise<boolean>;
+
+        getQutoteOfTheMonth(): Promise<Quote[] | null>;
     }
 }

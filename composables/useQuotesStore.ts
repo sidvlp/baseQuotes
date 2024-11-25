@@ -11,6 +11,7 @@ export const useQuotesStore = () => {
         method: 'GET'
       });
       quotes.value = data;
+      console.log("Zitate aus DB", data);
     } catch (error) {
       console.error('Fehler beim Laden der Zitate:', error);
     }

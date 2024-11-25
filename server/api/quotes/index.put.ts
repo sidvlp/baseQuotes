@@ -5,10 +5,10 @@ const controller: QuoteController = new QuoteController();
 export default defineEventHandler(async event => {
     const body = await readBody(event);
     console.log("Payload received:", body); 
-    const { slackId } = body;
-    console.log("Id in like api:", slackId);
+    const { quoteId, fromSlack } = body;
+    console.log("Id in like api:", body);
  
-    return await controller.likeQuote(slackId);
+    return await controller.likeQuote(quoteId, fromSlack);
 })
 
 

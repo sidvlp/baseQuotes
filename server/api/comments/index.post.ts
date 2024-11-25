@@ -7,7 +7,7 @@ export default defineEventHandler(async event => {
 
     const body = await readBody(event);
     console.log('Body', body);
-    const { comment, slackId } = body;
+    const { comment, quoteId, fromSlack } = body;
 
-    return await controller.saveComment(slackId,comment);
+    return await controller.saveComment(quoteId,comment, fromSlack);
 })

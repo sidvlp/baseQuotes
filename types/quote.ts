@@ -7,7 +7,7 @@ declare global{
         likes: number | null
         quote: string | null
         showComments: boolean | null
-        slack_id: string 
+       // commentCount: number | null
     }
 
     interface Comment{
