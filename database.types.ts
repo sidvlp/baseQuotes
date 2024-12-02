@@ -47,21 +47,24 @@ export type Database = {
           id: number
           likes: number | null
           quote: string | null
-          showComments: boolean | null
+          tags: string[] | null
+          user_uid: string | null
         }
         Insert: {
           created_at?: string
           id?: number
           likes?: number | null
           quote?: string | null
-          showComments?: boolean | null
+          tags?: string[] | null
+          user_uid?: string | null
         }
         Update: {
           created_at?: string
           id?: number
           likes?: number | null
           quote?: string | null
-          showComments?: boolean | null
+          tags?: string[] | null
+          user_uid?: string | null
         }
         Relationships: []
       }

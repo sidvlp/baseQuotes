@@ -18,22 +18,35 @@
 
     <div class="menu w-full lg:block flex-grow lg:flex lg:items-center lg:w-auto lg:px-3 px-8">
       <div class="text-md font-bold text-blue-700 lg:flex-grow">
-        <NuxtLink to="/allQuotes" class="block mt-4 lg:inline-block lg:mt-0 hover:text-white px-4 py-2 rounded hover:bg-blue-700 mr-2">
+        <NuxtLink
+          to="/allQuotes"
+          :class="['block mt-4 lg:inline-block lg:mt-0 px-4 py-2 rounded mr-2', isActive('/allQuotes') ? 'bg-blue-700 text-white' : 'hover:bg-blue-700 hover:text-white']"
+        >
           Zitatesammlung
         </NuxtLink>
-        <NuxtLink to="/month" class="block mt-4 lg:inline-block lg:mt-0 hover:text-white px-4 py-2 rounded hover:bg-blue-700 mr-2">
+        <NuxtLink
+          to="/month"
+          :class="['block mt-4 lg:inline-block lg:mt-0 px-4 py-2 rounded mr-2', isActive('/month') ? 'bg-blue-700 text-white' : 'hover:bg-blue-700 hover:text-white']"
+        >
           Zitat des Monats
         </NuxtLink>
-   
       </div>
 
       <div class="mt-4 lg:mt-0">
-        <button @click="openModal" class="block text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
-          Zitat anlegen
-        </button>
-      </div>
+  <button
+    @click="navigateToCreateQuote"
+    :class="[
+      'block text-white font-medium rounded-lg text-sm px-5 py-2.5 text-center',
+      route.path === '/createQuote'
+        ? 'bg-blue-800'
+        : 'bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800'
+    ]"
+  >
+    Zitat anlegen
+  </button>
+</div>
 
-      <!-- Profil-Icon mit Dropdown-Menü -->
+
       <div class="relative ml-4">
         <button @click="toggleDropdown" class="flex items-center text-gray-800">
           <img src="../public/img/profile.png" alt="Profile" class="w-8 h-8 rounded-full" />
@@ -41,12 +54,18 @@
         <div v-if="isDropdownOpen" class="absolute right-0 mt-2 w-48 bg-white shadow-lg rounded-lg">
           <ul class="py-2">
             <li>
-              <NuxtLink to="/profile" class="block px-4 py-2 text-gray-800 hover:bg-blue-700 hover:text-white">
+              <NuxtLink
+                to="/profile"
+                :class="['block px-4 py-2 text-gray-800 hover:bg-blue-700 hover:text-white', isActive('/profile') ? 'bg-blue-700 text-white' : '']"
+              >
                 Mein Profil
               </NuxtLink>
             </li>
             <li>
-              <NuxtLink to="/settings" class="block px-4 py-2 text-gray-800 hover:bg-blue-700 hover:text-white">
+              <NuxtLink
+                to="/settings"
+                :class="['block px-4 py-2 text-gray-800 hover:bg-blue-700 hover:text-white', isActive('/settings') ? 'bg-blue-700 text-white' : '']"
+              >
                 Einstellungen
               </NuxtLink>
             </li>
@@ -66,16 +85,20 @@
 
 <script setup>
 import { ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import CreateQuote from '~/components/CreateQuote.vue';
 import { useAuth } from '~/composables/useAuth';
 
-const { signOut } = useAuth(); 
+const router = useRouter();
+const route = useRoute();
+
+const { signOut } = useAuth();
 
 const isModalOpen = ref(false);
-const isDropdownOpen = ref(false); 
+const isDropdownOpen = ref(false);
 
-const openModal = () => {
-  isModalOpen.value = true;
+const navigateToCreateQuote = () => {
+  router.push('/createQuote');
 };
 
 const closeModal = () => {
@@ -83,15 +106,19 @@ const closeModal = () => {
 };
 
 const toggleDropdown = () => {
-  isDropdownOpen.value = !isDropdownOpen.value; 
+  isDropdownOpen.value = !isDropdownOpen.value;
 };
 
 const logout = async () => {
   try {
-    await signOut(); 
-    useRouter().push('/login'); 
+    await signOut();
+    router.push('/login');
   } catch (error) {
     console.error('Fehler beim Abmelden:', error);
   }
+};
+
+const isActive = (path) => {
+  return route.path === path;
 };
 </script>

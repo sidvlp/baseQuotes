@@ -55,14 +55,16 @@ export class SlackService implements MessengerInterface {
         console.log("Zitat im Slack Service", quote);
         
         try {
-            const response = await $fetch<SlackResponse>('http://localhost:3000/api/postQuote', {
+            const response = await $fetch<SlackResponse>('http://localhost:3001/postQuote', {
                 method: 'POST',
-                body: { message: quote }  
+                body: JSON.stringify({ message: quote.quote }), 
+                headers: {
+                    'Content-Type': 'application/json' 
+                }
             });
-    
+        
             console.log('Slack response!!!:', response);
-                return response;
-           
+            return response;
         } catch (error) {
             console.error('Fehler beim Senden an Slack:', error);
             return {
@@ -71,6 +73,7 @@ export class SlackService implements MessengerInterface {
             };
         }
     }
+    
     
     
     

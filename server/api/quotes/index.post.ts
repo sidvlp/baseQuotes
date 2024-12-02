@@ -5,11 +5,12 @@ const controller: QuoteController = new QuoteController();
 export default defineEventHandler(async event => {
     const body = await readBody(event);
     const quote: Quote = {
-        created_at: body.created_at, 
-        id: body.id,
-        likes: body.likes,
-        quote: body.quote,
-        showComments: body.showComments
+        created_at: body.created_at,
+    id: body.id,
+    likes: body.likes,
+    quote: body.quote,
+    tags: body.tags,
+    user_uid: body.user_uid
     };
     console.log("Quote in der APi", quote);
    //const quote = body.quote || (body.message && body.message.quote);
@@ -20,21 +21,3 @@ export default defineEventHandler(async event => {
 
 
 
-async function sendSlackNotification(quote: Quote) {
- /*    if (!quote || quote.trim() === '') {
-        console.error('Fehler: Zitat ist leer oder ungültig.');
-        return { success: false, message: 'Inhalt ist erforderlich' };
-    } */
-
-    try {
-        const response = await $fetch('http://localhost:3000/api/postQuote', {
-            method: 'POST',
-            body: { message: quote }  
-        });
-        console.log('Slack response:', response);
-        return response;
-    } catch (error) {
-        console.error('Error sending to Slack:', error);
-        return { success: false, message: 'Fehler beim Senden an Slack' };
-    }
-}

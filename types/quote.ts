@@ -1,4 +1,4 @@
-export {};
+/* export {};
 
 declare global{
     interface Quote{
@@ -23,3 +23,4 @@ declare global{
      }
 }
 
+ */

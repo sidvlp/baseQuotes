@@ -21,6 +21,8 @@ export class SupabaseService implements SupabaseInterface {
             throw new Error(error.message)
         }
 
+        console.log('Monat:', data);
+
         return data ;
      }
 
@@ -49,9 +51,14 @@ export class SupabaseService implements SupabaseInterface {
     
     
     
-    //Table: quotes
     async getAllQuotes(): Promise<Quote[] | null> {
-        const { data, error } = await supabaseClient.from('quotes').select()
+
+        let sortOrder = 'asc';
+
+        const { data, error} = await supabaseClient.from('quotes').select(`*, comments(*)`).order('created_at', { ascending: sortOrder === 'desc'});
+
+        
+       // console.log("Zitate cross:", data);
 
         if (error) {
             return null;
@@ -60,15 +67,21 @@ export class SupabaseService implements SupabaseInterface {
         return data;
     }
 
+
+
    async saveQuote(quote: Quote): Promise<boolean> {
-      // console.log("Zitat im SB Service:", quote);
-      // console.log("Slack ID im SB Service", quote.slack_id);
-       const { created_at, id, likes, quote: quoteText, showComments } = quote;
+        //ToDo: Slack User authentifizieren: User-Id mit Slack-Id mappen
+   
+       const { user_uid, quote: quoteText, tags } = quote;
+
+       console.log("Quote im SB-Service:", quote);
+
        const { data, error } = await supabaseClient.from('quotes').insert({
-        likes,
         quote: quoteText, 
-        showComments
+        user_uid,
+        tags
     });
+    console.log(data);
         if (error) {
             return false;
         }

@@ -1,6 +1,5 @@
 // ~/composables/useAuth.ts
 import { useState } from '#app';
-import { authService } from '~/services/authService'; // authService importieren
 import type { User } from '@supabase/supabase-js'; // Typen importieren
 import { ref } from 'vue';
 

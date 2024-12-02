@@ -2,6 +2,6 @@
 import { Tables } from '~/database.types';
 
 declare global {
-/*     type Quote = Tables<'quotes'> & {comments?: Comment[]};
-    type Comment = Tables<'comments'>; */
+    type Quote = Tables<'quotes'>;
+    type Comment = Tables<'comments'>;
 }

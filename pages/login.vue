@@ -80,3 +80,43 @@ onMounted(async () => {
   console.log("User", user);
 });
 </script>
+
+<!-- 
+  <template>
+  <div>
+    <h1>Login</h1>
+    <button @click="redirectToOkta">Login mit Okta</button>
+  </div>
+</template>
+
+<script setup>
+const redirectToOkta = () => {
+  const clientId = '0oalho257cpLkZLvq5d7'; // Deine Okta Client ID
+const redirectUri = 'http://localhost:3000/callback'; // Deine Redirect URI
+const scope = 'openid profile email address'; // Die gewünschten Scopes
+const state = Math.random().toString(36).substring(2); // Zufälliger State-Wert
+
+// Baue die Auth-URL ohne Zeilenumbrüche und mit URL-Encoding
+const authUrl = `https://dev-34157517.okta.com/oauth2/v1/authorize?` +
+                `client_id=${clientId}&` +
+                `redirect_uri=${encodeURIComponent(redirectUri)}&` +
+                `scope=${encodeURIComponent(scope)}&` +
+                `response_type=code&` +
+                `state=${state}`;
+
+console.log('Redirecting to:', authUrl);
+
+  window.location.href = authUrl;
+};
+
+
+</script> -->
+<!-- /* https://dev-34157517.okta.com/oauth2/v1/authorize?
+client_id=0oalho257cpLkZLvq5d7
+&redirect_uri=https://openidconnect.net/callback
+&scope=openid profile email address
+&response_type=code
+&state=9471b0c6ce247af0ff5d2a9bdd8b19f9e77a0067 
+
+
+</script>  -->
