@@ -36,11 +36,11 @@
 import { onMounted, ref } from 'vue';
 import { useAuth } from '~/composables/useAuth';
 
-const { user } = useAuth();
+//const { user } = useAuth();
 
 onMounted(async () => {
   
-  console.log("User", user);
+ // console.log("User", user);
 });
 
 </script>

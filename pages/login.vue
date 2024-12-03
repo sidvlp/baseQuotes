@@ -1,4 +1,4 @@
-<template>
+<!-- <template>
   <section class="bg-gray-50 dark:bg-gray-900">
     <div class="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
       <a href="#" class="flex items-center mb-6 text-2xl font-semibold text-gray-900 dark:text-white">
@@ -49,9 +49,9 @@
       </div>
     </div>
   </section>
-</template>
+</template> -->
 
-<script setup lang="ts">
+<!-- <script setup lang="ts">
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuth } from '~/composables/useAuth'; // Importiere useAuth
@@ -79,9 +79,9 @@ onMounted(async () => {
   
   console.log("User", user);
 });
-</script>
+</script> -->
 
-<!-- 
+
   <template>
   <div>
     <h1>Login</h1>
@@ -91,16 +91,15 @@ onMounted(async () => {
 
 <script setup>
 const redirectToOkta = () => {
-  const clientId = '0oalho257cpLkZLvq5d7'; // Deine Okta Client ID
-const redirectUri = 'http://localhost:3000/callback'; // Deine Redirect URI
-const scope = 'openid profile email address'; // Die gewünschten Scopes
-const state = Math.random().toString(36).substring(2); // Zufälliger State-Wert
+  const clientId = '0oalho257cpLkZLvq5d7'; 
+const redirectUri = 'http://localhost:3000/api/auth/callback'; 
+const scope = 'openid email address'; 
+const state = Math.random().toString(36).substring(2); 
 
-// Baue die Auth-URL ohne Zeilenumbrüche und mit URL-Encoding
-const authUrl = `https://dev-34157517.okta.com/oauth2/v1/authorize?` +
+const authUrl = `https://dev-34157517.okta.com/oauth2/default/v1/authorize?` +
                 `client_id=${clientId}&` +
-                `redirect_uri=${encodeURIComponent(redirectUri)}&` +
-                `scope=${encodeURIComponent(scope)}&` +
+                `redirect_uri=${redirectUri}&` +
+                `scope=${scope}&` +
                 `response_type=code&` +
                 `state=${state}`;
 
@@ -110,7 +109,7 @@ console.log('Redirecting to:', authUrl);
 };
 
 
-</script> -->
+</script> 
 <!-- /* https://dev-34157517.okta.com/oauth2/v1/authorize?
 client_id=0oalho257cpLkZLvq5d7
 &redirect_uri=https://openidconnect.net/callback

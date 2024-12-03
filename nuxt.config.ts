@@ -4,12 +4,12 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: ['@nuxtjs/supabase', '@nuxtjs/tailwindcss'],
   supabase: {
-    redirect: true
+    redirect: false
   }, 
   runtimeConfig: {
     runtimeConfig: {
       public: {
-        apiBase: 'https://localhost:4000',
+        apiBase: 'https://localhost:8080',
       }
     }
   }

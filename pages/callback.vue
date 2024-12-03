@@ -12,23 +12,15 @@
   </template>
   
   <script setup>
-  // Zugriff auf die Query-Parameter
   const route = useRoute();
   
   const code = route.query.code;
   const state = route.query.state;
   
+  console.log(this.$route.query.code);
  
-  if (code && state) {
 
-    fetchAccessToken(code, state);
-  }
   </script>
   
-  <style scoped>
-  /* Hier kannst du optional dein Styling hinzufügen */
-  h1 {
-    color: green;
-  }
-  </style>
+
   
