@@ -5,7 +5,7 @@ declare global {
         //quotes
         getAllQuotes(): Promise<Quote[] | null>;
 
-        saveQuote(quote: Quote): Promise<boolean>;
+        saveQuote(quoteData: QuoteData): Promise<boolean>;
 
         deleteQuote(id: string): Promise<boolean>;
 
@@ -15,11 +15,16 @@ declare global {
 
         getQuoteBySlackId(id: string): Promise<Quote | null>;
 
+        getUserQuotes(userId : number): Promise<Quote[] | null> 
+
         //comments
         getCommentsById(id: number): Promise<Comment[] | null>
 
         saveComment(quiteId: number, comment: string): Promise<boolean>;
 
         getQutoteOfTheMonth(): Promise<Quote[] | null>;
+
+        //user
+        getUser(email: string, vorname : string, nachname : string): Promise<User | null>;
     }
 }

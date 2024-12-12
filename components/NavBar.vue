@@ -87,12 +87,12 @@
 import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import CreateQuote from '~/components/CreateQuote.vue';
-import { useAuth } from '~/composables/useAuth';
+
 
 const router = useRouter();
 const route = useRoute();
 
-const { signOut } = useAuth();
+
 
 const isModalOpen = ref(false);
 const isDropdownOpen = ref(false);
@@ -111,7 +111,7 @@ const toggleDropdown = () => {
 
 const logout = async () => {
   try {
-    await signOut();
+
     router.push('/login');
   } catch (error) {
     console.error('Fehler beim Abmelden:', error);

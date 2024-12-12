@@ -10,9 +10,6 @@
   
   <script setup>
 
-
-
-  
   const route = useRoute();
   const isLoginPage = ref(route.name === 'login'); 
   

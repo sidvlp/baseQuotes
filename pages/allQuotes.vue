@@ -89,7 +89,7 @@
             />
             <div>
               <h5 class="text-xl font-medium text-gray-900 dark:text-white">
-                {{ quote.author || 'Name Placeholder' }}
+                {{ quote.users?.vorname|| 'Name Placeholder' }}
               </h5>
               <span class="text-sm text-gray-500 dark:text-gray-400">
                 {{ new Date(quote.created_at).toLocaleString('de-DE', {

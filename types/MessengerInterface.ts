@@ -2,7 +2,7 @@ export {};
 
 declare global {
     interface MessengerInterface {
-        sendQuote(quote: Quote): Promise<{ ok: boolean; ts?: string }>;
+        sendQuote(quoteData: QuoteData): Promise<{ ok: boolean; ts?: string }>;
 
         sendComment(messageId : string,comment: string): Promise<boolean>;
 

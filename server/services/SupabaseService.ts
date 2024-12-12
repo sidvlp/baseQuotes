@@ -9,6 +9,24 @@ const supabaseClient = createClient(supabaseUrl, supabaseKey);
 
 
 export class SupabaseService implements SupabaseInterface {
+  
+  
+    async getUser(email: string, vorname: string, nachname : string): Promise<User | null> {
+        const {data, error} = await supabase.from('users').select().eq('email', email).single();
+     
+        if(error){
+            console.log("Fehler beim fetchen des Nutzers");
+            const {data, error} = await supabase.from('users').insert({email : email, vorname : vorname, nachname: nachname});
+            if(error){
+                console.log("Fehler beim Erstellen des Nutzers:")
+                return null;
+            }
+            console.log("User angelegt");
+            return data;
+        }
+        console.log("User gefetcht");
+        return data;
+    }
 
   async getQutoteOfTheMonth(): Promise<Quote[] | null> {
         const { data, error } = await supabase
@@ -25,7 +43,6 @@ export class SupabaseService implements SupabaseInterface {
 
         return data ;
      }
-
 
 
 
@@ -55,10 +72,26 @@ export class SupabaseService implements SupabaseInterface {
 
         let sortOrder = 'asc';
 
-        const { data, error} = await supabaseClient.from('quotes').select(`*, comments(*)`).order('created_at', { ascending: sortOrder === 'desc'});
+        const { data, error} = await supabaseClient.from('quotes').select(`*, comments(*), users(*)`).order('created_at', { ascending: sortOrder === 'desc'});
 
         
-       // console.log("Zitate cross:", data);
+       console.log("Zitate cross:", data);
+
+        if (error) {
+            return null;
+        }
+
+        return data;
+    }
+
+    async getUserQuotes(userId : number): Promise<Quote[] | null> {
+      //  console.log("UserId in SB Service:", userId);
+        
+
+        const { data, error} = await supabaseClient.from('quotes').select('*').eq('userId', userId);
+
+        
+      // console.log("Zitate by ID:", data);
 
         if (error) {
             return null;
@@ -69,20 +102,17 @@ export class SupabaseService implements SupabaseInterface {
 
 
 
-   async saveQuote(quote: Quote): Promise<boolean> {
+   async saveQuote(quoteData: QuoteData): Promise<boolean> {
         //ToDo: Slack User authentifizieren: User-Id mit Slack-Id mappen
-   
-       const { user_uid, quote: quoteText, tags } = quote;
+       console.log("Quote im SB-Service:", quoteData);
 
-       console.log("Quote im SB-Service:", quote);
-
-       const { data, error } = await supabaseClient.from('quotes').insert({
-        quote: quoteText, 
-        user_uid,
-        tags
+       const { error } = await supabaseClient.from('quotes').insert({
+        quote: quoteData.quote, 
+        tags: quoteData.tags,
+        userId: quoteData.userId
     });
-    console.log(data);
         if (error) {
+            console.log("Error beim Speichern des Zitats in SB:", error);
             return false;
         }
         return true;

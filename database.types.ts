@@ -48,7 +48,7 @@ export type Database = {
           likes: number | null
           quote: string | null
           tags: string[] | null
-          user_uid: string | null
+          userId: number | null
         }
         Insert: {
           created_at?: string
@@ -56,7 +56,7 @@ export type Database = {
           likes?: number | null
           quote?: string | null
           tags?: string[] | null
-          user_uid?: string | null
+          userId?: number | null
         }
         Update: {
           created_at?: string
@@ -64,7 +64,42 @@ export type Database = {
           likes?: number | null
           quote?: string | null
           tags?: string[] | null
-          user_uid?: string | null
+          userId?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quotes_user_id_fkey"
+            columns: ["userId"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      users: {
+        Row: {
+          created_at: string
+          email: string | null
+          id: number
+          nachname: string | null
+          quote_ids: number[] | null
+          vorname: string | null
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          id?: number
+          nachname?: string | null
+          quote_ids?: number[] | null
+          vorname?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          id?: number
+          nachname?: string | null
+          quote_ids?: number[] | null
+          vorname?: string | null
         }
         Relationships: []
       }

@@ -96,9 +96,7 @@
   
   <script setup lang="ts">
   import { ref } from 'vue';
-  import { useAuth } from '~/composables/useAuth';
-  
-  const { user } = useAuth();
+  const userStore = useUserStore()
   const quotesStore = useQuotesStore();
   
   const quoteText = ref('');
@@ -125,10 +123,8 @@
   
     if (quoteText.value.trim() !== '') {
       const quote = {
-        likes: 0,
+        userId: userStore.user?.id,
         quote: quoteText.value,
-        showComments: false,
-        user_uid: user?.value?.id,
         tags: selectedTags.value, 
       };
   
@@ -167,7 +163,6 @@
   </script>
   
   <style scoped>
-  /* Optional: additional custom styling */
   body {
     font-family: 'Arial', sans-serif;
   }

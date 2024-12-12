@@ -23,15 +23,19 @@ export class QuoteController {
         return await database.getAllQuotes();
     }
 
-    async saveQuote(quote: Quote): Promise<boolean> {
-     //   console.log("Quote im Controller", quote);
+    async getUserQuotes(userId : number): Promise<Quote[] | null> {
+      return await database.getUserQuotes(userId);
+    }
 
-       const response = await client.sendQuote(quote);
+    async saveQuote(quoteData: QuoteData): Promise<boolean> {
+        console.log("Quote im Controller", quoteData);
+
+       const response = await client.sendQuote(quoteData);
       // console.log("Response im COntroller", response);
-       const slack_ts = response.ts ?? "";
+      
        //quote.slack_id = slack_ts;
     //  console.log("Quote - Slack Id", quote.slack_id);
-        return await database.saveQuote(quote);
+        return await database.saveQuote(quoteData);
     }
 
     async deleteQuote(slack_id: string, fromSlack : boolean): Promise<boolean>{
@@ -68,6 +72,9 @@ export class QuoteController {
         
     }
 
+    async getUser(email: string, vorname : string, nachname : string): Promise<User | null>{
+      return await database.getUser(email, vorname, nachname);
+    }
 
 }
 

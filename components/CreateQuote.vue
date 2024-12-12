@@ -34,7 +34,7 @@
         </div>
       </div>
   
-      <!-- Bestätigungsmodal -->
+  
       <div v-if="isConfirmationModalOpen" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
         <div class="bg-white rounded-lg p-6 w-80">
           <h3 class="text-lg font-semibold mb-4">Zitat posten?</h3>
@@ -131,11 +131,9 @@ const confirmPost = async () => {
 
   if (quoteText.value.trim() !== '') {
     const quote = {
-      likes: 0,
       quote: quoteText.value,
-      showComments: false,
-      slack_id: '',
-      tags: selectedTags.value, // Hier fügst du die Tags hinzu
+      tags: selectedTags.value, 
+      
     };
 
     console.log("Zitat nach Erstellung:", quote);

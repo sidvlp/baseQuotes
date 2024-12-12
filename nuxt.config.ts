@@ -1,16 +1,11 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+
 export default defineNuxtConfig({
   compatibilityDate: '2024-04-03',
   devtools: { enabled: true },
-  modules: ['@nuxtjs/supabase', '@nuxtjs/tailwindcss'],
+  modules: ['@nuxtjs/supabase', '@nuxtjs/tailwindcss', '@pinia/nuxt', 'pinia-plugin-persistedstate/nuxt'],
+  
   supabase: {
     redirect: false
   }, 
-  runtimeConfig: {
-    runtimeConfig: {
-      public: {
-        apiBase: 'https://localhost:8080',
-      }
-    }
-  }
 })
