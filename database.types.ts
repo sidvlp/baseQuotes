@@ -11,27 +11,34 @@ export type Database = {
     Tables: {
       comments: {
         Row: {
-          author: string | null
+          author: number | null
           content: string
           created_at: string
           id: number
           quote_id: number
         }
         Insert: {
-          author?: string | null
+          author?: number | null
           content: string
           created_at?: string
           id?: number
           quote_id: number
         }
         Update: {
-          author?: string | null
+          author?: number | null
           content?: string
           created_at?: string
           id?: number
           quote_id?: number
         }
         Relationships: [
+          {
+            foreignKeyName: "comments_author_fkey"
+            columns: ["author"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "comments_quote_id_fkey"
             columns: ["quote_id"]
@@ -43,6 +50,7 @@ export type Database = {
       }
       quotes: {
         Row: {
+          [x: string]: any
           created_at: string
           id: number
           likes: number | null
@@ -82,7 +90,6 @@ export type Database = {
           email: string | null
           id: number
           nachname: string | null
-          quote_ids: number[] | null
           vorname: string | null
         }
         Insert: {
@@ -90,7 +97,6 @@ export type Database = {
           email?: string | null
           id?: number
           nachname?: string | null
-          quote_ids?: number[] | null
           vorname?: string | null
         }
         Update: {
@@ -98,7 +104,6 @@ export type Database = {
           email?: string | null
           id?: number
           nachname?: string | null
-          quote_ids?: number[] | null
           vorname?: string | null
         }
         Relationships: []

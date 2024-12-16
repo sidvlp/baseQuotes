@@ -63,7 +63,7 @@ export class QuoteController {
         return await database.getCommentsById(id);
     }
 
-    async saveComment(quoteId: number, comment: string, fromSlack: boolean): Promise<boolean>{
+    async saveComment(quoteId: number, comment: string, userId: boolean): Promise<boolean>{
       //  console.log('Kommentar im Controller:', comment);
     //  const quote = await database.getQuoteBySlackId(slack_id);
       //  console.log("Quote by id", quote);
@@ -73,7 +73,12 @@ export class QuoteController {
     }
 
     async getUser(email: string, vorname : string, nachname : string): Promise<User | null>{
+      console.log("Test");
       return await database.getUser(email, vorname, nachname);
+    }
+
+    async getUserById(id: string): Promise<User |null>{
+      return await database.getUserById(id);
     }
 
 }

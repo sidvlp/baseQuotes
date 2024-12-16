@@ -12,7 +12,7 @@ declare global {
         nachname : string
     }
 
-    type QuoteInfo = {
+    type QuoteData = {
         userId: number | undefined,
         quote: string,
         tags: string[]

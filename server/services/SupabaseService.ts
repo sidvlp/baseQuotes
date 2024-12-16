@@ -9,6 +9,10 @@ const supabaseClient = createClient(supabaseUrl, supabaseKey);
 
 
 export class SupabaseService implements SupabaseInterface {
+  async getUserById(id: string): Promise<User | null> {
+        const {data, error} = await supabase.from('users').select().eq('id', id).single();
+        return data;
+    }
   
   
     async getUser(email: string, vorname: string, nachname : string): Promise<User | null> {
@@ -16,22 +20,23 @@ export class SupabaseService implements SupabaseInterface {
      
         if(error){
             console.log("Fehler beim fetchen des Nutzers");
-            const {data, error} = await supabase.from('users').insert({email : email, vorname : vorname, nachname: nachname});
+            const {error} = await supabase.from('users').insert({email : email, vorname : vorname, nachname: nachname});
+            const {data} = await supabase.from('users').select().eq('email', email).single();
             if(error){
                 console.log("Fehler beim Erstellen des Nutzers:")
                 return null;
             }
-            console.log("User angelegt");
+           console.log("User angelegt", data);
             return data;
         }
-        console.log("User gefetcht");
+       console.log("User gefetcht", data);
         return data;
     }
 
   async getQutoteOfTheMonth(): Promise<Quote[] | null> {
         const { data, error } = await supabase
         .from('quotes')
-        .select('*')
+        .select(`*, comments(*), users(*)`)
         .order('likes', { ascending: false})
         .limit(1)
 
@@ -72,8 +77,11 @@ export class SupabaseService implements SupabaseInterface {
 
         let sortOrder = 'asc';
 
-        const { data, error} = await supabaseClient.from('quotes').select(`*, comments(*), users(*)`).order('created_at', { ascending: sortOrder === 'desc'});
-
+        const { data, error } = await supabaseClient
+        .from('quotes')
+        .select('*, comments(*, users(*)), users(*)')  // Join auf users für sowohl quotes als auch comments
+        .order('created_at', { ascending: sortOrder === 'desc' });
+      
         
        console.log("Zitate cross:", data);
 

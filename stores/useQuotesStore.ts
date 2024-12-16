@@ -2,6 +2,7 @@
 
 export const useQuotesStore = () => {
   const quotes = useState<Quote[]>();
+  const quoteOfTheMonth = useState<Quote[]>();
   const comments = useState<Comment[]>();
 
   const loadQuotes = async () => {
@@ -12,6 +13,22 @@ export const useQuotesStore = () => {
       });
       quotes.value = data;
       console.log("Zitate aus DB", data);
+    } catch (error) {
+      console.error('Fehler beim Laden der Zitate:', error);
+    }
+
+    
+  };
+
+  const getQuoteOfTheMonth = async () => {
+
+    try {
+      const data = await $fetch<Quote[]>('/api/quotes/month', {
+        method: 'GET'
+      });
+      quoteOfTheMonth.value = data;
+    //  const user = data[0].users;
+      console.log("QOTM:", quoteOfTheMonth.value[0]);
     } catch (error) {
       console.error('Fehler beim Laden der Zitate:', error);
     }
@@ -75,6 +92,8 @@ export const useQuotesStore = () => {
     subscribeToQuotes,
     loadComments,
     subscribeToComments,
+    getQuoteOfTheMonth,
+    quoteOfTheMonth,
     comments
   };
 };

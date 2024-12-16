@@ -89,7 +89,7 @@
             />
             <div>
               <h5 class="text-xl font-medium text-gray-900 dark:text-white">
-                {{ quote.users?.vorname|| 'Name Placeholder' }}
+                {{ `${quote.users?.vorname} ${quote.users?.nachname}` || 'Name Placeholder' }}
               </h5>
               <span class="text-sm text-gray-500 dark:text-gray-400">
                 {{ new Date(quote.created_at).toLocaleString('de-DE', {
@@ -136,18 +136,21 @@
   </button>
 </div>
 
-          <div v-if="expandedComments.has(quote.id)" class="mt-2">
-            <ul class="space-y-2">
-              <li v-for="comment in quote.comments"  class="border p-2 rounded bg-gray-50">
-                {{ comment.content }}
-              </li>
-            </ul>
+        <div v-if="expandedComments.has(quote.id)" class="mt-2">
+          <ul class="space-y-2">
+            <li v-for="comment in quote.comments" :key="comment.id" class="border p-2 rounded bg-gray-50">
+              <div>
+                <strong>{{ comment.users.vorname }}</strong>: {{ comment.content }}
+              </div>
+            </li>
+          </ul>
 
-            <div class="mt-4">
-              <textarea v-model="newComment[quote.id]" placeholder="Kommentar hinzufügen..." class="w-full border p-2 rounded mb-2"></textarea>
-              <button @click="submitComment(quote.id)" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Kommentar hinzufügen</button>
-            </div>
+          <div class="mt-4">
+            <textarea v-model="newComment[quote.id]" placeholder="Kommentar hinzufügen..." class="w-full border p-2 rounded mb-2"></textarea>
+            <button @click="submitComment(quote.id)" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Kommentar hinzufügen</button>
           </div>
+        </div>
+
         </div>
       </div>
     </div>
@@ -185,7 +188,8 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue';
-
+import { useUserStore } from '~/stores/user';
+  const userStore = useUserStore()
 const quotesStore = useQuotesStore();
 const quotes = quotesStore.quotes;
 const newComment = ref<Record<number, string>>({});
@@ -278,7 +282,7 @@ async function submitComment(quoteId: number) {
     try {
       await $fetch('/api/comments/', {
         method: 'POST',
-        body: { comment: comment, quoteId : quoteId }
+        body: { comment: comment, quoteId : quoteId, userId :  userStore.user?.id}
       });
   
       newComment.value[quoteId] = '';

@@ -1,11 +1,11 @@
 import { defineEventHandler, sendError, sendRedirect } from 'h3'
-
-import { useUserStore } from '~/stores/user';
+import { useCookie } from 'nuxt/app';
+import { useRouter } from 'vue-router';
 
 export default defineEventHandler(async (event) => {
     const query = getQuery(event);
     const { code, state } = query;
-  
+    const router = useRouter();
 /*     console.log("Query", query);
     console.log("Code", code);
     console.log("State", state); */
@@ -59,17 +59,38 @@ export default defineEventHandler(async (event) => {
           
       //    console.log("Username:", username);
           console.log("Userinfo:", userinfo);
-   
-         const user ={
+        //  console.log("given_name:", userinfo.given_name)
+         const userData ={
           email : userinfo.email,
           vorname : userinfo.given_name,
           nachname : userinfo.family_name
         }
-         setCookie(event, 'userinfo', JSON.stringify(user));
+        console.log(userData)
+        try{
+          const user = await $fetch('/api/users/', {
+            method: 'POST',
+            body: userData,
+        }); 
 
-       console.log(getCookie(event, "userinfo")) ;
+       // console.log("User in callback:", user);
+   
+        setCookie(event, 'user_data', String(user?.id), {
+          httpOnly: false,
+          secure: true,
+          sameSite: 'strict', 
+          maxAge: 60 * 60 * 24 * 7, 
+          path: '/', 
+      });
 
-       return sendRedirect(event,"/");
+      //  setCookie(event, 'user_id', String(user?.id), { httpOnly: true, secure: true })
+        return sendRedirect(event, '/');
+        }catch(error){
+          console.log("Error beim User callback: ", error);
+        }
+  
+       
+
+     
 
     }catch (error){
     console.log("Error beim Token-Exchange: ", error);
@@ -83,3 +104,6 @@ export default defineEventHandler(async (event) => {
       throw new Error('Error fetching the access token');
   } */
 });  
+
+
+

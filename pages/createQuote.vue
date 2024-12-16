@@ -95,6 +95,8 @@
   </template>
   
   <script setup lang="ts">
+  import { useUserStore } from '~/stores/user';
+
   import { ref } from 'vue';
   const userStore = useUserStore()
   const quotesStore = useQuotesStore();
@@ -122,7 +124,7 @@
     console.log('Zitat gepostet:', quoteText.value);
   
     if (quoteText.value.trim() !== '') {
-      const quote = {
+      const quote : QuoteData = {
         userId: userStore.user?.id,
         quote: quoteText.value,
         tags: selectedTags.value, 

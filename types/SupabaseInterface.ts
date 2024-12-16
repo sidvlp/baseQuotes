@@ -26,5 +26,7 @@ declare global {
 
         //user
         getUser(email: string, vorname : string, nachname : string): Promise<User | null>;
+
+        getUserById(id: string): Promise<User | null>;
     }
 }
