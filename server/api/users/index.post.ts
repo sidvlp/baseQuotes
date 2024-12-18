@@ -4,12 +4,12 @@ const controller: QuoteController = new QuoteController();
 
 export default defineEventHandler(async event => {
     const body = await readBody(event);
-    console.log("Body", body);
+   // console.log("Body", body);
     const { email, vorname, nachname} = body;
-   console.log("email", email);
+  /*  console.log("email", email);
    console.log("vorname", vorname);
-   console.log("nachname", nachname);
-    const user = await controller.getUser(email, vorname, nachname);
-    console.log("User aus SB:", user);
+   console.log("nachname", nachname); */
+    const user = await controller.fetchUser(email, vorname, nachname);
+  //  console.log("User aus SB:", user);
     return user;
 })

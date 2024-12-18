@@ -6,8 +6,8 @@ export default defineEventHandler(async (event) => {
   // Typen für params definieren
 //
 const body = await readBody(event);
-const { slackId, fromSlack } = body;
-return await controller.deleteQuote(slackId, fromSlack);
+const { quoteId } = body;
+return await controller.deleteQuote(quoteId);
  /*  try {
     const result = await controller.deleteQuote(Number(id)); 
     return { success: true, message: 'Quote deleted successfully', result };

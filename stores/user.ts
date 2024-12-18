@@ -4,6 +4,7 @@ export const useUserStore = defineStore('user', () => {
 
     const userStore = useUserStore();  
     const user = ref<User | null>(null);
+    const allUsers = ref<User[]>();
     const count = ref(0)
    
     
@@ -13,14 +14,34 @@ export const useUserStore = defineStore('user', () => {
     function setUser(newUser: User) {
         user.value = newUser 
         userStore.$patch({});
-     //   console.log('User gesetzt:', user.value); // Debugging
+        console.log('User gesetzt:', user.value); 
       }
     function logoutUser(){
       user.value = null;
     }  
-    return { count, increment, user,setUser, logoutUser }
+    async function fetchUser(userId : string){
+      try {
+        const fetchedUser = await $fetch(`/api/users/${userId}`);
+        setUser(fetchedUser as User);
+      } catch (error) {
+        console.error('Fehler beim Laden des Benutzers:', error);
+      }
+    }
+    async function getAllUsers() {
+      try {
+        const users = await $fetch<User[]>('/api/users/', {
+          method: 'GET'
+        });
+       // console.log("allUsers:", users);
+        allUsers.value = users;
+      } catch (error) {
+        console.error('Fehler beim Laden aller Benutzer:', error);
+        return [];
+      }
+    }
+    return { count, increment, user,setUser, logoutUser, fetchUser , allUsers, getAllUsers}
   },
   {
-    persist: true,
+    persist: true
   }
 )

@@ -3,7 +3,7 @@
     <span v-if="user">{{ user.email }}</span>
     <span v-else>Kein Nutzer</span>
 
-    <!-- Liste der Zitate -->
+
     <div v-if="userQuotes && userQuotes.length > 0">
       <ul>
         <li v-for="quote in userQuotes" :key="quote.id">

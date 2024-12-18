@@ -102,7 +102,7 @@ const authUrl = `https://noz-mhn.okta.com/oauth2/v1/authorize?` +
                 `scope=${scope}&` +
                 `response_type=code&` +
                 `state=${state}`; 
-              //  'prompt=login';
+             //   'prompt=login';
 
 console.log('Redirecting to:', authUrl);
 

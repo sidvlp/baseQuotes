@@ -8,7 +8,7 @@
           Search
         </label>
         <div class="relative">
-          <!-- Suchfeld -->
+       
           <input
             type="search"
             id="default-search"
@@ -17,7 +17,7 @@
             required
           />
   
-          <!-- Search-Button -->
+         
           <button
             type="submit"
             class="text-white absolute end-10 bottom-2.5 bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
@@ -25,7 +25,7 @@
             Suchen
           </button>
   
-          <!-- Filter-Icon -->
+          
           <button
             type="button"
             @click="toggleFilters"
@@ -40,7 +40,7 @@
         </div>
       </form>
   
-      <!-- Filter-Menü -->
+    
       <div
         v-if="showFilters"
         class="mt-4 p-4 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700"
@@ -80,7 +80,5 @@
   };
   </script>
   
-  <style scoped>
-  /* Optional: Styling für Filter-Menü und Buttons */
-  </style>
+
   

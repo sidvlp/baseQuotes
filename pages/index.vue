@@ -36,38 +36,30 @@
 </template>
 
 <script setup lang="ts">
-
-
-import { useUserStore } from '@/stores/user'
-import { computed } from 'vue'
-
-
-
-onMounted( async() =>{
-  const store = useUserStore()
-  store.$patch;
-//const { name, doubleCount, count } = store
-const userCookie = useCookie('user_data');
-//console.log(userCookie.value);
-const id  = userCookie.value;
-userCookie.value = null;
-//console.log("Gelöscht:", userCookie.value);
-
-
-try {
-  const user = await $fetch(`/api/users/${id}`, {
-    method: 'GET', 
-  });
-  //console.log('User in index:', user);
-  store.setUser(user as User);
-} catch (error) {
-  console.log('Fehler beim User-Fetch:', error);
-}
+definePageMeta({
+  middleware: ["auth"]
 })
 
 </script>
 
-<style scoped>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <style scoped>
 /* Styles für den Button */
 .increment-button {
   display: inline-block; /* Button sichtbar machen */
@@ -81,4 +73,4 @@ try {
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Leichter Schatten */
   transition: background-color 0.3s ease; /* Weicher Übergang bei Hover */
 }
-</style>
+</style> -->

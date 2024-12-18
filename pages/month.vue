@@ -42,7 +42,7 @@
         </ul>
       </div>
 
-      <!-- Monat Dropdown -->
+
       <div class="relative">
         <button
           @click="toggleDropdown('month')"
@@ -81,7 +81,7 @@
       </div>
     </div>
 
-    <!-- Zitat des Monats -->
+   
     <div class="w-full max-w-lg">
       <Card v-if="qotm" :quote="qotm" />
       <p v-else class="text-center text-gray-700 dark:text-gray-300">
@@ -119,16 +119,17 @@ const months = ref([
 
 const dropdowns = ref({ year: false, month: false });
 
-const toggleDropdown = (type) => {
+const toggleDropdown = (type: "year" | "month") => {
   dropdowns.value[type] = !dropdowns.value[type];
 };
 
-const selectYear = (year) => {
+
+const selectYear = (year : number) => {
   selectedYear.value = year;
   dropdowns.value.year = false;
 };
 
-const selectMonth = (month) => {
+const selectMonth = (month : string) => {
   selectedMonth.value = month;
   dropdowns.value.month = false;
 };

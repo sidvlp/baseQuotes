@@ -6,7 +6,7 @@ interface SlackResponse {
 
 
 export class SlackService implements MessengerInterface {
-   async deleteQuote(messageId: string): Promise<boolean> {
+ /*   async deleteQuote(messageId: string): Promise<boolean> {
         try {
             const response = await $fetch<SlackResponse>('http://localhost:3000/api/slack/', {
                 method: 'DELETE',
@@ -19,9 +19,9 @@ export class SlackService implements MessengerInterface {
             console.error('Fehler beim Senden an Slack:', error);
             return false;
         }
-    }
+    } */
 
-   async sendComment(messageId : string,comment: string): Promise<boolean> {
+/*    async sendComment(messageId : string,comment: string): Promise<boolean> {
         try {
             const response = await $fetch<SlackResponse>('http://localhost:3000/api/slack/comment', {
                 method: 'POST',
@@ -34,8 +34,8 @@ export class SlackService implements MessengerInterface {
             console.error('Fehler beim Senden an Slack:', error);
             return false;
         }
-    }
-    async sendLike(messageId: string): Promise<boolean> {
+    } */
+/*     async sendLike(messageId: string): Promise<boolean> {
         
         try {
             const response = await $fetch<SlackResponse>('http://localhost:3000/api/slack/like', {
@@ -50,7 +50,7 @@ export class SlackService implements MessengerInterface {
             return false;
         }
     }
-
+ */
     async sendQuote(quoteData: QuoteData): Promise<SlackResponse> {
        // console.log("Zitat im Slack Service", quoteData);
         

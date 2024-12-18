@@ -2,73 +2,43 @@
   <div class="min-h-screen bg-gray-100 dark:bg-gray-900 p-6">
     <div class="max-w-screen-md mx-auto">
       <form class="relative">
-        <label
-          for="default-search"
-          class=" text-sm font-medium text-gray-900 sr-only dark:text-white"
-        >
+        <label for="default-search" class=" text-sm font-medium text-gray-900 sr-only dark:text-white">
           Search
         </label>
         <div class="relative">
-          <input
-            type="search"
-            id="default-search"
-            v-model="searchQuery"
+          <input type="search" id="default-search" v-model="searchQuery"
             class="block w-full p-4 ps-10 pe-16 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            placeholder="Starte die Suche..."
-            required 
-          />
-  
-          <button
-            type="button"
-            @click="toggleFilters"
-            class="absolute end-2 top-2/4 transform -translate-y-2/4"
-          >
-            <img
-              src="../public/img/filter.png" 
-              alt="Filter Icon"
-              class="w-5 h-5 cursor-pointer"
-            />
+            placeholder="Starte die Suche..." required />
+
+          <button type="button" @click="toggleFilters" class="absolute end-2 top-2/4 transform -translate-y-2/4">
+            <img src="../public/img/filter.png" alt="Filter Icon" class="w-5 h-5 cursor-pointer" />
           </button>
         </div>
-  
-        <div
-          v-if="showFilters"
-          class="mt-4 p-4 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700"
-        >
-        <div class="mb-4">
-          <h3 class="font-semibold mb-2 dark:text-gray-300">Tags:</h3>
-          <div class="flex flex-wrap gap-2 mb-2">
-            <div
-              v-for="tag in selectedTags"
-              :key="tag"
-              class="flex items-center bg-blue-500 text-white px-3 py-1 rounded text-sm"
-            >
-              <span>{{ tag }}</span>
-              <button 
-                @click="removeTag(tag)" 
-                class="ml-2 text-white hover:text-red-400"
-              >
-                &times;
-              </button>
+
+        <div v-if="showFilters"
+          class="mt-4 p-4 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
+          <div class="mb-4">
+            <h3 class="font-semibold mb-2 dark:text-gray-300">Tags:</h3>
+            <div class="flex flex-wrap gap-2 mb-2">
+              <div v-for="tag in selectedTags" :key="tag"
+                class="flex items-center bg-blue-500 text-white px-3 py-1 rounded text-sm">
+                <span>{{ tag }}</span>
+                <button @click="removeTag(tag)" class="ml-2 text-white hover:text-red-400">
+                  &times;
+                </button>
+              </div>
             </div>
+            <button @click="openTagModal" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 mb-4">
+              Hinzufügen
+            </button>
           </div>
-          <button 
-            @click="openTagModal" 
-            class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 mb-4"
-          >
-            Hinzufügen
-          </button>
-        </div>
 
           <div>
             <label for="date-range" class="font-semibold block text-sm dark:text-gray-300">
               Zeitraum:
             </label>
-            <input
-              type="date"
-              id="date-range"
-              class="block w-full p-2 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white mt-2"
-            />
+            <input type="date" id="date-range"
+              class="block w-full p-2 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white mt-2" />
           </div>
         </div>
       </form>
@@ -76,17 +46,10 @@
 
     <div class="flex justify-center items-start mt-6">
       <div class="space-y-4 max-w-screen-md w-full">
-        <div
-          v-for="quote in filteredQuotes"
-          :key="quote.id"
-          class="bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 p-6"
-        >
+        <div v-for="quote in filteredQuotes" :key="quote.id"
+          class="bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 p-6">
           <div class="flex items-center">
-            <img
-              class="w-16 h-16 rounded-full shadow-lg mr-4"
-              src="../public/img/profile.png"
-              alt="Profile"
-            />
+            <img class="w-16 h-16 rounded-full shadow-lg mr-4" src="../public/img/profile.png" alt="Profile" />
             <div>
               <h5 class="text-xl font-medium text-gray-900 dark:text-white">
                 {{ `${quote.users?.vorname} ${quote.users?.nachname}` || 'Name Placeholder' }}
@@ -102,105 +65,123 @@
             </div>
           </div>
 
-          <div class="mt-4 p-4 bg-gray-100 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+          <div
+            class="mt-4 p-4 bg-gray-100 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white">
             <p>{{ quote.quote }}</p>
           </div>
 
           <div v-if="quote.tags && quote.tags.length" class="mt-4 flex flex-wrap gap-2">
-            <span
-              v-for="tag in quote.tags"
-              
-              :key="tag"
-              class="bg-gray-200 text-gray-700 text-sm px-3 py-1 rounded-full dark:bg-gray-600 dark:text-gray-300"
-            >
-            
+            <span v-for="tag in quote.tags" :key="tag"
+              class="bg-gray-200 text-gray-700 text-sm px-3 py-1 rounded-full dark:bg-gray-600 dark:text-gray-300">
+
               {{ tag }}
             </span>
-            
+
+          </div>
+
+          <div v-if="quote.quotes_users && quote.quotes_users.length" class="mt-4 flex flex-wrap gap-2">
+            <span v-for="user in quote.quotes_users"
+              class="bg-gray-200 text-gray-700 text-sm px-3 py-1 rounded-full dark:bg-gray-600 dark:text-gray-300">
+              {{ `${user.users.vorname} ${user.users.nachname}` }}
+            </span>
+
           </div>
 
           <div class="flex mt-4">
-  <button
-    @click="likeQuote(quote.id)"
-    class="w-32 px-4 py-2 bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 flex items-center justify-center"
-  >
-    <img src="../public/img/like.png" alt="Like" class="h-6 w-6 mr-2" />
-    <span class="text-white">{{ quote.likes || 0 }}</span>
-  </button>
-  <button
-    @click="toggleComments(quote.id)"
-    class="ml-2 w-32 px-4 py-2 bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 flex items-center justify-center"
-  >
-    <img src="../public/img/comment.png" alt="Kommentare" class="h-6 w-6 mr-2" />
-    <span class="text-white">{{ quote.comments.length }}</span>
-  </button>
+            <div>
+ 
+  <div v-if="!isLikedByUser(quote.quotes_likes)">
+    <button @click="quotesStore.likeQuote(quote.id, userStore.user && userStore.user.id ? userStore.user.id : 0)"
+      class="w-32 px-4 py-2 bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 flex items-center justify-center">
+      <img src="../public/img/like.png" alt="Like" class="h-6 w-6 mr-2" />
+      <span class="text-white">{{ quote.likes || 0 }}</span>
+    </button>
+  </div>
+
+ 
+  <div v-else>
+    <button @click="quotesStore.dislikeQuote(quote.id, userStore.user && userStore.user.id ? userStore.user.id : 0)"
+      class="w-32 px-4 py-2 bg-red-700 rounded-lg hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-800 flex items-center justify-center">
+      <img src="../public/img/like.png" alt="Like" class="h-6 w-6 mr-2" />
+      <span class="text-white">{{ quote.likes || 0 }}</span>
+    </button>
+  </div>
 </div>
 
-        <div v-if="expandedComments.has(quote.id)" class="mt-2">
-          <ul class="space-y-2">
-            <li v-for="comment in quote.comments" :key="comment.id" class="border p-2 rounded bg-gray-50">
-              <div>
-                <strong>{{ comment.users.vorname }}</strong>: {{ comment.content }}
-              </div>
-            </li>
-          </ul>
-
-          <div class="mt-4">
-            <textarea v-model="newComment[quote.id]" placeholder="Kommentar hinzufügen..." class="w-full border p-2 rounded mb-2"></textarea>
-            <button @click="submitComment(quote.id)" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Kommentar hinzufügen</button>
+            <button @click="showComments(quote.id)"
+              class="ml-2 w-32 px-4 py-2 bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 flex items-center justify-center">
+              <img src="../public/img/comment.png" alt="Kommentare" class="h-6 w-6 mr-2" />
+              <span class="text-white">{{ quote.comments.length }}</span>
+            </button>
           </div>
-        </div>
+
+          <div v-if="expandedComments.has(quote.id)" class="mt-2">
+            <ul class="space-y-2">
+              <li v-for="comment in quote.comments" class="border p-2 rounded bg-gray-50">
+                <div>
+                  <strong>{{ comment.users?.vorname || 'Unbekannt' }}</strong>: {{ comment.content }}
+
+                </div>
+
+              </li>
+            </ul>
+
+            <div class="mt-4">
+              <textarea v-model="newComment[quote.id]" placeholder="Kommentar hinzufügen..."
+                class="w-full border p-2 rounded mb-2"></textarea>
+              <button @click="submitComment(quote.id)"
+                class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Kommentar hinzufügen</button>
+            </div>
+          </div>
 
         </div>
       </div>
     </div>
   </div>
 
+
+
   <div v-if="isTagModalOpen" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-        <div class="bg-white rounded-lg p-6 w-96">
-          <h2 class="text-xl font-bold mb-4">Tags für das Zitat auswählen</h2>
-          <div class="grid grid-cols-2 gap-2 mb-4">
-            <button
-              v-for="tag in tags"
-              :key="tag"
-              @click="toggleTag(tag)"
-              :class="[
-                'px-4 py-2 rounded-lg border text-sm',
-                selectedTags.includes(tag)
-                  ? 'bg-blue-500 text-white border-blue-500'
-                  : 'bg-gray-200 text-gray-700 border-gray-300 hover:bg-gray-300',
-              ]"
-            >
-              {{ tag }}
-            </button>
-          </div>
-          <div class="flex justify-end">
-            <button @click="closeTagModal" class="bg-gray-300 px-4 py-2 rounded hover:bg-gray-400 mr-2">
-              Abbrechen
-            </button>
-            <button @click="confirmTags" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
-              Bestätigen
-            </button>
-          </div>
-        </div>
+    <div class="bg-white rounded-lg p-6 w-96">
+      <h2 class="text-xl font-bold mb-4">Tags für das Zitat auswählen</h2>
+      <div class="grid grid-cols-2 gap-2 mb-4">
+        <button v-for="tag in tags" :key="tag" @click="toggleTag(tag)" :class="[
+          'px-4 py-2 rounded-lg border text-sm',
+          selectedTags.includes(tag)
+            ? 'bg-blue-500 text-white border-blue-500'
+            : 'bg-gray-200 text-gray-700 border-gray-300 hover:bg-gray-300',
+        ]">
+          {{ tag }}
+        </button>
       </div>
+      <div class="flex justify-end">
+        <button @click="closeTagModal" class="bg-gray-300 px-4 py-2 rounded hover:bg-gray-400 mr-2">
+          Abbrechen
+        </button>
+        <button @click="confirmTags" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+          Bestätigen
+        </button>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue';
 import { useUserStore } from '~/stores/user';
-  const userStore = useUserStore()
+const userStore = useUserStore()
 const quotesStore = useQuotesStore();
+const commentsStore = useCommentsStore();
 const quotes = quotesStore.quotes;
 const newComment = ref<Record<number, string>>({});
 
 const searchQuery = ref('');
 const showFilters = ref(false);
-const expandedComments = ref<Set<number>>(new Set()); 
-  const isTagModalOpen = ref(false); 
+const expandedComments = ref<Set<number>>(new Set());
+const isTagModalOpen = ref(false);
 const selectedTags = ref<string[]>([]);
 
-const tags = ['Witzig', 'Inspirierend', 'Motivierend', 'Ironisch', 'Nachdenklich', 'Kurios']; 
+const tags = ['Witzig', 'Inspirierend', 'Motivierend', 'Ironisch', 'Nachdenklich', 'Kurios'];
 
 const toggleTag = (tag: string) => {
   if (selectedTags.value.includes(tag)) {
@@ -219,11 +200,11 @@ const closeTagModal = () => {
 };
 
 const confirmTags = () => {
-  console.log('Ausgewählte Tags:', selectedTags.value);
-  closeTagModal(); 
+ // console.log('Ausgewählte Tags:', selectedTags.value);
+  closeTagModal();
 };
 
-const removeTag = (tag : string) => {
+const removeTag = (tag: string) => {
   selectedTags.value = selectedTags.value.filter(t => t !== tag);
 };
 
@@ -240,11 +221,11 @@ const filteredQuotes = computed(() => {
     const content = (quote.quote || '').toLowerCase();
     const tags = quote.tags || [];
 
-    const matchesSearch = content.includes(searchQueryLower) || 
-                          tags.some(tag => tag.toLowerCase().includes(searchQueryLower));
+    const matchesSearch = content.includes(searchQueryLower) ||
+      tags.some(tag => tag.toLowerCase().includes(searchQueryLower));
 
-    const matchesTags = selectedTags.value.length === 0 || 
-                        tags.some(tag => selectedTagsSet.has(tag));
+    const matchesTags = selectedTags.value.length === 0 ||
+      tags.some(tag => selectedTagsSet.has(tag));
 
     return matchesSearch && matchesTags;
   });
@@ -255,43 +236,29 @@ const toggleFilters = () => {
   showFilters.value = !showFilters.value;
 };
 
-const toggleComments = (quoteId: number) => {
+const showComments = (quoteId: number) => {
   if (expandedComments.value.has(quoteId)) {
-    expandedComments.value.delete(quoteId); 
+    expandedComments.value.delete(quoteId);
   } else {
-    expandedComments.value.add(quoteId); 
+    expandedComments.value.add(quoteId);
   }
 };
 
-async function likeQuote(quoteId: number) {
-  try {
-    await $fetch('/api/quotes/', { 
-      method: 'PUT',
-      body: { quoteId: quoteId }
-    });
-    quotesStore.loadQuotes();
-  } catch (error) {
-    console.error('Fehler beim Liken des Zitats:', error);
-  }
+const isLikedByUser = (quotesLikes: QuotesLikes[]) => {
+ // console.log(quotesLikes);
+  return quotesLikes.some(like => like.user_id === userStore.user?.id);
+
 }
 
 async function submitComment(quoteId: number) {
   const comment = newComment.value[quoteId]?.trim();
-  
   if (comment) {
-    try {
-      await $fetch('/api/comments/', {
-        method: 'POST',
-        body: { comment: comment, quoteId : quoteId, userId :  userStore.user?.id}
-      });
-  
-      newComment.value[quoteId] = '';
+    commentsStore.submitComment(quoteId, comment, userStore.user?.id);
+    newComment.value[quoteId] = '';
       quotesStore.loadQuotes();
-    } catch (error) {
-      console.error('Fehler beim Hinzufügen des Kommentars:', error);
-    }
   }
-}
+} 
+
 
 onMounted(() => {
   quotesStore.loadQuotes();

@@ -84,6 +84,149 @@ export type Database = {
           },
         ]
       }
+      quotes_likes: {
+        Row: {
+          id: number
+          quote_id: number | null
+          user_id: number | null
+        }
+        Insert: {
+          id?: number
+          quote_id?: number | null
+          user_id?: number | null
+        }
+        Update: {
+          id?: number
+          quote_id?: number | null
+          user_id?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quote_likes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quotes_likes_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: false
+            referencedRelation: "quotes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quotes_of_the_month: {
+        Row: {
+          id: number
+          month: number | null
+          quote_id: number | null
+          year: number | null
+        }
+        Insert: {
+          id?: number
+          month?: number | null
+          quote_id?: number | null
+          year?: number | null
+        }
+        Update: {
+          id?: number
+          month?: number | null
+          quote_id?: number | null
+          year?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quote_of_the_month_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: false
+            referencedRelation: "quotes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quotes_tags: {
+        Row: {
+          id: number
+          quote_id: number
+          tag_id: number | null
+        }
+        Insert: {
+          id?: number
+          quote_id: number
+          tag_id?: number | null
+        }
+        Update: {
+          id?: number
+          quote_id?: number
+          tag_id?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quote_tags_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: false
+            referencedRelation: "quotes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quote_tags_tag_id_fkey"
+            columns: ["tag_id"]
+            isOneToOne: false
+            referencedRelation: "tags"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quotes_users: {
+        Row: {
+          id: number
+          quote_id: number
+          user_id: number
+        }
+        Insert: {
+          id?: number
+          quote_id: number
+          user_id: number
+        }
+        Update: {
+          id?: number
+          quote_id?: number
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quotes_users_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: false
+            referencedRelation: "quotes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quotes_users_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tags: {
+        Row: {
+          id: number
+          name: string | null
+        }
+        Insert: {
+          id?: number
+          name?: string | null
+        }
+        Update: {
+          id?: number
+          name?: string | null
+        }
+        Relationships: []
+      }
       users: {
         Row: {
           created_at: string
@@ -113,7 +256,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      send_post_request: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never

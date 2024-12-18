@@ -5,6 +5,7 @@ export const useQuotesStore = () => {
   const quoteOfTheMonth = useState<Quote[]>();
   const comments = useState<Comment[]>();
 
+
   const loadQuotes = async () => {
 
     try {
@@ -12,7 +13,7 @@ export const useQuotesStore = () => {
         method: 'GET'
       });
       quotes.value = data;
-      console.log("Zitate aus DB", data);
+     // console.log("Zitate aus DB", data);
     } catch (error) {
       console.error('Fehler beim Laden der Zitate:', error);
     }
@@ -23,8 +24,8 @@ export const useQuotesStore = () => {
   const getQuoteOfTheMonth = async () => {
 
     try {
-      const data = await $fetch<Quote[]>('/api/quotes/month', {
-        method: 'GET'
+      const data = await $fetch<Quote[]>('/api/quotes/qotm', {
+        method: 'POST'
       });
       quoteOfTheMonth.value = data;
     //  const user = data[0].users;
@@ -32,26 +33,64 @@ export const useQuotesStore = () => {
     } catch (error) {
       console.error('Fehler beim Laden der Zitate:', error);
     }
-
-    
   };
 
-  const loadComments = async () => {
-    try {
-      const response = await $fetch<Comment[]>(`/api/comments/`, { 
-        method: 'GET' 
+  const likeQuote = async (quoteId: number, userId: number) => {
+    try {  
+      await $fetch('/api/quotes/like', {
+        method: 'PUT',
+        body: { quoteId: quoteId, userId: userId }
       });
-    //  console.log('Kommentare', response);
-      
-      comments.value = response;
-   //   console.log("Inhalt der Kommentare für Zitat ID:", quote.id, response.result);
-     
+      loadQuotes();
     } catch (error) {
-      console.error('Fehler beim Abrufen der Kommentare:', error);
+      console.error('Fehler beim Liken des Zitats:', error);
     }
-  };
+  }
 
-  const subscribeToQuotes = () => {
+  const dislikeQuote = async (quoteId: number, userId: number) => {
+
+    try {
+    
+      await $fetch('/api/quotes/dislike', {
+        method: 'PUT',
+        body: { quoteId: quoteId, userId: userId }
+      });
+      loadQuotes();
+    } catch (error) {
+      console.error('Fehler beim Liken des Zitats:', error);
+    }
+    }
+
+ 
+  const postQuote = async(quote : QuoteData) => {
+    console.log("quote im Store:", quote);
+    try {
+      await $fetch('/api/quotes/', {
+        method: 'POST',
+        body: quote,
+      });
+      
+    } catch (error) {
+      console.error('Fehler beim Hinzufügen des Zitats:', error);
+    }
+  }
+
+
+  return {
+    quotes,
+    loadQuotes,
+    getQuoteOfTheMonth,
+    quoteOfTheMonth,
+    comments,
+    likeQuote, 
+    dislikeQuote,
+    postQuote
+  };
+};
+
+
+
+ /*  const subscribeToQuotes = () => {
     supabase
       .channel('quotes_channel')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'quotes' }, (payload) => {
@@ -83,18 +122,4 @@ export const useQuotesStore = () => {
         } 
       })
       .subscribe();
-  };
-
-
-  return {
-    quotes,
-    loadQuotes,
-    subscribeToQuotes,
-    loadComments,
-    subscribeToComments,
-    getQuoteOfTheMonth,
-    quoteOfTheMonth,
-    comments
-  };
-};
-
+  }; */
