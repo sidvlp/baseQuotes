@@ -101,6 +101,7 @@ const qotm = computed(() => quotesStore.quoteOfTheMonth.value?.[0] || null);
 // Dropdown-Auswahlvariablen
 const selectedYear = ref(new Date().getFullYear());
 const selectedMonth = ref("Januar");
+//ToDo: Jahre basierend auf der Tabelle DB
 const years = ref([2024, 2023, 2022, 2021, 2020]);
 const months = ref([
   "Januar",
@@ -117,6 +118,7 @@ const months = ref([
   "Dezember",
 ]);
 
+//ToDo: 2 separate refs
 const dropdowns = ref({ year: false, month: false });
 
 const toggleDropdown = (type: "year" | "month") => {

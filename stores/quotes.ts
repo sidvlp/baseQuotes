@@ -1,9 +1,10 @@
 
 
 export const useQuotesStore = () => {
+  //ref oder sonst mit pinia anstatt usestate, ToDo: Piniastore implementieren
   const quotes = useState<Quote[]>();
   const quoteOfTheMonth = useState<Quote[]>();
-  const comments = useState<Comment[]>();
+  //const comments = useState<Comment[]>();
 
 
   const loadQuotes = async () => {
@@ -18,7 +19,6 @@ export const useQuotesStore = () => {
       console.error('Fehler beim Laden der Zitate:', error);
     }
 
-    
   };
 
   const getQuoteOfTheMonth = async () => {
@@ -63,7 +63,7 @@ export const useQuotesStore = () => {
 
  
   const postQuote = async(quote : QuoteData) => {
-    console.log("quote im Store:", quote);
+  //  console.log("quote im Store:", quote);
     try {
       await $fetch('/api/quotes/', {
         method: 'POST',
@@ -81,7 +81,6 @@ export const useQuotesStore = () => {
     loadQuotes,
     getQuoteOfTheMonth,
     quoteOfTheMonth,
-    comments,
     likeQuote, 
     dislikeQuote,
     postQuote

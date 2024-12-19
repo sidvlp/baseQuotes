@@ -83,12 +83,7 @@
             v-for="tag in tags"
             :key="tag"
             @click="toggleTag(tag)"
-            :class="[
-              'px-4 py-2 rounded-lg border text-sm',
-              selectedTags.includes(tag)
-                ? 'bg-blue-500 text-white border-blue-500'
-                : 'bg-gray-200 text-gray-700 border-gray-300 hover:bg-gray-300',
-            ]"
+            :class="['px-4 py-2 rounded-lg border text-sm',selectedTags.includes(tag) ? 'bg-blue-500 text-white border-blue-500': 'bg-gray-200 text-gray-700 border-gray-300 hover:bg-gray-300']"
           >
             {{ tag }}
           </button>
@@ -225,7 +220,7 @@ const toggleUser = (user: User) => {
     selectedUsers.value.push(user);
   }
 };
-
+//ToDo: Boolean anstatt 2 methoden zum öffnen und schließen
 const removeTag = (tag: string) => {
   selectedTags.value = selectedTags.value.filter(t => t !== tag);
 };

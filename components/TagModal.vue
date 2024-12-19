@@ -32,7 +32,7 @@
   <script setup lang="ts">
   import { ref } from 'vue';
   
-  // Props
+ 
   const props = defineProps({
     show: {
       type: Boolean,
@@ -40,7 +40,7 @@
     },
   });
   
-  // Emits
+ 
   const emit = defineEmits(['close', 'confirm']);
   
   const tags = ref([
@@ -68,11 +68,11 @@
   
   const confirmTags = () => {
     console.log('Ausgewählte Tags:', selectedTags.value);
-    emit('confirm', selectedTags.value); // Gibt die ausgewählten Tags zurück
+    emit('confirm', selectedTags.value); 
   };
   
   const closeModal = () => {
-    emit('close'); // Schließt das Modal
+    emit('close'); 
   };
   </script>
   

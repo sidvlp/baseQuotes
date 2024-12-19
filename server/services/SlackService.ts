@@ -51,13 +51,13 @@ export class SlackService implements MessengerInterface {
         }
     }
  */
-    async sendQuote(quoteData: QuoteData): Promise<SlackResponse> {
-       // console.log("Zitat im Slack Service", quoteData);
+    async sendQuote(quote: Quote): Promise<SlackResponse> {
+        //console.log("Zitat im Slack Service", quote);
         
         try {
             const response = await $fetch<SlackResponse>('http://localhost:3001/postQuote', {
                 method: 'POST',
-                body: JSON.stringify({ message: quoteData.quote }), 
+                body: JSON.stringify({ message: quote.quote }), 
                 headers: {
                     'Content-Type': 'application/json' 
                 }

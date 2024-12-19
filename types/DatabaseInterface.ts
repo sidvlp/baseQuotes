@@ -5,7 +5,7 @@ declare global {
         //quotes
         getAllQuotes(): Promise<Quote[] | null>;
 
-        saveQuote(quoteData: QuoteData): Promise<boolean>;
+        saveQuote(quoteData: QuoteData): Promise<Quote | null>;
 
         deleteQuote(quoteId : number): Promise<boolean>;
 

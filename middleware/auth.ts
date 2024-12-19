@@ -14,12 +14,13 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
         const fetchedUser = await $fetch<User>(`/api/users/${userId}`);
         userStore.setUser(fetchedUser);
         userCookie.value = null;
+        return
       } catch (error) {
         console.error('Fehler beim Laden des Benutzers:', error);
-        return navigateTo('/login');
       }
-    } else {
+      
+    } 
       return navigateTo('/login');
-    }
+    
   }
 });

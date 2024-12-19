@@ -6,7 +6,7 @@ export default defineEventHandler(async event => {
    
 
     const body = await readBody(event);
-    console.log('Body', body);
+  //  console.log('Body', body);
     const { comment, quoteId, userId } = body;
 
     return await controller.saveComment(quoteId,comment, userId);

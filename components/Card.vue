@@ -48,14 +48,14 @@
       
         <div class="flex mt-4">
           <button
-            @click="incrementLikes"
+            
             class="w-32 px-4 py-2 bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 flex items-center justify-center"
           >
             <img src="../public/img/like.png" alt="Like" class="h-6 w-6 mr-2" />
             <span class="text-white">{{ quote?.likes }}</span>
           </button>
           <button
-            @click="incrementComments"
+           
             class="ml-2 w-32 px-4 py-2 bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 flex items-center justify-center"
           >
             <img src="../public/img/comment.png" alt="Kommentare" class="h-6 w-6 mr-2" />
@@ -69,33 +69,14 @@
   
   <script setup lang="ts">
 const {quote} = defineProps(['quote']);
-  console.log("Q:", quote);
-  // Gefetchter Text
-  const fetchedText = ref('');
-  // Anzahl der Likes und Kommentare
-  const likes = ref(0);
-  const comments = ref(0);
+ // console.log("Q:", quote);
+
   
- /*  onMounted(() => {
-  console.log("Zitat:", props.quote?.users);
-  console.log("Benutzer:", );
-  //const {vorname } = props.quote
-}); */
 
 
   
-  // Funktion zum Erhöhen der Likes
-  const incrementLikes = () => {
-    likes.value++;
-  };
-  
-  // Funktion zum Erhöhen der Kommentare
-  const incrementComments = () => {
-    comments.value++;
-  };
+
   </script>
   
-  <style scoped>
-  /* Optional: Passe den Stil bei Bedarf weiter an */
-  </style>
+
   

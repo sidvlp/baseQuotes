@@ -86,7 +86,6 @@
 <script setup>
 import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import CreateQuote from '~/components/CreateQuote.vue';
 import { useUserStore } from '../stores/user';
 
 const router = useRouter();

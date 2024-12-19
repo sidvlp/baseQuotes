@@ -18,6 +18,21 @@
         <div v-if="showFilters"
           class="mt-4 p-4 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
           <div class="mb-4">
+            <h3 class="font-semibold mb-2 dark:text-gray-300">Kollegen:</h3>
+            <div class="flex flex-wrap gap-2 mb-2">
+              <div v-for="user in selectedUsers" 
+                class="flex items-center bg-blue-500 text-white px-3 py-1 rounded text-sm">
+                <span>{{ user }}</span>
+                <button @click="removeUser(user)" class="ml-2 text-white hover:text-red-400">
+                  &times;
+                </button>
+              </div>
+            </div>
+            <button @click="openTagModal" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 mb-4">
+              Hinzufügen
+            </button>
+          </div>
+          <div class="mb-4">
             <h3 class="font-semibold mb-2 dark:text-gray-300">Tags:</h3>
             <div class="flex flex-wrap gap-2 mb-2">
               <div v-for="tag in selectedTags" :key="tag"
@@ -89,7 +104,7 @@
 
           <div class="flex mt-4">
             <div>
- 
+ <!--ToDo: Doppelten Code vermeiden durch bedingte Klassen, Like/Dislike in ToggleLike ändern-->
   <div v-if="!isLikedByUser(quote.quotes_likes)">
     <button @click="quotesStore.likeQuote(quote.id, userStore.user && userStore.user.id ? userStore.user.id : 0)"
       class="w-32 px-4 py-2 bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 flex items-center justify-center">
@@ -145,7 +160,7 @@
     <div class="bg-white rounded-lg p-6 w-96">
       <h2 class="text-xl font-bold mb-4">Tags für das Zitat auswählen</h2>
       <div class="grid grid-cols-2 gap-2 mb-4">
-        <button v-for="tag in tags" :key="tag" @click="toggleTag(tag)" :class="[
+        <button v-for="tag in tags" :key="tag" @click="selectTag(tag)" :class="[
           'px-4 py-2 rounded-lg border text-sm',
           selectedTags.includes(tag)
             ? 'bg-blue-500 text-white border-blue-500'
@@ -167,8 +182,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue';
-import { useUserStore } from '~/stores/user';
+
 const userStore = useUserStore()
 const quotesStore = useQuotesStore();
 const commentsStore = useCommentsStore();
@@ -177,17 +191,27 @@ const newComment = ref<Record<number, string>>({});
 
 const searchQuery = ref('');
 const showFilters = ref(false);
+//Kommentar-Component erstellen
 const expandedComments = ref<Set<number>>(new Set());
 const isTagModalOpen = ref(false);
 const selectedTags = ref<string[]>([]);
+const selectedUsers = ref<User[]>([]);
 
 const tags = ['Witzig', 'Inspirierend', 'Motivierend', 'Ironisch', 'Nachdenklich', 'Kurios'];
 
-const toggleTag = (tag: string) => {
+const selectTag = (tag: string) => {
   if (selectedTags.value.includes(tag)) {
     selectedTags.value = selectedTags.value.filter(t => t !== tag);
   } else {
     selectedTags.value.push(tag);
+  }
+};
+
+const selectUser = (user: User) => {
+  if (selectedUsers.value.includes(user)) {
+    selectedUsers.value = selectedUsers.value.filter(t => t !== user);
+  } else {
+    selectedUsers.value.push(user);
   }
 };
 
@@ -206,6 +230,10 @@ const confirmTags = () => {
 
 const removeTag = (tag: string) => {
   selectedTags.value = selectedTags.value.filter(t => t !== tag);
+};
+
+const removeUser = (user: User) => {
+  selectedUsers.value = selectedUsers.value.filter(u => u !== user);
 };
 
 

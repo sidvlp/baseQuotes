@@ -19,15 +19,15 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       <FunctionCard
         title="Interaktives Teilen von Zitaten"
-        content="Poste, Kommentiere oder like Zitate und lockere den Arbeitsalltag bei basecom auf."
+        content=""
       />
       <FunctionCard
         title="Zitat des Monats"
-        content="Artificial Intelligence continues to evolve rapidly, with new breakthroughs coming almost every day."
+        content=""
       />
       <FunctionCard
         title="Slack-Integration"
-        content="Quantum computing promises to revolutionize technology, with advancements coming faster than expected."
+        content="."
       />
     </div>
   </div>

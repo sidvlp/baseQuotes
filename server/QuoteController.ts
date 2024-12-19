@@ -26,14 +26,18 @@ export class QuoteController {
   }
 
   async saveQuote(quoteData: QuoteData): Promise<boolean> {
-    console.log("Quote im Controller", quoteData);
-
-    const response = await client.sendQuote(quoteData);
+   // console.log("Quote im Controller", quoteData);
+    const insertedQuote = await database.saveQuote(quoteData)
+    if(insertedQuote){
+      await client.sendQuote(insertedQuote);
+      return true;
+    }
+    
     // console.log("Response im COntroller", response);
 
     //quote.slack_id = slack_ts;
     //  console.log("Quote - Slack Id", quote.slack_id);
-    return await database.saveQuote(quoteData);
+    return false;
   }
 
   async deleteQuote(quoteId: number): Promise<boolean> {
