@@ -13,8 +13,12 @@ export class QuoteController {
 
 
   //Quotes
-  async getQuoteOfTheMonth(): Promise<Quote[] | null> {
-    return await database.getQutoteOfTheMonth();
+  async getQuoteOfTheMonth(year: string, month : string): Promise<Quote | null> {
+    return await database.getQutoteOfTheMonth(year, month);
+  }
+
+  async getAllQuotesOfTheMonth(): Promise<QuoteOfTheMonth[] | null> {
+    return await database.getAllQuotesOfTheMonth();
   }
 
   async getAllQuotes(): Promise<Quote[] | null> {
@@ -29,6 +33,8 @@ export class QuoteController {
    // console.log("Quote im Controller", quoteData);
     const insertedQuote = await database.saveQuote(quoteData)
     if(insertedQuote){
+   /*    console.log(insertedQuote);
+      console.log("ins:", insertedQuote.quote); */
       await client.sendQuote(insertedQuote);
       return true;
     }

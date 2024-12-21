@@ -3,7 +3,8 @@
 export const useQuotesStore = () => {
   //ref oder sonst mit pinia anstatt usestate, ToDo: Piniastore implementieren
   const quotes = useState<Quote[]>();
-  const quoteOfTheMonth = useState<Quote[]>();
+  const quoteOfTheMonth = useState<Quote>();
+  const allQuotesOfTheMonth = ref<QuoteOfTheMonth[]>([]);
   //const comments = useState<Comment[]>();
 
 
@@ -21,15 +22,30 @@ export const useQuotesStore = () => {
 
   };
 
-  const getQuoteOfTheMonth = async () => {
+  const getQuoteOfTheMonth = async (year : string, month : string) => {
 
     try {
-      const data = await $fetch<Quote[]>('/api/quotes/qotm', {
-        method: 'POST'
+      const data = await $fetch<Quote>('/api/quotes/quoteOfTheMonth', {
+        method: 'POST',
+        body: { year : year, month : month}
       });
       quoteOfTheMonth.value = data;
     //  const user = data[0].users;
-      console.log("QOTM:", quoteOfTheMonth.value[0]);
+    //  console.log("QOTM:", quoteOfTheMonth.value);
+    } catch (error) {
+      console.error('Fehler beim Laden der Zitate:', error);
+    }
+  };
+
+  const getAllQuotesOfTheMonth = async () => {
+    try {
+      const data = await $fetch<QuoteOfTheMonth[]>('/api/quotes/quoteOfTheMonth/qotm', {
+        method: 'POST',
+    
+      });
+      allQuotesOfTheMonth.value = data;
+    //  const user = data[0].users;
+  //    console.log("QOTM:", allQuotesOfTheMonth.value);
     } catch (error) {
       console.error('Fehler beim Laden der Zitate:', error);
     }
@@ -83,7 +99,9 @@ export const useQuotesStore = () => {
     quoteOfTheMonth,
     likeQuote, 
     dislikeQuote,
-    postQuote
+    postQuote,
+    getAllQuotesOfTheMonth,
+    allQuotesOfTheMonth
   };
 };
 

@@ -4,8 +4,5 @@ const controller: QuoteController = new QuoteController();
 
 export default defineEventHandler(async event => {
     const body = await readBody(event);
-  /*  console.log(body)
-    const { year, month } = body; */
-   // console.log("body")
-    return controller.getQuoteOfTheMonth();
+    return controller.getAllQuotesOfTheMonth();
 })

@@ -9,6 +9,7 @@ const supabaseClient = createClient(supabaseUrl, supabaseKey);
 
 
 export class SupabaseService implements DatabaseInterface {
+    
    async getAllUsers(): Promise<User[] | null> {
         const { data, error } = await supabase.from('users').select('*');
         if(error){
@@ -44,20 +45,34 @@ export class SupabaseService implements DatabaseInterface {
         return data;
     }
 
-    async getQutoteOfTheMonth(): Promise<Quote[] | null> {
+    async getQutoteOfTheMonth(year : string, month : string): Promise<Quote | null> {
         const { data, error } = await supabase
-            .from('quotes')
-            .select(`*, comments(*), users(*)`)
-            .order('likes', { ascending: false })
-            .limit(1)
+            .from('quotes_of_the_month')
+            .select(`*, quotes(*, comments(*), users(*))`).eq('year', year).eq('month', month).limit(1).single()
+            
 
         if (error) {
             throw new Error(error.message)
         }
 
-        //  console.log('Monat:', data);
+       //   console.log('Monat:', data.quotes);
 
-        return data;
+        return data.quotes;
+    }
+
+    async getAllQuotesOfTheMonth(): Promise<QuoteOfTheMonth[] | null> {
+        const { data, error } = await supabase
+        .from('quotes_of_the_month')
+        .select(`*`)
+        
+
+    if (error) {
+        throw new Error(error.message)
+    }
+
+   //  console.log('Zitate des Monats:', data);
+
+    return data;
     }
 
     async getQuoteById(id: number): Promise<Quote | null> {

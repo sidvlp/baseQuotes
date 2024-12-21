@@ -50,7 +50,6 @@ export type Database = {
       }
       quotes: {
         Row: {
-          [x: string]: any
           created_at: string
           id: number
           likes: number | null
@@ -120,21 +119,21 @@ export type Database = {
       quotes_of_the_month: {
         Row: {
           id: number
-          month: number | null
-          quote_id: number | null
-          year: number | null
+          month: string
+          quote_id: number
+          year: string
         }
         Insert: {
           id?: number
-          month?: number | null
-          quote_id?: number | null
-          year?: number | null
+          month: string
+          quote_id: number
+          year: string
         }
         Update: {
           id?: number
-          month?: number | null
-          quote_id?: number | null
-          year?: number | null
+          month?: string
+          quote_id?: number
+          year?: string
         }
         Relationships: [
           {

@@ -1,20 +1,19 @@
 <template>
-  <div class="min-h-screen bg-gray-100 dark:bg-gray-900 p-6">
+  <div class="min-h-screen bg-white-500 p-6">
     <div class="max-w-screen-md mx-auto">
       <form class="relative">
-        <label for="default-search" class=" text-sm font-medium text-gray-900 sr-only dark:text-white">
-          Search
-        </label>
-        <div class="relative">
-          <input type="search" id="default-search" v-model="searchQuery"
-            class="block w-full p-4 ps-10 pe-16 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            placeholder="Starte die Suche..." required />
+        <div class="flex items-center relative">
+          <div class="flex-1">
+            <input type="search" id="default-search" v-model="searchQuery"
+              class="block w-full p-4 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 bg-white-300 dark:placeholder-gray-400 text-black-100 dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              placeholder="Starte die Suche..." required />
+          </div>
 
-          <button type="button" @click="toggleFilters" class="absolute end-2 top-2/4 transform -translate-y-2/4">
-            <img src="../public/img/filter.png" alt="Filter Icon" class="w-5 h-5 cursor-pointer" />
+          <button type="button" @click="toggleFilters" 
+            class="ms-2 p-2 bg-gray-200 shadow text-white rounded-lg">
+            <img src="../public/img/filter.png" alt="Filter Icon" class="w-5 h-5" />
           </button>
         </div>
-
         <div v-if="showFilters"
           class="mt-4 p-4 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
           <div class="mb-4">
@@ -62,11 +61,12 @@
     <div class="flex justify-center items-start mt-6">
       <div class="space-y-4 max-w-screen-md w-full">
         <div v-for="quote in filteredQuotes" :key="quote.id"
-          class="bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 p-6">
+          class="bg-gray-200 border-gray-200 rounded-lg shadow-md shadowbg-gray-300 dark:border-gray-700 p-6">
           <div class="flex items-center">
             <img class="w-16 h-16 rounded-full shadow-lg mr-4" src="../public/img/profile.png" alt="Profile" />
             <div>
-              <h5 class="text-xl font-medium text-gray-900 dark:text-white">
+              <h5 class="text-xl font-serif font-medium text-black">
+                
                 {{ `${quote.users?.vorname} ${quote.users?.nachname}` || 'Name Placeholder' }}
               </h5>
               <span class="text-sm text-gray-500 dark:text-gray-400">
@@ -81,13 +81,13 @@
           </div>
 
           <div
-            class="mt-4 p-4 bg-gray-100 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+            class="mt-4 p-4 font-sans italic text-black">
             <p>{{ quote.quote }}</p>
           </div>
 
           <div v-if="quote.tags && quote.tags.length" class="mt-4 flex flex-wrap gap-2">
             <span v-for="tag in quote.tags" :key="tag"
-              class="bg-gray-200 text-gray-700 text-sm px-3 py-1 rounded-full dark:bg-gray-600 dark:text-gray-300">
+              class="bg-gray-200  text-gray-700 text-sm px-3 py-1 rounded-full dark:bg-gray-600 dark:text-gray-300">
 
               {{ tag }}
             </span>
@@ -107,7 +107,7 @@
  <!--ToDo: Doppelten Code vermeiden durch bedingte Klassen, Like/Dislike in ToggleLike ändern-->
   <div v-if="!isLikedByUser(quote.quotes_likes)">
     <button @click="quotesStore.likeQuote(quote.id, userStore.user && userStore.user.id ? userStore.user.id : 0)"
-      class="w-32 px-4 py-2 bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 flex items-center justify-center">
+      class="w-32 px-4 py-2 bg-slate-400 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300  dark:focus:ring-blue-800 flex items-center justify-center">
       <img src="../public/img/like.png" alt="Like" class="h-6 w-6 mr-2" />
       <span class="text-white">{{ quote.likes || 0 }}</span>
     </button>
@@ -116,7 +116,7 @@
  
   <div v-else>
     <button @click="quotesStore.dislikeQuote(quote.id, userStore.user && userStore.user.id ? userStore.user.id : 0)"
-      class="w-32 px-4 py-2 bg-red-700 rounded-lg hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-800 flex items-center justify-center">
+      class="w-32 px-4 py-2 bg-red-800 rounded-lg hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-800 flex items-center justify-center">
       <img src="../public/img/like.png" alt="Like" class="h-6 w-6 mr-2" />
       <span class="text-white">{{ quote.likes || 0 }}</span>
     </button>
@@ -124,26 +124,37 @@
 </div>
 
             <button @click="showComments(quote.id)"
-              class="ml-2 w-32 px-4 py-2 bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 flex items-center justify-center">
+              class="ml-2 w-32 px-4 py-2 bg-slate-400 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300  flex items-center justify-center">
               <img src="../public/img/comment.png" alt="Kommentare" class="h-6 w-6 mr-2" />
               <span class="text-white">{{ quote.comments.length }}</span>
             </button>
           </div>
 
-          <div v-if="expandedComments.has(quote.id)" class="mt-2">
+          <div v-if="expandedComments.has(quote.id)" class="mt-4">
             <ul class="space-y-2">
-              <li v-for="comment in quote.comments" class="border p-2 rounded bg-gray-50">
-                <div>
-                  <strong>{{ comment.users?.vorname || 'Unbekannt' }}</strong>: {{ comment.content }}
+              <li v-for="comment in quote.comments" class="border p-2 rounded-lg bg-gray-50">
+                <div class="flex items-center">
+                <img class="w-8 h-8 rounded-full shadow-lg mr-3" src="../public/img/profile.png" alt="Profile" />
+                <div> 
+                  {{`${ comment.users?.vorname } ${ comment.users?.nachname}` }}  <span class="text-xs text-gray-500 dark:text-gray-400">
+                  {{ `- ` + new Date(comment.created_at).toLocaleString('de-DE', {
+                  month: 'long',
+                  day: 'numeric',
+                  hour: '2-digit',
+                  minute: '2-digit',
+                  }) }}
+                    </span>
+                  
+                  <p class="text-gray-600 text-sm">{{ comment.content }}</p>
 
                 </div>
-
+                </div>
               </li>
             </ul>
-
+          
             <div class="mt-4">
-              <textarea v-model="newComment[quote.id]" placeholder="Kommentar hinzufügen..."
-                class="w-full border p-2 rounded mb-2"></textarea>
+              <textarea v-model="newComment[quote.id]" placeholder="Schreibe einen Kommentar..."
+                class="w-full border p-2 rounded-lg mb-2"></textarea>
               <button @click="submitComment(quote.id)"
                 class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Kommentar hinzufügen</button>
             </div>
@@ -283,7 +294,7 @@ async function submitComment(quoteId: number) {
   if (comment) {
     commentsStore.submitComment(quoteId, comment, userStore.user?.id);
     newComment.value[quoteId] = '';
-      quotesStore.loadQuotes();
+    quotesStore.loadQuotes();
   }
 } 
 

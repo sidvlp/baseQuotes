@@ -1,35 +1,37 @@
 
 <template>
-  <div class="p-6 dark:bg-gray-900 lg:px-12">
+  <div class="p-6 bg-gray-50 lg:px-12">
     <div class="flex items-center justify-between mb-6">
       <div>
        
-        <h1 class="text-4xl font-bold dark:text-white underline">Zitate, die das basecom Leben prägen</h1>
+        <h1 class="text-4xl font-bold text-black underline">Zitate, die das basecom Leben prägen</h1>
   
-        <p class="mt-2 text-lg text-gray-700 dark:text-gray-400">Teilen Sie Ihre Gedanken und fördern Sie den Austausch in unserem Arbeitsumfeld durch inspirierende Zitate und Diskussionen.</p>
+        <p class="mt-2 text-lg text-black">Teilen Sie Ihre Gedanken und fördern Sie den Austausch in unserem Arbeitsumfeld durch inspirierende Zitate und Diskussionen.</p>
       </div>
       
       <img
-        src="../public/img/li.jpg"
+        src="../public/img/basecom.png"
         alt="Bild"
         class="w-96 h-96 object-cover rounded-lg shadow-lg"
       />
-    </div>
 
+      
+    </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       <FunctionCard
         title="Interaktives Teilen von Zitaten"
-        content=""
+        content="Die Zitatesammlung von basecom verfolgt das Ziel den Arbeitsalltag aufzulockern. Hier kannst du lustige oder erinnerungswürdige Zitate aus deinem Arbeitsalltag mit deinen Kollegen teilen."
       />
       <FunctionCard
         title="Zitat des Monats"
-        content=""
+        content="Am 01. jeden Monats wird das Zitat des Monats gekürt. Das Zitat des Monats, ist das Zitat mit den meisten positiven Bewertungen des Vormonats."
       />
       <FunctionCard
         title="Slack-Integration"
-        content="."
+        content="Für die Zitatesammlung gibt es auch einen Slack-Channel in unserem basecom Workspace mit dem Namen 'Zitatesammlung'. "
       />
     </div>
+   
   </div>
   <div class="dark:bg-gray"></div>
 

@@ -23,7 +23,9 @@ declare global {
 
         saveComment(quiteId: number, comment: string, userId: number): Promise<boolean>;
 
-        getQutoteOfTheMonth(): Promise<Quote[] | null>;
+        getQutoteOfTheMonth(year : string , month: string): Promise<Quote | null>;
+
+        getAllQuotesOfTheMonth(): Promise<QuoteOfTheMonth[] | null>;
 
         //user
         fetchUser(email: string, vorname : string, nachname : string): Promise<User | null>;
