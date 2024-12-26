@@ -57,7 +57,7 @@ export class SlackService implements MessengerInterface {
         try {
             const response = await $fetch<SlackResponse>('http://localhost:3001/postQuote', {
                 method: 'POST',
-                body: { quote: quote[0]} , 
+                body: { quote: quote} , 
                 headers: {
                     'Content-Type': 'application/json' 
                 }

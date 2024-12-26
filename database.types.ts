@@ -50,6 +50,7 @@ export type Database = {
       }
       quotes: {
         Row: {
+          [x: string]: any
           created_at: string
           id: number
           likes: number | null
@@ -228,6 +229,7 @@ export type Database = {
       }
       users: {
         Row: {
+          [x: string]: any
           created_at: string
           email: string | null
           id: number

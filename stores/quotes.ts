@@ -63,6 +63,18 @@ export const useQuotesStore = () => {
     }
   }
 
+  const updateQuote = async (quote : Quote ) => {
+    try {  
+      await $fetch('/api/quotes/update', {
+        method: 'POST',
+        body: { quote : quote }
+      });
+      loadQuotes();
+    } catch (error) {
+      console.error('Fehler beim Liken des Zitats:', error);
+    }
+  }
+
   const dislikeQuote = async (quoteId: number, userId: number) => {
 
     try {
@@ -101,7 +113,8 @@ export const useQuotesStore = () => {
     dislikeQuote,
     postQuote,
     getAllQuotesOfTheMonth,
-    allQuotesOfTheMonth
+    allQuotesOfTheMonth,
+    updateQuote
   };
 };
 

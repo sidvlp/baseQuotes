@@ -63,6 +63,12 @@ export class QuoteController {
     return await database.dislikeQuote(quoteId, userId);
   }
 
+  async updateQuote(quote : Quote): Promise<boolean> {
+    console.log("Quote im controller", quote)
+    return await database.updateQuote(quote);
+  
+  }
+
   //Comments
   async getCommentsById(id: number): Promise<Comment[] | null> {
     return await database.getCommentsById(id);

@@ -1,75 +1,51 @@
 <template>
-  <div class="min-h-screen dark:bg-gray-900 p-6">
-    <div class="mx-auto space-y-4 max-w-screen-md w-full bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 p-6">
-      <h2 class="text-xl font-bold mb-4 dark:text-white">Neues Zitat anlegen</h2>
+  <div class="min-h-screen  p-4">
+    <div class="mx-auto space-y-4 max-w-screen-md w-full bg-gray-100 border border-gray-200 rounded-lg shadow  p-6">
+      <h2 class="underline text-xl font-bold mb-4 text-black">Neues Zitat anlegen</h2>
       <form>
         <div>
-          <textarea
-            v-model="quoteText"
-            placeholder="Zitat hier eingeben"
-            class="w-full border rounded p-2 mb-4"
-          ></textarea>
+          <textarea v-model="quoteText" placeholder="Zitat hier eingeben"
+            class="w-full border rounded p-2 mb-4"></textarea>
         </div>
         <div class="mb-4">
-          <h3 class="font-semibold mb-2 dark:text-white">Beteiligte Personen angeben:</h3>
+          <div class="flex items-center">
+            <h3 class="font-semibold underline mb-2 dark:text-black">Beteiligte Personen</h3>
+            <button type="button" @click="openUserModal"
+              class=" text-white  ml-1 mb-2 px-2 py-1 rounded-xl hover:bg-blue-700">
+              <img src="../public/img/add2.png" alt="Filter Icon" class="w-8 h-8 shadow-md" />
+            </button>
+          </div>
           <div class="flex flex-wrap gap-2 mb-2">
-            <span
-              v-for="user in selectedUsers"
-            
-              class="bg-blue-500 text-white px-3 py-1 rounded text-sm"
-            >
-            {{ `${user.vorname} ${user.nachname}`}}
-              <button 
-                @click="removeUser(user)" 
-                class="ml-2 text-white hover:text-red-400"
-              >
+            <span v-for="user in selectedUsers" class="bg-gray-600 dark:text-gray-300 px-3 py-1 rounded-full text-sm">
+              {{ `${user.vorname} ${user.nachname}` }}
+              <button @click="removeUser(user)" class="ml-2 text-white hover:text-red-400">
                 &times;
               </button>
             </span>
           </div>
-          <button 
-          type="button"
-            @click="openUserModal"
-            class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 mb-4">
-            Hinzufügen
-          </button>
         </div>
+
         <div class="mb-4">
-          <h3 class="font-semibold mb-2 dark:text-white">Tags:</h3>
+          <div class="flex items-center">
+            <h3 class="font-semibold underline mb-2 dark:text-black">Tags</h3>
+            <button type="button" @click="openTagModal"
+              class=" text-white  ml-1 mb-2 px-2 py-1 rounded-xl hover:bg-blue-700">
+              <img src="../public/img/add2.png" alt="Filter Icon" class="w-8 h-8 shadow-md" />
+            </button>
+          </div>
           <div class="flex flex-wrap gap-2 mb-2">
-            <span
-              v-for="tag in selectedTags"
-              :key="tag"
-              class="bg-blue-500 text-white px-3 py-1 rounded text-sm"
-            >
+            <span v-for="tag in selectedTags" class="bg-gray-600 dark:text-gray-300 px-3 py-1 rounded-full text-sm">
               {{ tag }}
-              <button 
-                @click="removeTag(tag)" 
-                class="ml-2 text-white hover:text-red-400"
-              >
+              <button @click="removeTag(tag)" class="ml-2 text-white hover:text-red-400">
                 &times;
               </button>
             </span>
           </div>
-          <button 
-            type="button" 
-            @click="openTagModal" 
-            class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 mb-4">
-            Hinzufügen
-          </button>
         </div>
         <div class="flex justify-end">
-          <button 
-            type="button" 
-            @click="cancelForm" 
-            class="bg-gray-300 px-4 py-2 rounded hover:bg-gray-400 mr-2">
-            Abbrechen
-          </button>
-          <button 
-            type="button" 
-            @click="validateAndOpenConfModal"
-            class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
-            Speichern
+          <button type="button" @click="validateAndOpenConfModal"
+            class="bg-green-500 shadow-md text-white px-4 py-2 rounded-xl hover:bg-green-600">
+            Anlegen
           </button>
         </div>
       </form>
@@ -79,12 +55,8 @@
       <div class="bg-white rounded-lg p-6 w-96">
         <h2 class="text-xl font-bold mb-4">Tags für das Zitat auswählen</h2>
         <div class="grid grid-cols-2 gap-2 mb-4">
-          <button
-            v-for="tag in tags"
-            :key="tag"
-            @click="toggleTag(tag)"
-            :class="['px-4 py-2 rounded-lg border text-sm',selectedTags.includes(tag) ? 'bg-blue-500 text-white border-blue-500': 'bg-gray-200 text-gray-700 border-gray-300 hover:bg-gray-300']"
-          >
+          <button v-for="tag in tags" :key="tag" @click="toggleTag(tag)"
+            :class="['px-4 py-2 rounded-lg border text-sm', selectedTags.includes(tag) ? 'bg-blue-500 text-white border-blue-500' : 'bg-gray-200 text-gray-700 border-gray-300 hover:bg-gray-300']">
             {{ tag }}
           </button>
         </div>
@@ -104,17 +76,13 @@
       <div class="bg-white rounded-lg p-6 w-96">
         <h2 class="text-xl font-bold mb-4">Verlinke die beteiligten Personen</h2>
         <div class="grid grid-cols-2 gap-2 mb-4">
-          <button
-            v-for="user in users"
-            @click="toggleUser(user)"
-            :class="[
-              'px-4 py-2 rounded-lg border text-sm',
-              selectedUsers.includes(user)
-                ? 'bg-blue-500 text-white border-blue-500'
-                : 'bg-gray-200 text-gray-700 border-gray-300 hover:bg-gray-300',
-            ]"
-          >
-            {{ `${user.vorname} ${user.nachname}`}}
+          <button v-for="user in users" @click="toggleUser(user)" :class="[
+            'px-4 py-2 rounded-lg border text-sm',
+            selectedUsers.includes(user)
+              ? 'bg-blue-500 text-white border-blue-500'
+              : 'bg-gray-200 text-gray-700 border-gray-300 hover:bg-gray-300',
+          ]">
+            {{ `${user.vorname} ${user.nachname}` }}
           </button>
         </div>
         <div class="flex justify-end">
@@ -154,7 +122,7 @@
       </div>
     </div>
   </div>
- 
+
 </template>
 
 <script setup lang="ts">
@@ -190,9 +158,9 @@ const cancelForm = () => {
 };
 
 const submitQuote = async () => {
- // console.log(selectedUsers.value);
+  // console.log(selectedUsers.value);
   if (quoteText.value.trim() !== '') {
-    const quote : QuoteData = {
+    const quote: QuoteData = {
       userId: userStore.user?.id,
       quote: quoteText.value,
       tags: selectedTags.value,
@@ -200,8 +168,8 @@ const submitQuote = async () => {
     };
     quotesStore.postQuote(quote);
     postSuccess.value = true;
-      quotesStore.loadQuotes();
-      cancelForm();
+    quotesStore.loadQuotes();
+    cancelForm();
   }
 };
 
@@ -269,11 +237,9 @@ const closeConfModal = () => {
   */
 
 
-  onMounted( async() => {
+onMounted(async () => {
 
   userStore.getAllUsers();
-  
+
 });
-</script> 
-
-
+</script>

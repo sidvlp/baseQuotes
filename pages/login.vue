@@ -84,6 +84,7 @@ onMounted(async () => {
 
   <template>
   <div>
+    <h1>baseQuotes</h1>
     <h1>Login</h1>
     <button @click="redirectToOkta">Login mit Okta</button>
   </div>

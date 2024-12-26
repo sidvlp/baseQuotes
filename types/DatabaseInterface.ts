@@ -15,6 +15,8 @@ declare global {
 
         getQuoteById(id: number): Promise<Quote | null>;
 
+        updateQuote(quote: Quote): Promise<boolean>;
+
 
         getUserQuotes(userId : number): Promise<Quote[] | null>;
 

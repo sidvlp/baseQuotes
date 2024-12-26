@@ -20,4 +20,11 @@ declare global {
         tags: string[],
         users: User[]
     }
+
+    type UpdatedQuoteData = {
+        quoteId: number | undefined,
+        quote: string,
+        tags: string[],
+        quotes_users: User[]
+    }
 }
