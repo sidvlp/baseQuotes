@@ -4,10 +4,17 @@ export const useUserStore = defineStore('user', () => {
 
     const userStore = useUserStore();  
     const user = ref<User | null>(null);
+    const access_token = ref<string>();
     const allUsers = ref<User[]>();
 
     function setUser(newUser: User) {
         user.value = newUser 
+        userStore.$patch({});
+       // console.log('User gesetzt:', user.value); 
+      }
+
+      function setAT(at: string) {
+        access_token.value = at; 
         userStore.$patch({});
        // console.log('User gesetzt:', user.value); 
       }
@@ -34,7 +41,7 @@ export const useUserStore = defineStore('user', () => {
         return [];
       }
     }
-    return { user,setUser, logoutUser, fetchUser , allUsers, getAllUsers}
+    return { user,setUser, logoutUser, fetchUser , allUsers, getAllUsers, access_token, setAT}
   },
   {
     persist: true

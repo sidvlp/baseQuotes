@@ -84,9 +84,9 @@ export class QuoteController {
   }
 
   //User
-  async fetchUser(email: string, vorname: string, nachname: string): Promise<User | null> {
+  async fetchUser(email: string, vorname: string, nachname: string, imageURL : string): Promise<User | null> {
     //   console.log("Test");
-    return await database.fetchUser(email, vorname, nachname);
+    return await database.fetchUser(email, vorname, nachname, imageURL);
   }
 
   async getUserById(id: string): Promise<User | null> {

@@ -229,11 +229,11 @@ export type Database = {
       }
       users: {
         Row: {
-          [x: string]: any
           created_at: string
           email: string | null
           id: number
           nachname: string | null
+          profile_image: string | null
           vorname: string | null
         }
         Insert: {
@@ -241,6 +241,7 @@ export type Database = {
           email?: string | null
           id?: number
           nachname?: string | null
+          profile_image?: string | null
           vorname?: string | null
         }
         Update: {
@@ -248,6 +249,7 @@ export type Database = {
           email?: string | null
           id?: number
           nachname?: string | null
+          profile_image?: string | null
           vorname?: string | null
         }
         Relationships: []

@@ -30,7 +30,7 @@ declare global {
         getAllQuotesOfTheMonth(): Promise<QuoteOfTheMonth[] | null>;
 
         //user
-        fetchUser(email: string, vorname : string, nachname : string): Promise<User | null>;
+        fetchUser(email: string, vorname : string, nachname : string, imageURL : string): Promise<User | null>;
 
         getUserById(id: string): Promise<User | null>;
 

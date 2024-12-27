@@ -31,13 +31,16 @@ const userStore = useUserStore();
 const emit = defineEmits(['close', 'confirm']);
 const selectedUsers = ref<User[]>([]);
 const users = userStore.allUsers;
-const { preSelectedUsers } = defineProps<{ preSelectedUsers: User[] }>();
+const { preSelectedUsers } = defineProps<{ preSelectedUsers?: User[] }>();
 
 
 
 onMounted(() => {
-  selectedUsers.value = preSelectedUsers.map(pre => toRaw(pre.users || pre));
-  console.log("Updated selectedUsers:", selectedUsers.value);
+if(preSelectedUsers){
+ selectedUsers.value = preSelectedUsers.map(pre => toRaw(pre.users || pre));
+  //console.log("Updated selectedUsers:", selectedUsers.value);
+}
+ 
 });
 
 const toggleUser = (user: User) => {

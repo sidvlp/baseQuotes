@@ -1,4 +1,5 @@
 <template>
+  <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
   <div class="bg-white rounded-lg p-6 w-96">
         <h2 class="text-xl font-bold mb-4">Wähle passende Tags aus</h2>
         <div class="grid grid-cols-2 gap-2 mb-4">
@@ -27,6 +28,7 @@
           </button>
         </div>
       </div>
+    </div>
   </template>
   
   <script setup lang="ts">

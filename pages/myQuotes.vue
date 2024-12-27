@@ -1,12 +1,13 @@
 <template>
-    <div class="min-h-screen pt-4">
-        <h1 class="text-2xl text-black">Meine Zitate</h1>
+    <div class=" p-4">
+        <h1 class="text-2xl text-center text-black">Meine Zitate</h1>
   
          <div v-for="quote in userQuotes" :key="quote.id">
             <Card v-if="quote" :quote="quote" :isEditable="true"/>
          </div>
     </div>
 </template>
+
 <script setup lang="ts">
 
 const userStore = useUserStore(); 

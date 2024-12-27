@@ -1,10 +1,10 @@
 <template>
-  <div class="flex justify-center items-start mt-4">
+  <div class="flex justify-center items-start">
     <div class="space-y-4 max-w-screen-md w-full">
-      <div class="bg-gray-100 border-gray-100 rounded-lg shadow-md shadowbg-gray-300 dark:border-gray-700 p-6">
-        <div class="flex items-center ml-4 justify-between">
+      <div class="bg-gray-50 border rounded-lg shadow-md p-6">
+        <div class="flex items-center justify-between">
           <div class="flex items-center">
-            <img class="w-16 h-16 rounded-full shadow-lg mr-4" src="../public/img/profile.png" alt="Profile" />
+            <img class="w-16 h-16 rounded-full shadow-lg mr-4" :src="userStore.user?.profile_image || '../public/img/profile.png'" alt="Profile" />
             <div>
               <h5 class="text-xl font-serif font-medium text-black">
                 {{ `${quote.users?.vorname} ${quote.users?.nachname}` }}
@@ -50,21 +50,23 @@
           </span>
 
         </div>
-        <div class="flex mt-6 pl-4">
+        <div class="flex mt-6">
           <div>
             <div v-if="quote.quotes_likes">
               <div v-if="!isLikedByUser(quote.quotes_likes)">
                 <button
                   @click="quotesStore.likeQuote(quote.id, userStore.user && userStore.user.id ? userStore.user.id : 0)"
-                  class="w-16 px-4 py-2 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 flex items-center justify-center">
+                  class="w-16 py-2 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300  dark:focus:ring-blue-800 flex items-center justify-center">
                   <img src="../public/img/like.png" alt="Like" class="h-6 w-6 mr-2" />
                   <span class="text-black">{{ quote.likes || 0 }}</span>
                 </button>
               </div>
+
+
               <div v-else>
                 <button
                   @click="quotesStore.dislikeQuote(quote.id, userStore.user && userStore.user.id ? userStore.user.id : 0)"
-                  class="w-32 px-4 py-2 bg-red-800 rounded-lg hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-800 flex items-center justify-center">
+                  class="w-16 py-2 bg-red-200 shadow-lg rounded-xl hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:bg-red-300 dark:hover:bg-red-700 dark:focus:ring-red-800 flex items-center justify-center">
                   <img src="../public/img/like.png" alt="Like" class="h-6 w-6 mr-2" />
                   <span class="text-white">{{ quote.likes || 0 }}</span>
                 </button>
@@ -72,7 +74,7 @@
             </div>
 
             <div v-else>
-              <button class="w-16 px-4 py-2 rounded-lg cursor-not-allowed flex items-center justify-center" disabled>
+              <button class="w-16 py-2 rounded-xl cursor-not-allowed flex items-center justify-center" disabled>
                 <img src="../public/img/like.png" alt="Like" class="h-6 w-6 mr-2" />
                 <span class="text-black">{{ quote.likes || 0 }}</span>
               </button>
@@ -80,7 +82,7 @@
           </div>
           <div v-if="quote.comments.length > 0">
             <button @click="showComments(quote.id)"
-              class="ml-2 w-16 px-4 py-2 rounded-xl hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 flex items-center justify-center">
+              :class="['ml-2 w-16 px-4 py-2 rounded-xl hover:bg-blue-300   flex items-center justify-center', expandedComments.has(quote.id) ? 'bg-blue-200 shadow-lg text-white' : ' text-gray-700']">
               <img src="../public/img/comment.png" alt="Kommentare" class="h-6 w-6 mr-2" />
               <span class="text-black">{{ quote.comments.length }}</span>
             </button>
@@ -95,11 +97,11 @@
         </div>
 
 
-        <div v-if="expandedComments.has(quote.id)" class="mt-4">
+        <div v-if="expandedComments.has(quote.id)" class="mt-6">
           <ul class="space-y-2">
-            <li v-for="comment in quote.comments" class="border p-2 rounded-lg bg-gray-50">
+            <li v-for="comment in quote.comments" class=" p-2 rounded-lg bg-gray-50">
               <div class="flex items-center">
-                <img class="w-8 h-8 rounded-full shadow-lg mr-3" src="../public/img/profile.png" alt="Profile" />
+                <img class="w-8 h-8 rounded-full shadow-lg mr-3" :src="userStore.user?.profile_image || '../public/img/profile.png'" alt="Profile" />
                 <div>
                   {{ `${comment.users?.vorname} ${comment.users?.nachname}` }} <span
                     class="text-xs text-gray-500 dark:text-gray-400">
@@ -135,29 +137,6 @@
 
   </div>
 
-  <div v-if="isTagModalOpen" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-    <div class="bg-white rounded-lg p-6 w-96">
-      <h2 class="text-xl font-bold mb-4">Tags für das Zitat auswählen</h2>
-      <div class="grid grid-cols-2 gap-2 mb-4">
-        <button v-for="tag in tags" :key="tag" @click="selectTag(tag)" :class="[
-          'px-4 py-2 rounded-lg border text-sm',
-          selectedTags.includes(tag)
-            ? 'bg-blue-500 text-white border-blue-500'
-            : 'bg-gray-200 text-gray-700 border-gray-300 hover:bg-gray-300',
-        ]">
-          {{ tag }}
-        </button>
-      </div>
-      <div class="flex justify-end">
-        <button @click="closeTagModal" class="bg-gray-300 px-4 py-2 rounded hover:bg-gray-400 mr-2">
-          Abbrechen
-        </button>
-        <button @click="confirmTags" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
-          Bestätigen
-        </button>
-      </div>
-    </div>
-  </div>
 
   <div v-if="isEditModalOpen" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
     <EditModal :quote="quote" @close="closeEditMOdal" />
@@ -169,32 +148,12 @@ const { quote, isEditable } = defineProps(['quote', 'isEditable']);
 
 //console.log("Q:", quote);
 const expandedComments = ref<Set<number>>(new Set());
-const isTagModalOpen = ref(false);
 const isEditModalOpen = ref(false);
-const selectedTags = ref<string[]>([]);
-const selectedUsers = ref<User[]>([]);
 const newComment = ref<Record<number, string>>({});
 const userStore = useUserStore()
 const quotesStore = useQuotesStore();
 const commentsStore = useCommentsStore();
 
-const tags = ['Witzig', 'Inspirierend', 'Motivierend', 'Ironisch', 'Nachdenklich', 'Kurios'];
-
-const selectTag = (tag: string) => {
-  if (selectedTags.value.includes(tag)) {
-    selectedTags.value = selectedTags.value.filter(t => t !== tag);
-  } else {
-    selectedTags.value.push(tag);
-  }
-};
-
-const selectUser = (user: User) => {
-  if (selectedUsers.value.includes(user)) {
-    selectedUsers.value = selectedUsers.value.filter(t => t !== user);
-  } else {
-    selectedUsers.value.push(user);
-  }
-};
 
 const openEditModal = () => {
   isEditModalOpen.value = true;
@@ -203,30 +162,6 @@ const openEditModal = () => {
 const closeEditMOdal = () => {
   isEditModalOpen.value = false;
 };
-
-const openTagModal = () => {
-  isTagModalOpen.value = true;
-};
-
-const closeTagModal = () => {
-  isTagModalOpen.value = false;
-};
-
-const confirmTags = () => {
-  // console.log('Ausgewählte Tags:', selectedTags.value);
-  closeTagModal();
-};
-
-const removeTag = (tag: string) => {
-  selectedTags.value = selectedTags.value.filter(t => t !== tag);
-};
-
-const removeUser = (user: User) => {
-  selectedUsers.value = selectedUsers.value.filter(u => u !== user);
-};
-
-
-
 
 
 const showComments = (quoteId: number) => {

@@ -57,7 +57,6 @@ export class SupabaseService implements DatabaseInterface {
           }
         }
       
-        // Schritt 3: Führe das Update auf der quotes-Tabelle durch
         const { data: quoteData, error: quoteError } = await supabase.from('quotes').update({
           likes: quote.likes,
           quote: quote.quote,
@@ -90,13 +89,13 @@ export class SupabaseService implements DatabaseInterface {
     }
 
 
-    async fetchUser(email: string, vorname: string, nachname: string): Promise<User | null> {
+    async fetchUser(email: string, vorname: string, nachname: string, imageURL : string): Promise<User | null> {
         const { data, error } = await supabase.from('users').select().eq('email', email).single();
 
         if (error) {
             // console.log("Fehler beim fetchen des Nutzers");
             //Kann man in einer Anfrage lösen (direkt mit insert (Email auf unique stellen))
-            const { error } = await supabase.from('users').insert({ email: email, vorname: vorname, nachname: nachname });
+            const { error } = await supabase.from('users').insert({ email: email, vorname: vorname, nachname: nachname, profile_image : imageURL });
             const { data } = await supabase.from('users').select().eq('email', email).single();
             if (error) {
                 //          console.log("Fehler beim Erstellen des Nutzers:")

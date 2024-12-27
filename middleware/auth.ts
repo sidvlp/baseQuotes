@@ -8,12 +8,15 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
   if (!userStore.user) {
     const userCookie = useCookie('user_data');
     const userId = userCookie.value;
-    
-    if (userId) {
+    const atCookie = useCookie('at');
+    const accessToken = atCookie.value;
+    if (userId && accessToken) {
       try {
         const fetchedUser = await $fetch<User>(`/api/users/${userId}`);
         userStore.setUser(fetchedUser);
         userCookie.value = null;
+        userStore.setAT(accessToken);
+        atCookie.value = null;
         return
       } catch (error) {
         console.error('Fehler beim Laden des Benutzers:', error);

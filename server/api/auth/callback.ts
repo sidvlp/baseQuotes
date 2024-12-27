@@ -27,7 +27,7 @@ export default defineEventHandler(async (event) => {
     const at = data.access_token;
     const rt = data.refresh_token;
     //       console.log(at);
-    const response = await $fetch<{ username: string }>(`${process.env.DOMAIN}/introspect`, {
+   /*  const response = await $fetch<{ username: string }>(`${process.env.DOMAIN}/introspect`, {
       method: 'POST',
       headers: {
         'Accept': 'application/json',
@@ -42,7 +42,7 @@ export default defineEventHandler(async (event) => {
     });
 
     //    console.log('Introspect:',response);
-    const username = response.username;
+    const username = response.username; */
 
     const userinfo = await $fetch<{ email: string, given_name: string, family_name: string }>(`${process.env.DOMAIN}/userinfo`, {
       method: 'GET',
@@ -55,21 +55,37 @@ export default defineEventHandler(async (event) => {
     //    console.log("Username:", username);
     //     console.log("Userinfo:", userinfo);
     //  console.log("given_name:", userinfo.given_name)
+ 
+   
+    const url = await $fetch<{proifleImageUrl : string}>('http://localhost:3001/getProfileImage', {
+      method: 'POST',
+      body: { email : userinfo.email
+      }
+    });
     const userData = {
       email: userinfo.email,
       vorname: userinfo.given_name,
-      nachname: userinfo.family_name
+      nachname: userinfo.family_name,
+      imageURL: url
     }
-    console.log(userData)
     try {
-      const user = await $fetch('/api/users/', {
+      const user = await $fetch<User>('/api/users/', {
         method: 'POST',
         body: userData,
       });
+      console.log(userData)
 
       // console.log("User in callback:", user);
 
       setCookie(event, 'user_data', String(user?.id), {
+        httpOnly: false,
+        secure: true,
+        sameSite: 'strict',
+        maxAge: 60 * 60 * 24 * 7,
+        path: '/',
+      });
+
+      setCookie(event, 'at', String(at), {
         httpOnly: false,
         secure: true,
         sameSite: 'strict',

@@ -6,13 +6,16 @@ export const useQuotesStore = () => {
   const quoteOfTheMonth = useState<Quote>();
   const allQuotesOfTheMonth = ref<QuoteOfTheMonth[]>([]);
   //const comments = useState<Comment[]>();
-
+  const userStore = useUserStore();
 
   const loadQuotes = async () => {
 
     try {
       const data = await $fetch<Quote[]>('/api/quotes/', {
-        method: 'GET'
+        method: 'GET',
+        headers: {
+          'Authorization': `${userStore.access_token}`
+        }
       });
       quotes.value = data;
      // console.log("Zitate aus DB", data);
