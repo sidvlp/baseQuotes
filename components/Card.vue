@@ -1,7 +1,7 @@
 <template>
   <div class="flex justify-center items-start">
     <div class="space-y-4 max-w-screen-md w-full">
-      <div class="bg-gray-50 border rounded-lg shadow-md p-6">
+      <div class="bg-white border rounded-lg shadow-md p-6">
         <div class="flex items-center justify-between">
           <div class="flex items-center">
             <img class="w-16 h-16 rounded-full shadow-lg mr-4" :src="userStore.user?.profile_image || '../public/img/profile.png'" alt="Profile" />
@@ -22,10 +22,12 @@
 
           <div v-if="isEditable">
             <span>
-              <button @click="openEditModal">
+              <button type="button" @click="openEditModal">
                 <img src="../public/img/edit.png" alt="Edit" class="h-6 w-6 mr-2" />
               </button>
-
+              <button type="button" @click="openDeleteModal">
+                <img src="../public/img/delete.png" alt="Delete" class="h-6 w-6 mr-2" />
+              </button>
             </span>
           </div>
 
@@ -37,16 +39,23 @@
           <p>{{ quote.quote }}</p>
         </div>
 
-        <div v-if="quote.tags && quote.tags.length" class="mt-2 flex flex-wrap gap-2 pl-4">
+        <div v-if="quote.tags && quote.tags.length" class="mt-2 flex flex-wrap gap-2 ">
           <span v-for="tag in quote.tags" :key="tag"
             class="bg-gray-200  text-gray-700 text-sm px-3 py-1 rounded-full dark:bg-gray-600 dark:text-gray-300">
             {{ tag }}
           </span>
         </div>
-        <div v-if="quote.quotes_users && quote.quotes_users.length" class="mt-2 flex flex-wrap gap-2 pl-4">
+        <div v-if="quote.quotes_users && quote.quotes_users.length" class="mt-2 flex flex-wrap gap-2">
           <span v-for="user in quote.quotes_users"
             class="bg-gray-200 text-gray-700 text-sm px-3 py-1 rounded-full dark:bg-gray-600 dark:text-gray-300">
             {{ `${user.users.vorname} ${user.users.nachname}` }}
+          </span>
+
+        </div>
+        <div v-if="quote.quotes_bus && quote.quotes_bus.length" class="mt-2 flex flex-wrap gap-2">
+          <span v-for="businessUnit in quote.quotes_bus"
+            class="bg-gray-200 text-gray-700 text-sm px-3 py-1 rounded-full dark:bg-gray-600 dark:text-gray-300">
+            {{ `${businessUnit.business_units.name}` }}
           </span>
 
         </div>
@@ -56,7 +65,7 @@
               <div v-if="!isLikedByUser(quote.quotes_likes)">
                 <button
                   @click="quotesStore.likeQuote(quote.id, userStore.user && userStore.user.id ? userStore.user.id : 0)"
-                  class="w-16 py-2 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300  dark:focus:ring-blue-800 flex items-center justify-center">
+                  class="w-16 py-2 rounded-lg  hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300  dark:focus:ring-blue-800 flex items-center justify-center">
                   <img src="../public/img/like.png" alt="Like" class="h-6 w-6 mr-2" />
                   <span class="text-black">{{ quote.likes || 0 }}</span>
                 </button>
@@ -80,22 +89,14 @@
               </button>
             </div>
           </div>
-          <div v-if="quote.comments.length > 0">
+     
             <button @click="showComments(quote.id)"
               :class="['ml-2 w-16 px-4 py-2 rounded-xl hover:bg-blue-300   flex items-center justify-center', expandedComments.has(quote.id) ? 'bg-blue-200 shadow-lg text-white' : ' text-gray-700']">
               <img src="../public/img/comment.png" alt="Kommentare" class="h-6 w-6 mr-2" />
               <span class="text-black">{{ quote.comments.length }}</span>
             </button>
           </div>
-          <div v-else>
-            <button
-              class="ml-2 w-16 px-4 py-2 rounded-xl hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 flex items-center justify-center">
-              <img src="../public/img/comment.png" alt="Kommentare" class="h-6 w-6 mr-2" />
-              <span class="text-black">{{ quote.comments.length }}</span>
-            </button>
-          </div>
-        </div>
-
+       
 
         <div v-if="expandedComments.has(quote.id)" class="mt-6">
           <ul class="space-y-2">
@@ -141,6 +142,10 @@
   <div v-if="isEditModalOpen" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
     <EditModal :quote="quote" @close="closeEditMOdal" />
   </div>
+
+  <div v-if="isDeleteModalOpen">
+    <DeleteModal :quote="quote" @close="closeDeleteModal" />
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -149,6 +154,7 @@ const { quote, isEditable } = defineProps(['quote', 'isEditable']);
 //console.log("Q:", quote);
 const expandedComments = ref<Set<number>>(new Set());
 const isEditModalOpen = ref(false);
+const isDeleteModalOpen = ref(false);
 const newComment = ref<Record<number, string>>({});
 const userStore = useUserStore()
 const quotesStore = useQuotesStore();
@@ -161,6 +167,14 @@ const openEditModal = () => {
 
 const closeEditMOdal = () => {
   isEditModalOpen.value = false;
+};
+
+const openDeleteModal = () => {
+  isDeleteModalOpen.value = true;
+};
+
+const closeDeleteModal = () => {
+  isDeleteModalOpen.value = false;
 };
 
 

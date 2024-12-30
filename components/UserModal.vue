@@ -37,6 +37,7 @@ const { preSelectedUsers } = defineProps<{ preSelectedUsers?: User[] }>();
 
 onMounted(() => {
 if(preSelectedUsers){
+    console.log("pres", preSelectedUsers);
  selectedUsers.value = preSelectedUsers.map(pre => toRaw(pre.users || pre));
   //console.log("Updated selectedUsers:", selectedUsers.value);
 }

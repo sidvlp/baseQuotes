@@ -5,17 +5,14 @@ export const useQuotesStore = () => {
   const quotes = useState<Quote[]>();
   const quoteOfTheMonth = useState<Quote>();
   const allQuotesOfTheMonth = ref<QuoteOfTheMonth[]>([]);
+  const userQuotes = ref<Quote[] | null>(null);
   //const comments = useState<Comment[]>();
-  const userStore = useUserStore();
 
   const loadQuotes = async () => {
 
     try {
-      const data = await $fetch<Quote[]>('/api/quotes/', {
-        method: 'GET',
-        headers: {
-          'Authorization': `${userStore.access_token}`
-        }
+      const data = await $api<Quote[]>('/api/quotes/', {
+        method: 'GET'
       });
       quotes.value = data;
      // console.log("Zitate aus DB", data);
@@ -23,6 +20,14 @@ export const useQuotesStore = () => {
       console.error('Fehler beim Laden der Zitate:', error);
     }
 
+  };
+
+  const fetchUserQuotes = async (userId : number) => {
+    const data = await $fetch<Quote[]>(`/api/quotes/${userId}`, {
+      method: 'POST',
+    });
+    userQuotes.value = data;
+    console.log("UserQuotes:", userQuotes.value);
   };
 
   const getQuoteOfTheMonth = async (year : string, month : string) => {
@@ -78,6 +83,17 @@ export const useQuotesStore = () => {
     }
   }
 
+  const deleteQuote = async (quoteId : number ) => {
+    try {  
+      await $fetch(`/api/quotes/${quoteId}`, {
+        method: 'DELETE',
+      });
+      loadQuotes();
+    } catch (error) {
+      console.error('Fehler beim Löschen des Zitats:', error);
+    }
+  }
+
   const dislikeQuote = async (quoteId: number, userId: number) => {
 
     try {
@@ -117,7 +133,9 @@ export const useQuotesStore = () => {
     postQuote,
     getAllQuotesOfTheMonth,
     allQuotesOfTheMonth,
-    updateQuote
+    updateQuote,
+    deleteQuote,
+    fetchUserQuotes
   };
 };
 

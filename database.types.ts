@@ -9,6 +9,21 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      business_units: {
+        Row: {
+          id: number
+          name: string
+        }
+        Insert: {
+          id?: number
+          name: string
+        }
+        Update: {
+          id?: number
+          name?: string
+        }
+        Relationships: []
+      }
       comments: {
         Row: {
           author: number | null
@@ -80,6 +95,39 @@ export type Database = {
             columns: ["userId"]
             isOneToOne: false
             referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quotes_bus: {
+        Row: {
+          bu_id: number
+          id: number
+          quote_id: number
+        }
+        Insert: {
+          bu_id: number
+          id?: number
+          quote_id: number
+        }
+        Update: {
+          bu_id?: number
+          id?: number
+          quote_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quotes_bus_bu_id_fkey"
+            columns: ["bu_id"]
+            isOneToOne: false
+            referencedRelation: "business_units"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quotes_bus_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: false
+            referencedRelation: "quotes"
             referencedColumns: ["id"]
           },
         ]

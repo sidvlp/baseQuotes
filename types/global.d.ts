@@ -7,6 +7,7 @@ declare global {
     type User = Tables<'users'>;
     type QuotesLikes = Tables<'quotes_likes'>;
     type QuoteOfTheMonth = Tables<'quotes_of_the_month'>
+    type BusinessUnit = Tables<'business_units'>
 
     type Userinfo = {
         email : string,
@@ -18,7 +19,8 @@ declare global {
         userId: number | undefined,
         quote: string,
         tags: string[],
-        users: User[]
+        users: User[],
+        businessUnits: BusinessUnit[]
     }
 
     type UpdatedQuoteData = {

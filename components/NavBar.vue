@@ -1,7 +1,6 @@
 <template>
   <nav class="bg-white dark:bg-gray-600 justify-between w-full z-20 border-b border-gray-200 dark:border-gray-600">
     <div class="flex items-center w-full p-4">
-      <!-- Logo und Link -->
       <NuxtLink 
         to="/" 
         :class="['flex space-x-3 rtl:space-x-reverse self-center text-2xl whitespace-nowrap', isActive('/') ? 'text-blue-200' : 'text-white hover:text-blue-200 active:text-blue-200']">
@@ -9,7 +8,6 @@
         baseQuotes
       </NuxtLink>
 
-      <!-- Hamburger Icon für mobile Ansicht -->
       <div class="md:hidden flex ml-auto">
         <button @click="toggleMenu" type="button" class="text-white">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-6 h-6">
@@ -18,7 +16,6 @@
         </button>
       </div>
 
-      <!-- Menü für große Bildschirme (Desktop) -->
       <div class="hidden md:flex flex-1 ml-10">
         <ul class="flex flex-col p-4 md:p-0 mt-6 font-medium border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-white dark:bg-gray-600 md:dark:bg-gray-600 dark:border-gray-700">
           <li>
@@ -40,15 +37,14 @@
         </ul>
       </div>
 
-      <!-- Menü Dropdown für Profil (Mobile und Desktop) -->
       <div class="flex rtl:space-x-reverse">
         <button @click="navigateToCreateQuote" type="button"
-          class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg shadow-lg text-sm px-4 py-2 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+          class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg  text-sm px-4 py-2 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
           Zitat anlegen
         </button>
         <div class="relative ml-4">
-          <button @click="toggleDropdown" class="flex items-center text-gray-800">
-            <img :src="userStore.user.profile_image || '../public/img/profile.png'" alt="Profile" class="w-8 h-8 rounded-full" />
+          <button type="menu" @click="toggleDropdown" class="flex items-center text-gray-800">
+            <img :src="userStore.user?.profile_image || '../public/img/profile.png'" alt="Profile" class="w-8 h-8 rounded-full" />
           </button>
           <div v-if="isDropdownOpen" class="absolute right-0 mt-2 w-48 z-20 bg-white shadow-lg rounded-lg">
             <ul class="py-2">
@@ -113,10 +109,11 @@
   };
   
   const logout = async () => {
+    console.log("Logout Navbar");
     try {
   
       userStore.logoutUser();
-      router.push('/login');
+     router.push('/login');
     } catch (error) {
       console.error('Fehler beim Abmelden:', error);
     }

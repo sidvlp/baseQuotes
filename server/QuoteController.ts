@@ -46,6 +46,10 @@ export class QuoteController {
     return false;
   }
 
+  async getBusinessUnits(): Promise<BusinessUnit[] | null> {
+    return database.getBusinessUnits();
+  }
+
   async deleteQuote(quoteId: number): Promise<boolean> {
 
     return await database.deleteQuote(quoteId);

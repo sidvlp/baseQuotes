@@ -3,8 +3,8 @@ import { QuoteController } from '~/server/QuoteController';
 const controller: QuoteController = new QuoteController();
 
 export default defineEventHandler(async event => {
-    const body = await readBody(event);
-    console.log("ID in API:", body);
-    const userId = body as number;
-    return controller.getUserQuotes(userId);
+    const { id } = event.context.params as { id?: number };
+
+console.log(id);
+    return controller.getUserQuotes(id as number);
 })

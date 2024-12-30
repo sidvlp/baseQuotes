@@ -19,7 +19,10 @@ export const useUserStore = defineStore('user', () => {
        // console.log('User gesetzt:', user.value); 
       }
     function logoutUser(){
+    //  router.push('/login');
       user.value = null;
+      access_token.value = '';
+      console.log("Logout im store");
     }  
     async function fetchUser(userId : string){
       try {

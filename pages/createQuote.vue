@@ -1,22 +1,26 @@
 <template>
-  <div class="min-h-screen  p-4">
-    <div class="mx-auto space-y-4 max-w-screen-md w-full bg-gray-100 border border-gray-200 rounded-lg shadow  p-6">
-      <h2 class="underline text-xl font-bold mb-4 text-black">Neues Zitat anlegen</h2>
+  <div class="min-h-screen p-6 bg-gray-50">
+    <div class="max-w-screen-md mx-auto space-y-6 bg-white border border-gray-200 rounded-lg shadow-lg p-8">
+      <h2 class="underline text-2xl font-semibold text-black mb-6">Neues Zitat anlegen</h2>
       <form>
-        <div>
+        <div class="mb-6">
           <textarea v-model="quoteText" placeholder="Zitat hier eingeben"
-            class="w-full border rounded p-2 mb-4"></textarea>
+            class="w-full border border-gray-300 rounded-lg p-4 mb-4 text-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
         </div>
-        <div class="mb-4">
-          <div class="flex items-center">
-            <h3 class="font-semibold underline mb-2 dark:text-black">Beteiligte Personen</h3>
+
+        <div class="mb-6">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-lg dark:text-black">
+              Beteiligte Personen <span class="text-gray-500 text-sm">(Optional)</span>
+            </h3>
             <button type="button" @click="openUserModal"
-              class=" text-white  ml-1 mb-2 px-2 py-1 rounded-xl hover:bg-blue-700">
-              <img src="../public/img/add2.png" alt="Filter Icon" class="w-8 h-8 shadow-md" />
+              class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+              <img src="../public/img/add2.png" alt="Filter Icon" class="w-6 h-6" />
             </button>
           </div>
-          <div class="flex flex-wrap gap-2 mb-2">
-            <span v-for="user in selectedUsers" class="bg-gray-600 dark:text-gray-300 px-3 py-1 rounded-full text-sm">
+          <div class="flex flex-wrap gap-2 mt-2">
+            <span v-for="user in selectedUsers" :key="user.id"
+              class="bg-gray-600 text-white px-4 py-1 rounded-full text-sm">
               {{ `${user.vorname} ${user.nachname}` }}
               <button @click="removeUser(user)" class="ml-2 text-white hover:text-red-400">
                 &times;
@@ -25,16 +29,17 @@
           </div>
         </div>
 
-        <div class="mb-4">
-          <div class="flex items-center">
-            <h3 class="font-semibold underline mb-2 dark:text-black">Tags</h3>
+        <div class="mb-6">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-lg dark:text-black">Tags <span class="text-gray-500 text-sm">(Optional)</span>
+            </h3>
             <button type="button" @click="openTagModal"
-              class=" text-white  ml-1 mb-2 px-2 py-1 rounded-xl hover:bg-blue-700">
-              <img src="../public/img/add2.png" alt="Filter Icon" class="w-8 h-8 shadow-md" />
+              class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+              <img src="../public/img/add2.png" alt="Filter Icon" class="w-6 h-6" />
             </button>
           </div>
-          <div class="flex flex-wrap gap-2 mb-2">
-            <span v-for="tag in selectedTags" class="bg-gray-600 dark:text-gray-300 px-3 py-1 rounded-full text-sm">
+          <div class="flex flex-wrap gap-2 mt-2">
+            <span v-for="tag in selectedTags" :key="tag" class="bg-gray-600 text-white px-4 py-1 rounded-full text-sm">
               {{ tag }}
               <button @click="removeTag(tag)" class="ml-2 text-white hover:text-red-400">
                 &times;
@@ -42,59 +47,49 @@
             </span>
           </div>
         </div>
+
+        <div class="mb-6">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-lg dark:text-black">
+              Abteilung <span class="text-gray-500 text-sm">(Optional)</span>
+            </h3>
+            <button type="button" @click="openBusinessUnitModal"
+              class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+              <img src="../public/img/add2.png" alt="Filter Icon" class="w-6 h-6" />
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-2">
+            <span v-for="businessUnit in selectedBusinessUnits" :key="businessUnit.id"
+              class="bg-gray-600 text-white px-4 py-1 rounded-full text-sm">
+              {{ `${businessUnit.name}` }}
+              <button @click="removeBusinessUnit(businessUnit)" class="ml-2 text-white hover:text-red-400">
+                &times;
+              </button>
+            </span>
+          </div>
+        </div>
+
         <div class="flex justify-end">
           <button type="button" @click="validateAndOpenConfModal"
-            class="bg-green-500 shadow-md text-white px-4 py-2 rounded-xl hover:bg-green-600">
+            class="bg-green-500 shadow-md text-white px-6 py-3 rounded-xl hover:bg-green-600 transition duration-300">
             Anlegen
           </button>
         </div>
       </form>
     </div>
 
-    <div v-if="isTagModalOpen" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div class="bg-white rounded-lg p-6 w-96">
-        <h2 class="text-xl font-bold mb-4">Tags für das Zitat auswählen</h2>
-        <div class="grid grid-cols-2 gap-2 mb-4">
-          <button v-for="tag in tags" :key="tag" @click="toggleTag(tag)"
-            :class="['px-4 py-2 rounded-lg border text-sm', selectedTags.includes(tag) ? 'bg-blue-500 text-white border-blue-500' : 'bg-gray-200 text-gray-700 border-gray-300 hover:bg-gray-300']">
-            {{ tag }}
-          </button>
-        </div>
-        <div class="flex justify-end">
-          <button @click="closeTagModal" class="bg-gray-300 px-4 py-2 rounded hover:bg-gray-400 mr-2">
-            Abbrechen
-          </button>
-          <button @click="confirmTags" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
-            Bestätigen
-          </button>
-        </div>
-      </div>
+
+    <div v-if="isTagModalOpen">
+      <TagModal :pre-selected-tags="selectedTags" @close="closeTagModal" @confirm="confirmTags" />
     </div>
 
-
-    <div v-if="isUserModalOpen" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div class="bg-white rounded-lg p-6 w-96">
-        <h2 class="text-xl font-bold mb-4">Verlinke die beteiligten Personen</h2>
-        <div class="grid grid-cols-2 gap-2 mb-4">
-          <button v-for="user in users" @click="toggleUser(user)" :class="[
-            'px-4 py-2 rounded-lg border text-sm',
-            selectedUsers.includes(user)
-              ? 'bg-blue-500 text-white border-blue-500'
-              : 'bg-gray-200 text-gray-700 border-gray-300 hover:bg-gray-300',
-          ]">
-            {{ `${user.vorname} ${user.nachname}` }}
-          </button>
-        </div>
-        <div class="flex justify-end">
-          <button @click="closeUserModal" class="bg-gray-300 px-4 py-2 rounded hover:bg-gray-400 mr-2">
-            Abbrechen
-          </button>
-          <button @click="confirmUsers" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
-            Bestätigen
-          </button>
-        </div>
-      </div>
+    <div v-if="isUserModalOpen">
+        <UserModal :pre-selected-users="selectedUsers" @close="closeUserModal" @confirm="confirmUsers" />
     </div>
+
+    <div v-if="isBusinessUnitModalOpen">
+  <BusinessUnitModal :pre-selected-business-units="selectedBusinessUnits" @close="closeBusinessUnitModal" @confirm="confirmBusinessUnits" />
+</div>
 
     <div v-if="isConfirmationModalOpen" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
       <div class="bg-white rounded-lg p-6 w-80">
@@ -102,7 +97,8 @@
           <h3 class="text-lg font-semibold mb-4">Erfolg!</h3>
           <p class="text-sm text-gray-600 mb-6">Zitat erfolgreich gepostet.</p>
           <div class="flex justify-end">
-            <button @click="closeConfModal" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+            <button @click="closeConfModal"
+              class="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition duration-200">
               OK
             </button>
           </div>
@@ -111,10 +107,12 @@
           <h3 class="text-lg font-semibold mb-4">Zitat posten?</h3>
           <p class="text-sm text-gray-600 mb-6">Sind Sie sicher, dass Sie das Zitat posten möchten?</p>
           <div class="flex justify-end">
-            <button @click="closeConfModal" class="bg-gray-300 px-4 py-2 rounded hover:bg-gray-400 mr-2">
+            <button @click="closeConfModal"
+              class="bg-gray-300 px-6 py-3 rounded-lg hover:bg-gray-400 mr-2 transition duration-200">
               Abbrechen
             </button>
-            <button @click="submitQuote" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+            <button @click="submitQuote"
+              class="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition duration-200">
               Ja, posten
             </button>
           </div>
@@ -122,12 +120,9 @@
       </div>
     </div>
   </div>
-
 </template>
 
 <script setup lang="ts">
-
-
 
 const userStore = useUserStore();
 const quotesStore = useQuotesStore();
@@ -139,9 +134,10 @@ const isConfirmationModalOpen = ref(false);
 const postSuccess = ref(false);
 const users = userStore.allUsers;
 const tags = ['Witzig', 'Inspirierend', 'Motivierend', 'Ironisch', 'Nachdenklich', 'Kurios'];
-
+const isBusinessUnitModalOpen = ref(false);
 const isUserModalOpen = ref(false);
 const selectedUsers = ref<User[]>([]);
+  const selectedBusinessUnits = ref<BusinessUnit[]>([]);
 
 const validateAndOpenConfModal = () => {
   if (quoteText.value.trim() === '') {
@@ -158,13 +154,13 @@ const cancelForm = () => {
 };
 
 const submitQuote = async () => {
-  // console.log(selectedUsers.value);
   if (quoteText.value.trim() !== '') {
     const quote: QuoteData = {
       userId: userStore.user?.id,
       quote: quoteText.value,
       tags: selectedTags.value,
-      users: selectedUsers.value
+      users: selectedUsers.value,
+      businessUnits: selectedBusinessUnits.value
     };
     quotesStore.postQuote(quote);
     postSuccess.value = true;
@@ -173,28 +169,28 @@ const submitQuote = async () => {
   }
 };
 
-const toggleTag = (tag: string) => {
-  if (selectedTags.value.includes(tag)) {
-    selectedTags.value = selectedTags.value.filter(t => t !== tag);
-  } else {
-    selectedTags.value.push(tag);
-  }
-};
+const openBusinessUnitModal = () => {
+    isBusinessUnitModalOpen.value = true;
+}
 
-const toggleUser = (user: User) => {
-  if (selectedUsers.value.includes(user)) {
-    selectedUsers.value = selectedUsers.value.filter(t => t !== user);
-  } else {
-    selectedUsers.value.push(user);
-  }
-};
-//ToDo: Boolean anstatt 2 methoden zum öffnen und schließen
+const closeBusinessUnitModal = () => {
+    isBusinessUnitModalOpen.value = false;
+}
+
+
+
+
+
 const removeTag = (tag: string) => {
   selectedTags.value = selectedTags.value.filter(t => t !== tag);
 };
 
 const removeUser = (user: User) => {
   selectedUsers.value = selectedUsers.value.filter(u => u !== user);
+};
+
+const removeBusinessUnit = (businessUnit: BusinessUnit) => {
+  selectedBusinessUnits.value = selectedBusinessUnits.value.filter(bu => bu !== businessUnit);
 };
 
 const openTagModal = () => {
@@ -213,12 +209,18 @@ const closeUserModal = () => {
   isUserModalOpen.value = false;
 };
 
-const confirmTags = () => {
+const confirmTags = (tags : string[]) => {
+  selectedTags.value = tags;
   closeTagModal();
 };
 
-const confirmUsers = () => {
+const confirmUsers = (users : User[]) => {
+  selectedUsers.value = users;
   closeUserModal();
+};
+
+const confirmBusinessUnits = (businessUnits: BusinessUnit[]) => {
+  selectedBusinessUnits.value = businessUnits;
 };
 
 
@@ -227,19 +229,7 @@ const closeConfModal = () => {
   postSuccess.value = false;
 };
 
-/* onMounted(async() => {
-  try {
-    users.value = await userStore.getAllUsers();
-  } catch (error) {
-    console.error('Error loading users:', error);
-  }
-})
-  */
-
-
 onMounted(async () => {
-
   userStore.getAllUsers();
-
 });
 </script>

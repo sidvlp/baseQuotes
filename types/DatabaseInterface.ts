@@ -20,6 +20,8 @@ declare global {
 
         getUserQuotes(userId : number): Promise<Quote[] | null>;
 
+        getBusinessUnits(): Promise<BusinessUnit[] | null>;
+
         //comments
         getCommentsById(id: number): Promise<Comment[] | null>
 

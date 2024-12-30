@@ -1,9 +1,12 @@
 <template>
-    <div class=" p-4">
+    <div class="min-h-screen bg-gray-50 p-4">
         <h1 class="text-2xl text-center text-black">Meine Zitate</h1>
-  
-         <div v-for="quote in userQuotes" :key="quote.id">
+        <div class="flex justify-center items-start mt-4">
+          <div class="space-y-4 max-w-screen-md w-full">
+         <div v-for="quote in quotes" :key="quote.id" class="">
             <Card v-if="quote" :quote="quote" :isEditable="true"/>
+         </div>
+         </div>
          </div>
     </div>
 </template>
@@ -12,21 +15,15 @@
 
 const userStore = useUserStore(); 
 const user = ref(userStore.user); 
+const quotesStore = useQuotesStore();
+const quotes = quotesStore.quotes;
 
-const userQuotes = ref<Quote[] | null>(null);
-console.log("userqoutes:", userQuotes);
+//console.log("userqoutes:", userQuotes);
 
-const fetchUserQuotes = async () => {
-  const data = await $fetch<Quote[]>('/api/quotes/userQuotes', {
-    method: 'POST',
-    body: JSON.stringify(userStore.user?.id)
-  });
-  userQuotes.value = data;
-  console.log("UserQuotes:", userQuotes.value);
-};
+
 
 onMounted(async () => {
-    await fetchUserQuotes();
+    await quotesStore.fetchUserQuotes(userStore.user?.id as number);
 })
 
 </script>
