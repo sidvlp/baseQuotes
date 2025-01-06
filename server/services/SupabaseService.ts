@@ -161,7 +161,7 @@ export class SupabaseService implements DatabaseInterface {
             .order('created_at', { ascending: sortOrder === 'desc' });
 
 
-     //   console.log("Zitate cross:", data);
+      // console.log("Zitate cross:", data);
 
         if (error) {
             return null;
@@ -172,8 +172,9 @@ export class SupabaseService implements DatabaseInterface {
 
     async getUserQuotes(userId: number): Promise<Quote[] | null> {
         //  console.log("UserId in SB Service:", userId);
-
-        const { data, error } = await supabaseClient.from('quotes').select('*, quotes_likes(*), quotes_bus(*, business_units(*)),comments(*, users(*)), users(*), quotes_users(*, users(*))').eq('userId', userId);
+const sortOrder = 'desc';
+        const { data, error } = await supabaseClient.from('quotes').select('*, quotes_likes(*), quotes_bus(*, business_units(*)),comments(*, users(*)), users(*), quotes_users(*, users(*))')
+        .eq('userId', userId).order('created_at', { ascending: sortOrder === 'desc' });;
 
         // console.log("Zitate by ID:", data);
 
@@ -184,11 +185,27 @@ export class SupabaseService implements DatabaseInterface {
         return data;
     }
 
+    async dumpQuotes(quotes: string[]) {
+        const quotesToInsert = quotes.map(quote => ({
+            quote: quote,
+            userId: 40 
+        }));
+    
+        const { data, error: insertError } = await supabaseClient.from('quotes').insert(quotesToInsert);
+    
+        if (insertError) {
+            console.error("Fehler beim Einfügen der Zitate:", insertError);
+        } else {
+            console.log("Zitate erfolgreich eingefügt:", data);
+        }
+    }
+    
 
 
     async saveQuote(quoteData: QuoteData): Promise<Quote | null> {
-        //ToDo: Slack User authentifizieren: User-Id mit Slack-Id mappen
-        // console.log("Quote im SB-Service:", quoteData);
+        console.log("Quote im SB-Service:", quoteData);
+
+    //    this.dumpQuotes(quotes);
 
         const { data: quote, error : insertError} = await supabaseClient.from('quotes').insert({
             quote: quoteData.quote,
@@ -201,32 +218,49 @@ export class SupabaseService implements DatabaseInterface {
             return null;
         }
 
-        const quoteUserLinks = quoteData.users.map((user) => ({
-            quote_id: quote.id,
-            user_id: user.id,
-        }));
-
-        console.log(quoteUserLinks);
-
-        const { error: linkError } = await supabaseClient.from('quotes_users').insert(quoteUserLinks);
-        if (linkError) {
-            console.log("Error beim Linken:", linkError);
+        if(quoteData.users){
+            const quoteUserLinks = quoteData.users.map((user) => ({
+                quote_id: quote.id,
+                user_id: user.id,
+            }));
+            console.log(quoteUserLinks);
+            const { error: linkError } = await supabaseClient.from('quotes_users').insert(quoteUserLinks);
+            if (linkError) {
+                console.log("Error beim Linken:", linkError);
+            }
         }
 
-
-        const quoteBusinessUnitLink = quoteData.businessUnits.map((businessUnits) => ({
+        if (quoteData.emails) {
+            const users = await this.getUserIdsByEmails(quoteData.emails);
+            console.log("userIds", users);
+            if(users){
+                const quoteUserLinks = users.map((user) => ({
+                quote_id: quote.id,
+                user_id: user.id, 
+            }));
+            console.log(quoteUserLinks);
+        
+            const { error: linkError } = await supabaseClient.from('quotes_users').insert(quoteUserLinks);
+            if (linkError) {
+                console.log("Error beim Slack Users Linken:", linkError);
+            }}
+           
+        }
+        
+       
+        const quoteBusinessUnitLink = quoteData.departments.map((departments) => ({
             quote_id: quote.id,
-            bu_id: businessUnits.id,
+            bu_id: departments.id,
         }));
 
         console.log(quoteBusinessUnitLink);
 
         const { error } = await supabaseClient.from('quotes_bus').insert(quoteBusinessUnitLink);
         if (error) {
-            console.log("Error beim Linken:", error);
+            console.log("Error beim BU Linken:", error);
         }
 
-        const { data: insertedQuote } = await supabaseClient.from('quotes').select('*, users(*), quotes_users(*, users(*))').eq('id', quote.id) as { data: Quote | null };
+        const { data: insertedQuote } = await supabaseClient.from('quotes').select('*, users(*),quotes_bus(*, business_units(*)), quotes_users(*, users(*))').eq('id', quote.id) as { data: Quote | null };
         console.log("Zitat:", insertedQuote);
         if (error) {
             console.log("Error beim Speichern des Zitats in SB:", error);
@@ -235,6 +269,16 @@ export class SupabaseService implements DatabaseInterface {
 
         return insertedQuote;
     }
+
+    async getUserIdsByEmails(email : string[]): Promise<User[] | null>{
+            const {data,error} = await supabaseClient.from('users').select().eq('email', email);
+            if(error) {
+                console.log('Error beim Fetchen der UsersIDs', error);
+                return null;
+            }
+            return data;
+    }
+    
 
     async deleteQuote(quoteId: number): Promise<boolean> {
         const { error } = await supabaseClient.from('quotes').delete().eq('id', quoteId);
@@ -343,3 +387,5 @@ export class SupabaseService implements DatabaseInterface {
     }
 
 };
+
+

@@ -1,6 +1,6 @@
 <template>
-  <nav class="bg-white dark:bg-gray-600 justify-between w-full z-20 border-b border-gray-200 dark:border-gray-600">
-    <div class="flex items-center w-full p-4">
+ <nav class="bg-white dark:bg-gray-600 w-full z-20 border-b border-gray-200 dark:border-gray-600">
+  <div class="flex items-center justify-between w-full p-4">
       <NuxtLink 
         to="/" 
         :class="['flex space-x-3 rtl:space-x-reverse self-center text-2xl whitespace-nowrap', isActive('/') ? 'text-blue-200' : 'text-white hover:text-blue-200 active:text-blue-200']">
@@ -39,39 +39,40 @@
 
       <div class="flex rtl:space-x-reverse">
         <button @click="navigateToCreateQuote" type="button"
-          class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg  text-sm px-4 py-2 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+          :class="['block', isActive('/createQuote') ? 'text-sm px-4 py-2 text-center rounded-lg text-white bg-blue-900':'text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg  text-sm px-4 py-2 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800']">
           Zitat anlegen
         </button>
-        <div class="relative ml-4">
-          <button type="menu" @click="toggleDropdown" class="flex items-center text-gray-800">
-            <img :src="userStore.user?.profile_image || '../public/img/profile.png'" alt="Profile" class="w-8 h-8 rounded-full" />
-          </button>
-          <div v-if="isDropdownOpen" class="absolute right-0 mt-2 w-48 z-20 bg-white shadow-lg rounded-lg">
-            <ul class="py-2">
-              <li>
-                <NuxtLink
-                  to="/profile"
-                  :class="['block px-4 py-2 text-gray-800 hover:bg-blue-700 hover:text-white', isActive('/profile') ? 'bg-blue-700 text-white' : '']">
-                  Mein Profil
-                </NuxtLink>
-              </li>
-              <li>
-                <NuxtLink
-                  to="/myQuotes"
-                  :class="['block px-4 py-2 text-gray-800 hover:bg-blue-700 hover:text-white', isActive('/myQuotes') ? 'bg-blue-700 text-white' : '']">
-                  Meine Zitate
-                </NuxtLink>
-              </li>
-              <li>
-                <button @click="logout" class="block px-4 py-2 text-gray-800 hover:bg-blue-700 hover:text-white">
-                  Abmelden
-                </button>
-              </li>
-            </ul>
-          </div>
+        <div class="relative ml-4" ref="dropdown">
+        <button type="menu" @click="toggleDropdown" class="flex items-center text-gray-800">
+          <img :src="userStore.user?.profile_image || '../public/img/profile.png'" alt="Profile" class="w-8 h-8 rounded-full" />
+        </button>
+        <div v-if="isDropdownOpen" class="absolute right-0 mt-2 w-48 z-20 bg-white shadow-lg rounded-lg">
+          <ul class="py-2">
+            <li>
+              <NuxtLink
+                to="/profile"
+                :class="['block px-4 py-2 text-gray-800 hover:bg-blue-700 hover:text-white', isActive('/profile') ? 'bg-blue-700 text-white' : '']">
+                Mein Profil
+              </NuxtLink>
+            </li>
+            <li>
+              <NuxtLink
+                to="/myQuotes"
+                :class="['block px-4 py-2 text-gray-800 hover:bg-blue-700 hover:text-white', isActive('/myQuotes') ? 'bg-blue-700 text-white' : '']">
+                Meine Zitate
+              </NuxtLink>
+            </li>
+            <li>
+              <button @click="logout" class="block px-4 py-2 text-gray-800 hover:bg-blue-700 hover:text-white">
+                Abmelden
+              </button>
+            </li>
+          </ul>
         </div>
       </div>
     </div>
+      </div>
+    
 
     <!-- Mobile Menu -->
     <div v-if="isMenuOpen" class="md:hidden flex flex-col space-y-4 mt-4 p-4 bg-gray-50 dark:bg-gray-600">

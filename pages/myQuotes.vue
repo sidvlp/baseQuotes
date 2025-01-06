@@ -4,7 +4,7 @@
         <div class="flex justify-center items-start mt-4">
           <div class="space-y-4 max-w-screen-md w-full">
          <div v-for="quote in quotes" :key="quote.id" class="">
-            <Card v-if="quote" :quote="quote" :isEditable="true"/>
+            <Card v-if="quote" :quote="quote" :isEditable="true" :isQuoteOfTheMonth="quote.isQuoteOfTheMonth"/>
          </div>
          </div>
          </div>
@@ -13,12 +13,12 @@
 
 <script setup lang="ts">
 
-const userStore = useUserStore(); 
-const user = ref(userStore.user); 
-const quotesStore = useQuotesStore();
-const quotes = quotesStore.quotes;
 
-//console.log("userqoutes:", userQuotes);
+const userStore = useUserStore(); 
+const quotesStore = useQuotesStore();
+const quotes = quotesStore.userQuotes;
+
+console.log("userqoutes:", quotes);
 
 
 

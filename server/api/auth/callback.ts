@@ -57,16 +57,24 @@ export default defineEventHandler(async (event) => {
     //  console.log("given_name:", userinfo.given_name)
  
    
-    const url = await $fetch<{proifleImageUrl : string}>('http://localhost:3001/getProfileImage', {
-      method: 'POST',
-      body: { email : userinfo.email
-      }
-    });
+    let imageURL = null;
+
+    try {
+      const profileResponse = await $fetch<{ profileImageUrl: string }>('http://localhost:3001/getProfileImage', {
+        method: 'POST',
+        body: { email: userinfo.email },
+      });
+      imageURL = profileResponse?.profileImageUrl || null;
+    } catch (error) {
+      console.log("Fehler beim Abrufen des Profilbilds: ", error);
+      imageURL = null; 
+      
+    }
     const userData = {
       email: userinfo.email,
       vorname: userinfo.given_name,
       nachname: userinfo.family_name,
-      imageURL: url
+      imageURL: imageURL
     }
     try {
       const user = await $fetch<User>('/api/users/', {

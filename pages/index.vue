@@ -26,7 +26,8 @@
         />
         <FunctionCard
           title="Slack-Integration"
-          content="Für die Zitatesammlung gibt es auch einen Slack-Channel in unserem basecom Workspace mit dem Namen 'Zitatesammlung'."
+          content="Für die Zitatesammlung gibt es einen Slack-Channel in unserem basecom Workspace mit dem Namen 'Zitatesammlung'. Verwende dort den Befehl
+          '/quote', um ein neues Zitat anzulegen. Zitate werden sowohl in Slack als auch hier gepostet."
         />
       </div>
     </div>

@@ -7,20 +7,20 @@
           <textarea v-model="quoteText" placeholder="Zitat hier eingeben"
             class="w-full border border-gray-300 rounded-lg p-4 mb-4 text-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
         </div>
-
+        <div class="">
         <div class="mb-6">
           <div class="flex items-center justify-between">
             <h3 class="font-semibold text-lg dark:text-black">
               Beteiligte Personen <span class="text-gray-500 text-sm">(Optional)</span>
             </h3>
             <button type="button" @click="openUserModal"
-              class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
-              <img src="../public/img/add2.png" alt="Filter Icon" class="w-6 h-6" />
+              class=" text-white px-4 py-2 rounded-lg hover:bg-blue-200">
+              <img src="../public/img/add.png" alt="Filter Icon" class="w-6 h-6" />
             </button>
           </div>
           <div class="flex flex-wrap gap-2 mt-2">
             <span v-for="user in selectedUsers" :key="user.id"
-              class="bg-gray-600 text-white px-4 py-1 rounded-full text-sm">
+            class="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-300 px-4 py-2 rounded-full text-sm flex items-center gap-2">
               {{ `${user.vorname} ${user.nachname}` }}
               <button @click="removeUser(user)" class="ml-2 text-white hover:text-red-400">
                 &times;
@@ -34,12 +34,12 @@
             <h3 class="font-semibold text-lg dark:text-black">Tags <span class="text-gray-500 text-sm">(Optional)</span>
             </h3>
             <button type="button" @click="openTagModal"
-              class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
-              <img src="../public/img/add2.png" alt="Filter Icon" class="w-6 h-6" />
+              class=" text-white px-4 py-2 rounded-lg hover:bg-blue-200">
+              <img src="../public/img/add.png" alt="Filter Icon" class="w-6 h-6" />
             </button>
           </div>
           <div class="flex flex-wrap gap-2 mt-2">
-            <span v-for="tag in selectedTags" :key="tag" class="bg-gray-600 text-white px-4 py-1 rounded-full text-sm">
+            <span v-for="tag in selectedTags" :key="tag"  class="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-300 px-4 py-2 rounded-full text-sm flex items-center gap-2">
               {{ tag }}
               <button @click="removeTag(tag)" class="ml-2 text-white hover:text-red-400">
                 &times;
@@ -54,13 +54,13 @@
               Abteilung <span class="text-gray-500 text-sm">(Optional)</span>
             </h3>
             <button type="button" @click="openBusinessUnitModal"
-              class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
-              <img src="../public/img/add2.png" alt="Filter Icon" class="w-6 h-6" />
+              class=" text-white px-4 py-2 rounded-lg hover:bg-blue-200">
+              <img src="../public/img/add.png" alt="Filter Icon" class="w-6 h-6" />
             </button>
           </div>
           <div class="flex flex-wrap gap-2 mt-2">
             <span v-for="businessUnit in selectedBusinessUnits" :key="businessUnit.id"
-              class="bg-gray-600 text-white px-4 py-1 rounded-full text-sm">
+            class="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-300 px-4 py-2 rounded-full text-sm flex items-center gap-2">
               {{ `${businessUnit.name}` }}
               <button @click="removeBusinessUnit(businessUnit)" class="ml-2 text-white hover:text-red-400">
                 &times;
@@ -69,12 +69,13 @@
           </div>
         </div>
 
-        <div class="flex justify-end">
+        <div class="flex justify-end mt-6">
           <button type="button" @click="validateAndOpenConfModal"
-            class="bg-green-500 shadow-md text-white px-6 py-3 rounded-xl hover:bg-green-600 transition duration-300">
+            class="bg-blue-700 shadow-md text-white px-4 py-2 rounded-lg hover:bg-green-600 transition duration-300">
             Anlegen
           </button>
-        </div>
+</div>
+</div>
       </form>
     </div>
 
@@ -98,7 +99,7 @@
           <p class="text-sm text-gray-600 mb-6">Zitat erfolgreich gepostet.</p>
           <div class="flex justify-end">
             <button @click="closeConfModal"
-              class="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition duration-200">
+              class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-200">
               OK
             </button>
           </div>
@@ -108,11 +109,11 @@
           <p class="text-sm text-gray-600 mb-6">Sind Sie sicher, dass Sie das Zitat posten möchten?</p>
           <div class="flex justify-end">
             <button @click="closeConfModal"
-              class="bg-gray-300 px-6 py-3 rounded-lg hover:bg-gray-400 mr-2 transition duration-200">
+              class="bg-gray-300 px-4 py-2  rounded-lg hover:bg-gray-400 mr-2 transition duration-200">
               Abbrechen
             </button>
             <button @click="submitQuote"
-              class="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition duration-200">
+              class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-200">
               Ja, posten
             </button>
           </div>
@@ -151,6 +152,7 @@ const cancelForm = () => {
   quoteText.value = '';
   selectedTags.value = [];
   selectedUsers.value = [];
+  selectedBusinessUnits.value = [];
 };
 
 const submitQuote = async () => {
@@ -160,7 +162,8 @@ const submitQuote = async () => {
       quote: quoteText.value,
       tags: selectedTags.value,
       users: selectedUsers.value,
-      businessUnits: selectedBusinessUnits.value
+      departments: selectedBusinessUnits.value,
+      emails : null
     };
     quotesStore.postQuote(quote);
     postSuccess.value = true;

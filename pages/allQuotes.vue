@@ -12,8 +12,8 @@
           </div>
 
           <button type="button" @click="toggleFilters" :class="[
-            'ms-2 p-2 shadow rounded-lg',
-            showFilters ? 'bg-blue-600 shadow text-white hover:bg-blue-800' : 'bg-gray-400 shadow text-gray-700 hover:bg-blue-200'
+            'ms-2 p-2  rounded-lg',
+            showFilters ? 'bg-blue-200 shadow text-white hover:bg-blue-600' : 'text-gray-700 hover:bg-blue-200'
           ]">
             <img src="../public/img/filter.png" alt="Filter Icon" class="w-5 h-5" />
           </button>
@@ -22,7 +22,15 @@
         <div v-if="showFilters"
           class="mt-4 p-6 bg-gray-100 border rounded-lg shadow">
           <div class="mb-6">
-            <h3 class=" text-black">Beteiligte Kollegen:</h3>
+            <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-lg dark:text-black">
+              Beteiligte Personen
+            </h3>
+            <button type="button" @click="openUserModal"
+              class=" text-white px-4 py-2 rounded-lg hover:bg-blue-200">
+              <img src="../public/img/add.png" alt="Filter Icon" class="w-6 h-6" />
+            </button>
+          </div>
             <div class="flex flex-wrap gap-3">
               <div v-for="user in selectedUsers" :key="user.id"
                 class="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-300 px-4 py-2 mt-4 rounded-full text-sm flex items-center gap-2">
@@ -32,14 +40,18 @@
                 </button>
               </div>
             </div>
-            <button type="button" @click="openUserModal"
-              class="mt-4 bg-blue-300 text-white px-5 py-2 rounded-lg shadow hover:bg-blue-700 transition-colors">
-              Hinzufügen
-            </button>
+        
           </div>
 
           <div class="mb-6">
-            <h3 class="text-black">Tags:</h3>
+            <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-lg dark:text-black">Tags
+            </h3>
+            <button type="button" @click="openTagModal"
+              class=" text-white px-4 py-2 rounded-lg hover:bg-blue-200">
+              <img src="../public/img/add.png" alt="Filter Icon" class="w-6 h-6" />
+            </button>
+          </div>
             <div class="flex flex-wrap gap-3">
               <div v-for="tag in selectedTags" :key="tag"
                 class="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-300 px-4 py-2 mt-4 rounded-full text-sm flex items-center gap-2">
@@ -49,14 +61,19 @@
                 </button>
               </div>
             </div>
-            <button type="button" @click="openTagModal"
-              class="mt-4 bg-blue-300 text-white px-5 py-2 rounded-lg shadow hover:bg-blue-700 transition-colors">
-              Hinzufügen
-            </button>
+         
           </div>
 
           <div class="mb-6">
-            <h3 class="text-black">Abteilung:</h3>
+            <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-lg dark:text-black">
+              Abteilung
+            </h3>
+            <button type="button" @click="openBusinessUnitModal"
+              class=" text-white px-4 py-2 rounded-lg hover:bg-blue-200">
+              <img src="../public/img/add.png" alt="Filter Icon" class="w-6 h-6" />
+            </button>
+          </div>
             <div class="flex flex-wrap gap-3">
               <div v-for="businessUnit in selectedBusinessUnits" :key="businessUnit.id"
                 class="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-300 px-4 py-2 mt-4 rounded-full text-sm flex items-center gap-2">
@@ -66,10 +83,7 @@
                 </button>
               </div>
             </div>
-            <button type="button" @click="openBusinessUnitModal"
-              class="mt-4 bg-blue-300 text-white px-5 py-2 rounded-lg shadow hover:bg-blue-700 transition-colors">
-              Hinzufügen
-            </button>
+            
           </div>
 
           <div>
@@ -82,6 +96,12 @@
               <option value="oldest">Älteste Zitate zuerst</option>
             </select>
           </div>
+          <div class="flex justify-end mt-6">
+          <button type="button" @click="resetFilters"
+            class="bg-blue-500 shadow-md text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition duration-300">
+            Reset
+          </button>
+</div>
         </div>
 
       </form>
@@ -91,7 +111,7 @@
       <div class="space-y-4 max-w-screen-md w-full">
         <div v-for="quote in filteredQuotes" :key="quote.id">
           
-          <Card :quote="quote" />
+          <Card :quote="quote" :is-quote-of-the-month="quote.isQuoteOfTheMonth" />
 
         </div>
       </div>
@@ -118,17 +138,12 @@
 
 <script setup lang="ts">
 
-const userStore = useUserStore()
 const quotesStore = useQuotesStore();
-const commentsStore = useCommentsStore();
 const quotes = quotesStore.quotes;
-const newComment = ref<Record<number, string>>({});
 
 const searchQuery = ref('');
 const showFilters = ref(false);
 
-//Kommentar-Component erstellen
-const expandedComments = ref<Set<number>>(new Set());
 const isTagModalOpen = ref(false);
 const isUserModalOpen = ref(false);
 const isBusinessUnitsOpen = ref(false);
@@ -198,32 +213,44 @@ const removeBusinessUnit = (businessUnit: BusinessUnit) => {
 const filteredQuotes = computed(() => {
   let result = quotes.value;
 
-  // Filter by search query
   if (searchQuery.value) {
     result = result.filter((quote) =>
       quote.quote?.toLowerCase().includes(searchQuery.value.toLowerCase())
     );
   }
 
-  // Filter by tags
   if (selectedTags.value.length) {
     result = result.filter((quote) =>
       selectedTags.value.every((tag) => quote.tags?.includes(tag))
     );
   }
 
-  // Filter by selected users
   if (selectedUsers.value.length) {
-    result = result.filter((quote) =>
-      selectedUsers.value.some(
-        (user) =>
-          `${quote.users?.vorname} ${quote.users?.nachname}` ===
-          `${user.vorname} ${user.nachname}`
-      )
-    );
-  }
+  result = result.filter((quote) =>
+    selectedUsers.value.some(
+      (user) =>
+        quote.quotes_users.some(
+          (users) =>
+            `${users.users?.vorname} ${users.users?.nachname}` === `${user.vorname} ${user.nachname}`
+        )
+    )
+  );
+}
 
- /*  result = result.sort((a, b) => {
+  if (selectedBusinessUnits.value.length) {
+  result = result.filter((quote) =>
+    selectedBusinessUnits.value.some(
+      (bu) =>
+        quote.quotes_bus.some(
+          (bus) =>
+            `${bus.business_units?.name}` === `${bu.name}`
+        )
+    )
+  );
+}
+
+
+  /* result = result.sort((a, b) => {
     const dateA = new Date(a.created_at).getTime();
     const dateB = new Date(b.created_at).getTime();
     return sortOrder.value === 'newest' ? dateB - dateA : dateA - dateB;
@@ -237,28 +264,12 @@ const toggleFilters = () => {
   showFilters.value = !showFilters.value;
 };
 
-const showComments = (quoteId: number) => {
-  if (expandedComments.value.has(quoteId)) {
-    expandedComments.value.delete(quoteId);
-  } else {
-    expandedComments.value.add(quoteId);
-  }
-};
-
-const isLikedByUser = (quotesLikes: QuotesLikes[]) => {
-  // console.log("ql:",quotesLikes);
-  return quotesLikes.some(like => like.user_id === userStore.user?.id);
-
+const resetFilters = () => {
+  selectedBusinessUnits.value = [];
+  selectedTags.value = [];
+  selectedUsers.value = [];
 }
 
-async function submitComment(quoteId: number) {
-  const comment = newComment.value[quoteId]?.trim();
-  if (comment) {
-    commentsStore.submitComment(quoteId, comment, userStore.user?.id);
-    newComment.value[quoteId] = '';
-    quotesStore.loadQuotes();
-  }
-}
 
 
 onMounted(() => {

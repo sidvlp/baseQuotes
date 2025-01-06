@@ -68,6 +68,7 @@ export type Database = {
           [x: string]: any
           created_at: string
           id: number
+          isQuoteOfTheMonth: boolean
           likes: number | null
           quote: string | null
           tags: string[] | null
@@ -76,6 +77,7 @@ export type Database = {
         Insert: {
           created_at?: string
           id?: number
+          isQuoteOfTheMonth?: boolean
           likes?: number | null
           quote?: string | null
           tags?: string[] | null
@@ -84,6 +86,7 @@ export type Database = {
         Update: {
           created_at?: string
           id?: number
+          isQuoteOfTheMonth?: boolean
           likes?: number | null
           quote?: string | null
           tags?: string[] | null

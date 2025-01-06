@@ -3,9 +3,10 @@
 export const useQuotesStore = () => {
   //ref oder sonst mit pinia anstatt usestate, ToDo: Piniastore implementieren
   const quotes = useState<Quote[]>();
-  const quoteOfTheMonth = useState<Quote>();
+  const quoteOfTheMonth = ref<Quote>();
   const allQuotesOfTheMonth = ref<QuoteOfTheMonth[]>([]);
-  const userQuotes = ref<Quote[] | null>(null);
+  const userQuotes = useState<Quote[] | null>();
+  const userStore = useUserStore();
   //const comments = useState<Comment[]>();
 
   const loadQuotes = async () => {
@@ -66,6 +67,8 @@ export const useQuotesStore = () => {
         body: { quoteId: quoteId, userId: userId }
       });
       loadQuotes();
+      fetchUserQuotes(userId);
+
     } catch (error) {
       console.error('Fehler beim Liken des Zitats:', error);
     }
@@ -78,6 +81,7 @@ export const useQuotesStore = () => {
         body: { quote : quote }
       });
       loadQuotes();
+      
     } catch (error) {
       console.error('Fehler beim Liken des Zitats:', error);
     }
@@ -103,6 +107,7 @@ export const useQuotesStore = () => {
         body: { quoteId: quoteId, userId: userId }
       });
       loadQuotes();
+      fetchUserQuotes(userId);
     } catch (error) {
       console.error('Fehler beim Liken des Zitats:', error);
     }
@@ -135,7 +140,8 @@ export const useQuotesStore = () => {
     allQuotesOfTheMonth,
     updateQuote,
     deleteQuote,
-    fetchUserQuotes
+    fetchUserQuotes,
+    userQuotes
   };
 };
 

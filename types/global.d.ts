@@ -20,13 +20,14 @@ declare global {
         quote: string,
         tags: string[],
         users: User[],
-        businessUnits: BusinessUnit[]
+        departments: BusinessUnit[],
+        emails: string[] | null
     }
 
     type UpdatedQuoteData = {
         quoteId: number | undefined,
         quote: string,
         tags: string[],
-        quotes_users: User[]
+        quotes_users: User[] 
     }
 }

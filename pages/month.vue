@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen bg-gray-50  p-6">
     <div class="bg-gray-200 rounded-lg shadow-lg p-6 max-w-3xl mx-auto">
-      <h5 class="mb-6 text-3xl text-black text-center">Das Zitat des Monats</h5>
+      <h5 class="mb-6 text-3xl  text-black text-center">Das Zitat des Monats</h5>
 
       <div class="flex justify-center gap-4">
         <div class="relative">
@@ -42,7 +42,7 @@
 
 
       <div class="mt-6">
-        <Card v-if="qotm" :quote="qotm" />
+        <Card v-if="qotm" :quote="qotm" :is-quote-of-the-month="true"/>
         <p v-else class="text-center text-gray-700">
           Lade das Zitat des Monats...
         </p>
@@ -54,7 +54,7 @@
 <script setup lang="ts">
 
 const quotesStore = useQuotesStore();
-var qotm = quotesStore.quoteOfTheMonth.value;
+const qotm = computed(() => quotesStore.quoteOfTheMonth.value);
 
 console.log("qew", qotm)
 
@@ -73,23 +73,25 @@ const toggleDropdown = (type: "year" | "month") => {
 };
 
 
-const selectYear = (year: string) => {
+const selectYear = async (year: string) => {
   selectedYear.value = year;
   dropdowns.value.year = false;
   updateMonths();
-  if (selectedYear.value && selectedMonth.value)
-    quotesStore.getQuoteOfTheMonth(selectedYear.value, selectedMonth.value)
-  qotm = quotesStore.quoteOfTheMonth.value;
+  if (selectedYear.value && selectedMonth.value) {
+    await quotesStore.getQuoteOfTheMonth(selectedYear.value, selectedMonth.value);
+    qotm = quotesStore.quoteOfTheMonth.value; 
+  }
 };
 
-const selectMonth = (month: string) => {
+const selectMonth = async (month: string) => {
   selectedMonth.value = month;
   dropdowns.value.month = false;
-  if (selectedYear.value && selectedMonth.value)
-    quotesStore.getQuoteOfTheMonth(selectedYear.value, selectedMonth.value)
-  qotm = quotesStore.quoteOfTheMonth.value;
-
+  if (selectedYear.value && selectedMonth.value) {
+    await quotesStore.getQuoteOfTheMonth(selectedYear.value, selectedMonth.value);
+    qotm = quotesStore.quoteOfTheMonth.value; 
+  }
 };
+
 
 const updateMonths = () => {
   if (!selectedYear.value) return;
