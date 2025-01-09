@@ -1,5 +1,5 @@
 <template>
-  <div class="flex justify-center items-start">
+  <div class="flex justify-center items-start mb-4">
     <div class="space-y-4 max-w-screen-md w-full">
       <div class="bg-white border rounded-lg shadow-md p-6">
         <div class="flex justify-between">
@@ -23,33 +23,21 @@
           <div>
 
           </div>
-
           <div v-if="isQuoteOfTheMonth && isEditable">
             <div class="flex justify-between items-center mb-6 ">
-              <div class="bg-yellow-300 text-black text-sm px-3 py-1 mr-5 rounded-full">
+              <div class="bg-yellow-300 text-black text-sm px-3 py-1 rounded-full">
                 Zitat des Monats
-              </div>
-
-              <div>
-                <span class="flex items-center ">
-                  <button type="button" @click="openEditModal" class="hover:bg-blue-200  mr-4 rounded">
-                    <img src="../public/img/edit.png" alt="Edit" class="h-6 w-6 " />
-                  </button>
-                  <button type="button" @click="openDeleteModal" class="hover:bg-red-200 rounded">
-                    <img src="../public/img/delete.png" alt="Delete" class="h-6 w-6 " />
-                  </button>
-
-                </span>
               </div>
             </div>
           </div>
 
-          <div v-if="isQuoteOfTheMonth && !isEditable" class="text-sm px-3 py-1">
-            <span class="bg-yellow-300 text-black rounded-full px-2 py-1">
-              Zitat des Monats
-            </span>
+          <div v-if="isQuoteOfTheMonth && !isEditable">
+            <div class="flex justify-between items-center mb-6 ">
+              <div class="bg-yellow-300 text-black text-sm px-3 py-1 rounded-full">
+                Zitat des Monats
+              </div>
+            </div>
           </div>
-
 
           <div v-if="!isQuoteOfTheMonth && isEditable">
                 <span class="flex items-center ">
@@ -63,11 +51,13 @@
                 </span>
               </div>
 
+     
+
         </div>
 
 
 
-        <div class="mt-4 p-4 font-serif italic text-black">
+        <div class="mt-4 p-4 font-serif text-lg italic text-black">
           <p>{{ quote.quote }}</p>
         </div>
 
@@ -97,7 +87,7 @@
             <div v-if="!isLikedByUser(quote.quotes_likes)">
               <button
                 @click="quotesStore.likeQuote(quote.id, userStore.user && userStore.user.id ? userStore.user.id : 0)"
-                class="w-16 py-2 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 flex items-center justify-center">
+                class="w-16 py-2 rounded-lg hover:bg-green-600 focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-600 flex items-center justify-center">
                 <img src="../public/img/like.png" alt="Like" class="h-6 w-6 mr-2" />
                 <span class="text-black">{{ quote.likes || 0 }}</span>
               </button>
@@ -106,7 +96,7 @@
             <div v-else>
               <button
                 @click="quotesStore.dislikeQuote(quote.id, userStore.user && userStore.user.id ? userStore.user.id : 0)"
-                class="w-16 py-2 bg-red-200 shadow-lg rounded-xl hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:bg-red-300 dark:hover:bg-red-700 dark:focus:ring-red-800 flex items-center justify-center">
+                class="w-16 py-2 bg-red-200 shadow-lg rounded-xl hover:bg-green-600 focus:ring-4 focus:outline-none focus:ring-green-300 dark:bg-green-300 dark:hover:bg-green-700 dark:focus:ring-green-800 flex items-center justify-center">
                 <img src="../public/img/like.png" alt="Like" class="h-6 w-6 mr-2" />
                 <span class="text-white">{{ quote.likes || 0 }}</span>
               </button>
@@ -132,7 +122,7 @@
             <li v-for="comment in quote.comments" class="p-2 rounded-lg bg-gray-50">
               <div class="flex items-center">
                 <img class="w-8 h-8 rounded-full shadow-lg mr-3"
-                  :src="userStore.user?.profile_image || '../public/img/profile.png'" alt="Profile" />
+                  :src="comment.users?.profile_image || '../public/img/profile.png'" alt="Profile" />
                 <div>
                   {{ `${comment.users?.vorname} ${comment.users?.nachname}` }} <span
                     class="text-xs text-gray-500 dark:text-gray-400">
@@ -150,7 +140,7 @@
               </div>
             </li>
           </ul>
-          <div v-if="quote.quotes_likes && !isQuoteOfTheMonth">
+          <div v-if="!isQuoteOfTheMonth">
             <div class="mt-4">
               <textarea v-model="newComment[quote.id]" placeholder="Schreibe einen Kommentar..."
                 class="w-full border p-2 rounded-lg mb-2"></textarea>
@@ -160,6 +150,7 @@
             </div>
           </div>
         </div>
+    
       </div>
     </div>
   </div>
@@ -205,6 +196,7 @@ const closeDeleteModal = () => {
 
 
 const showComments = (quoteId: number) => {
+
   if (expandedComments.value.has(quoteId)) {
     expandedComments.value.delete(quoteId);
   } else {

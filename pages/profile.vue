@@ -36,20 +36,11 @@ import { ref, onMounted } from 'vue';
 import { useUserStore } from '~/stores/user';
 
 const userStore = useUserStore(); 
-const user = ref(userStore.user); // Verbindet sich mit dem User Store
+const user = ref(userStore.user); 
 
-const userQuotes = ref<Quote[] | null>(null);
 
-const fetchUserQuotes = async () => {
-  const data = await $fetch<Quote[]>('/api/quotes/userQuotes', {
-    method: 'POST',
-    body: JSON.stringify(userStore.user?.id)
-  });
-  userQuotes.value = data;
-  console.log("UserQuotes:", userQuotes.value);
-};
+
 
 onMounted(() => {
-  fetchUserQuotes();
 });
 </script>

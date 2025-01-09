@@ -1,9 +1,12 @@
 <template>
- <nav class="bg-white dark:bg-gray-600 w-full z-20 border-b border-gray-200 dark:border-gray-600">
-  <div class="flex items-center justify-between w-full p-4">
+    <head>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+ <nav class="bg-white sticky top-0 z-50 dark:bg-gray-600 w-full font-crimson  border-b border-gray-200 dark:border-gray-600">
+  <div class="flex items-center justify-between w-full p-3">
       <NuxtLink 
         to="/" 
-        :class="['flex space-x-3 rtl:space-x-reverse self-center text-2xl whitespace-nowrap', isActive('/') ? 'text-blue-200' : 'text-white hover:text-blue-200 active:text-blue-200']">
+        :class="['flex space-x-3 rtl:space-x-reverse self-center text-3xl whitespace-nowrap', isActive('/') ? 'text-blue-200' : 'text-white hover:text-blue-200 active:text-blue-200']">
         <img src="https://flowbite.com/docs/images/logo.svg" alt="Flowbite Logo">
         baseQuotes
       </NuxtLink>
@@ -17,7 +20,7 @@
       </div>
 
       <div class="hidden md:flex flex-1 ml-10">
-        <ul class="flex flex-col p-4 md:p-0 mt-6 font-medium border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-white dark:bg-gray-600 md:dark:bg-gray-600 dark:border-gray-700">
+        <ul class="flex flex-col p-4 md:p-0 mt-6 text-xl border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-white dark:bg-gray-600 md:dark:bg-gray-600 dark:border-gray-700">
           <li>
             <NuxtLink 
               to="/allQuotes"
@@ -37,14 +40,14 @@
         </ul>
       </div>
 
-      <div class="flex rtl:space-x-reverse">
+      <div class="flex font-crimson rtl:space-x-reverse">
         <button @click="navigateToCreateQuote" type="button"
-          :class="['block', isActive('/createQuote') ? 'text-sm px-4 py-2 text-center rounded-lg text-white bg-blue-900':'text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg  text-sm px-4 py-2 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800']">
+          :class="['block', 'text-xl', isActive('/createQuote') ? 'text-sm px-4 py-2 text-center rounded-lg text-white bg-blue-900':'text-white bg-blue-c hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg  text-sm px-4 py-2 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800']">
           Zitat anlegen
         </button>
         <div class="relative ml-4" ref="dropdown">
         <button type="menu" @click="toggleDropdown" class="flex items-center text-gray-800">
-          <img :src="userStore.user?.profile_image || '../public/img/profile.png'" alt="Profile" class="w-8 h-8 rounded-full" />
+          <img :src="userStore.user?.profile_image || '../public/img/profile.png'" alt="Profile" class="w-10 h-10 rounded-full" />
         </button>
         <div v-if="isDropdownOpen" class="absolute right-0 mt-2 w-48 z-20 bg-white shadow-lg rounded-lg">
           <ul class="py-2">

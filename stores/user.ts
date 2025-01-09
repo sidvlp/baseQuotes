@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 
 export const useUserStore = defineStore('user', () => {
+  const router = useRouter();
 
     const userStore = useUserStore();  
     const user = ref<User | null>(null);
@@ -19,7 +20,7 @@ export const useUserStore = defineStore('user', () => {
        // console.log('User gesetzt:', user.value); 
       }
     function logoutUser(){
-    //  router.push('/login');
+      router.push('/login');
       user.value = null;
       access_token.value = '';
       console.log("Logout im store");

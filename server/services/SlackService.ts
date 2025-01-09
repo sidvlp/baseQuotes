@@ -14,6 +14,7 @@ export class SlackService implements MessengerInterface {
                 method: 'POST',
                 body: { quote: quote} , 
                 headers: {
+                   // 'Authorization': `Bearer ${process.env.SLACK_API_KEY}`,
                     'Content-Type': 'application/json' 
                 }
             });

@@ -1,18 +1,21 @@
 <template>
-  <div class="mx-auto space-y-4 max-w-screen-md w-full bg-gray-100 border border-gray-200 rounded-lg shadow  p-6">
-    <h2 class="underline text-xl font-bold mb-4 text-black">Zitat bearbeiten</h2>
+    <head>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+  <div class="mx-auto space-y-4 font-crimson max-w-screen-md w-full bg-gray-100 border border-gray-200 rounded-lg shadow  p-6">
+    <h2 class="underline text-2xl  font-bold mb-4 text-black">Zitat bearbeiten</h2>
     <form>
       <div>
-        <textarea v-model="quoteText" class="w-full h-48 border rounded p-2 mb-4"></textarea>
+        <textarea v-model="quoteText" class="w-full h-48 border text-xl rounded p-2 mb-4"></textarea>
       </div>
       <div class="mb-6">
         <div class="flex items-center justify-between">
-          <h3 class="font-semibold text-lg dark:text-black">
+          <h3 class="font-semibold text-xl dark:text-black">
             Beteiligte Personen <span class="text-gray-500 text-sm">(Optional)</span>
           </h3>
           <button type="button" @click="openUserModal"
-            class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
-            <img src="../public/img/add2.png" alt="Filter Icon" class="w-6 h-6" />
+          class=" text-white px-4 py-2 rounded-lg hover:bg-blue-200">
+          <img src="../public/img/add.png" alt="Filter Icon" class="w-6 h-6" />
           </button>
         </div>
         <div class="flex flex-wrap gap-2 mt-2">
@@ -29,11 +32,11 @@
       <div class="mb-6">
 
         <div class="flex items-center justify-between">
-          <h3 class="font-semibold text-lg dark:text-black">Tags <span class="text-gray-500 text-sm">(Optional)</span>
+          <h3 class="font-semibold text-xl dark:text-black">Tags <span class="text-gray-500 text-sm">(Optional)</span>
           </h3>
           <button type="button" @click="openTagModal"
-            class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
-            <img src="../public/img/add2.png" alt="Filter Icon" class="w-6 h-6" />
+          class=" text-white px-4 py-2 rounded-lg hover:bg-blue-200">
+          <img src="../public/img/add.png" alt="Filter Icon" class="w-6 h-6" />
           </button>
         </div>
         <div class="flex flex-wrap gap-2 mt-2">
@@ -49,12 +52,12 @@
       <div class="mb-6">
 
         <div class="flex items-center justify-between">
-          <h3 class="font-semibold text-lg dark:text-black">Abteilung <span
+          <h3 class="font-semibold text-xl dark:text-black">Abteilung <span
               class="text-gray-500 text-sm">(Optional)</span>
           </h3>
           <button type="button" @click="openBusinessUnitModal"
-            class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
-            <img src="../public/img/add2.png" alt="Filter Icon" class="w-6 h-6" />
+          class=" text-white px-4 py-2 rounded-lg hover:bg-blue-200">
+          <img src="../public/img/add.png" alt="Filter Icon" class="w-6 h-6" />
           </button>
         </div>
         <div class="flex flex-wrap gap-2 mt-2">
@@ -72,7 +75,7 @@
           Abbrechen
         </button>
         <button type="button" @click="saveQuote(quote)"
-          class="bg-green-500 shadow-md text-white px-4 py-2 rounded-xl hover:bg-green-600">
+          class="bg-blue-500 shadow-md text-white px-4 py-2 rounded-xl hover:bg-green-600">
           Speichern
         </button>
       </div>

@@ -2,7 +2,11 @@
 export default {
   content: [],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        crimson: ['"Crimson Text"', 'serif'],
+      }
+    },
   },
   plugins: [],
 }

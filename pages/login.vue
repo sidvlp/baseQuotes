@@ -2,6 +2,7 @@
 
 
 <template>
+  
   <div class="flex items-center justify-center min-h-screen bg-white">
     <div class="bg-gray-50 p-8 rounded-lg shadow-lg w-full max-w-md flex flex-col items-center justify-center">
       <h1 class="text-2xl font-bold text-center text-gray-800 mb-4">Willkommen bei baseQuotes</h1>

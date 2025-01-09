@@ -1,16 +1,19 @@
 <template>
+    <head>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
   <div class="min-h-screen p-6 bg-gray-50">
     <div class="max-w-screen-md mx-auto space-y-6 bg-white border border-gray-200 rounded-lg shadow-lg p-8">
-      <h2 class="underline text-2xl font-semibold text-black mb-6">Neues Zitat anlegen</h2>
+      <h2 class="underline text-3xl font-semibold font-crimson text-black mb-6">Neues Zitat anlegen</h2>
       <form>
         <div class="mb-6">
           <textarea v-model="quoteText" placeholder="Zitat hier eingeben"
             class="w-full border border-gray-300 rounded-lg p-4 mb-4 text-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
         </div>
-        <div class="">
+        <div class="font-crimson text-xl">
         <div class="mb-6">
           <div class="flex items-center justify-between">
-            <h3 class="font-semibold text-lg dark:text-black">
+            <h3 class="font-semibold  dark:text-black">
               Beteiligte Personen <span class="text-gray-500 text-sm">(Optional)</span>
             </h3>
             <button type="button" @click="openUserModal"
@@ -31,14 +34,14 @@
 
         <div class="mb-6">
           <div class="flex items-center justify-between">
-            <h3 class="font-semibold text-lg dark:text-black">Tags <span class="text-gray-500 text-sm">(Optional)</span>
+            <h3 class="font-semibold  dark:text-black">Tags <span class="text-gray-500 text-sm">(Optional)</span>
             </h3>
             <button type="button" @click="openTagModal"
               class=" text-white px-4 py-2 rounded-lg hover:bg-blue-200">
               <img src="../public/img/add.png" alt="Filter Icon" class="w-6 h-6" />
             </button>
           </div>
-          <div class="flex flex-wrap gap-2 mt-2">
+          <div class="flex flex-wrap text-lg gap-2 mt-2">
             <span v-for="tag in selectedTags" :key="tag"  class="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-300 px-4 py-2 rounded-full text-sm flex items-center gap-2">
               {{ tag }}
               <button @click="removeTag(tag)" class="ml-2 text-white hover:text-red-400">
@@ -50,7 +53,7 @@
 
         <div class="mb-6">
           <div class="flex items-center justify-between">
-            <h3 class="font-semibold text-lg dark:text-black">
+            <h3 class="font-semibold  dark:text-black">
               Abteilung <span class="text-gray-500 text-sm">(Optional)</span>
             </h3>
             <button type="button" @click="openBusinessUnitModal"
@@ -71,7 +74,7 @@
 
         <div class="flex justify-end mt-6">
           <button type="button" @click="validateAndOpenConfModal"
-            class="bg-blue-700 shadow-md text-white px-4 py-2 rounded-lg hover:bg-green-600 transition duration-300">
+            class="bg-blue-500 shadow-md text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-300">
             Anlegen
           </button>
 </div>
