@@ -1,22 +1,31 @@
 <template>
   <div class=" bg-gray-50">
     <div class="bg-gray-200 p-6 max-w-3xl mx-auto">
-
+      <h5 class="mb-6 text-3xl text-black text-center font-crimson">Zitatesammlung</h5>
       <div class="max-w-screen-md mx-auto">
         <form class="relative">
           <div class="flex items-center relative">
-            <div class="flex-1">
+            <div class="flex-1 relative">
               <input type="search" id="default-search" v-model="searchQuery"
-                class="block w-full p-4 ps-10  text-gray-900 border border-gray-300 rounded-lg  bg-white-300 dark:placeholder-gray-400 text-black-100"
+                class="block w-full p-4 text-gray-900 border border-gray-300 rounded-lg bg-white-300 dark:placeholder-gray-400 text-black-100"
                 placeholder="Starte die Suche..." />
+       <!--       <div class="absolute inset-y-0 right-0 flex items-center pr-5 pointer-events-none">
+                <img src="../public/img/search.png" alt="search" class="h-6" />
+              </div>-->
             </div>
 
+
             <button type="button" @click="toggleFilters" :class="[
-              'ms-2 p-2  rounded-lg',
+              'ms-2 p-2 rounded-lg relative',
               showFilters ? 'bg-blue-200 shadow text-white hover:bg-blue-200' : 'text-gray-700 hover:bg-blue-200'
             ]">
               <img src="../public/img/filter.png" alt="Filter Icon" class="w-5 h-5" />
+              <span v-if="activeFilterCount > 0"
+                class="absolute -top-1 -right-1 bg-blue-500 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">
+                {{ activeFilterCount }}
+              </span>
             </button>
+
 
           </div>
           <div v-if="showFilters" class="mt-4 p-6 bg-gray-100 border rounded-lg shadow">
@@ -98,8 +107,12 @@
             </div>
             <div class="flex justify-end mt-6">
               <button type="button" @click="resetFilters"
-                class="bg-blue-500 shadow-md text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition duration-300">
+                class="bg-gray-500 shadow-md text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition duration-300">
                 Reset
+              </button>
+              <button type="button" @click="toggleFilters"
+                class="bg-blue-500 shadow-md ml-2 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition duration-300">
+                Suchen
               </button>
             </div>
           </div>
@@ -107,20 +120,20 @@
         </form>
       </div>
 
-     <div class="flex justify-center items-start mt-4">
-  <div class="space-y-4 max-w-screen-md w-full">
-    <div v-if="filteredQuotes.length > 0">
-      <div v-for="quote in filteredQuotes" :key="quote.id">
-        <Card :quote="quote" :is-quote-of-the-month="quote.isQuoteOfTheMonth" :is-editable="false" />
+      <div class="flex justify-center items-start mt-4">
+        <div class="space-y-4 max-w-screen-md w-full">
+          <div v-if="filteredQuotes.length > 0">
+            <div v-for="quote in filteredQuotes" :key="quote.id">
+              <Card :quote="quote" :is-quote-of-the-month="quote.isQuoteOfTheMonth" :is-editable="false" />
+            </div>
+          </div>
+          <div v-else>
+            <div class="min-h-screen bg-gray-50 flex justify-center items-center">
+              <p class="text-xl text-gray-500">Keine Zitate gefunden</p>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-    <div v-else>
-      <div class="min-h-screen bg-gray-50 flex justify-center items-center">
-        <p class="text-xl text-gray-500">Keine Zitate gefunden</p>
-      </div>
-    </div>
-  </div>
-</div>
 
     </div>
   </div>
@@ -225,11 +238,11 @@ const filteredQuotes = computed(() => {
       quote.users?.vorname.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
       quote.users?.nachname.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
       quote.tags?.some(
-      (tag) => tag.toLowerCase().includes(searchQuery.value.toLowerCase())  
-      ) 
+        (tag) => tag.toLowerCase().includes(searchQuery.value.toLowerCase())
+      )
     );
   }
-console.log("Result:", result);
+  console.log("Result:", result);
 
 
 
@@ -264,13 +277,13 @@ console.log("Result:", result);
     );
   }
 
-if(result){
-  result = result.sort((a, b) => {
-    const dateA = new Date(a.created_at).getTime();
-    const dateB = new Date(b.created_at).getTime();
-    return sortOrder.value === 'newest' ? dateB - dateA : dateA - dateB;
-  });
-}
+  if (result) {
+    result = result.sort((a, b) => {
+      const dateA = new Date(a.created_at).getTime();
+      const dateB = new Date(b.created_at).getTime();
+      return sortOrder.value === 'newest' ? dateB - dateA : dateA - dateB;
+    });
+  }
   return result;
 });
 
@@ -283,8 +296,16 @@ const resetFilters = () => {
   selectedBusinessUnits.value = [];
   selectedTags.value = [];
   selectedUsers.value = [];
+  sortOrder.value = 'newest';
 }
 
+const activeFilterCount = computed(() => {
+  return (
+    selectedTags.value.length +
+    selectedUsers.value.length +
+    selectedBusinessUnits.value.length
+  );
+});
 
 
 onMounted(() => {

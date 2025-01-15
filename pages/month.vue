@@ -3,9 +3,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 
-  <div class="min-h-screen bg-gray-50 ">
-    <div class="bg-gray-200 rounded-lg p-6 max-w-3xl mx-auto">
-      <h5 class="mb-6 text-3xl text-black text-center font-crimson">Das Zitat des Monats</h5>
+<div class="min-h-screen bg-gray-50">
+  <div class="bg-gray-200 rounded-lg p-6 max-w-3xl mx-auto">
+    <h5 class="mb-6 text-3xl text-black text-center font-crimson flex items-center justify-center">
+     Zitat des Monats
+      <span class="ml-2 relative group">
+        <img src="../public/img/info.png" alt="Info Icon" class="w-5 h-5 cursor-pointer">
+        <span
+        class="absolute left-1/2 transform -translate-x-1/2 mt-2 z-50 w-48 bg-gray-800 text-white text-sm rounded-lg px-4 py-2 opacity-0 group-hover:opacity-100 group-hover:scale-100 scale-0 transition-all duration-200">
+          Das Zitat mit den meisten positiven Bewertungen des jeweiligen Monats.
+        </span>
+      </span>
+    </h5>
 
       <div class="flex justify-center gap-4">
   <div class="relative">

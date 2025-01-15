@@ -98,7 +98,7 @@
                 @click="quotesStore.dislikeQuote(quote.id, userStore.user && userStore.user.id ? userStore.user.id : 0)"
                 class="w-16 py-2 bg-red-200 shadow-lg rounded-xl hover:bg-green-600 focus:ring-4 focus:outline-none focus:ring-green-300 dark:bg-green-300 dark:hover:bg-green-700 dark:focus:ring-green-800 flex items-center justify-center">
                 <img src="../public/img/like.png" alt="Like" class="h-6 w-6 mr-2" />
-                <span class="text-white">{{ quote.likes || 0 }}</span>
+                <span class="text-blakc">{{ quote.likes || 0 }}</span>
               </button>
             </div>
           </div>
@@ -145,7 +145,7 @@
               <textarea v-model="newComment[quote.id]" placeholder="Schreibe einen Kommentar..."
                 class="w-full border p-2 rounded-lg mb-2"></textarea>
               <button @click="submitComment(quote.id)"
-                class="bg-blue-700 shadow-md text-white px-4 py-2 rounded-2xl hover:bg-blue-600">Kommentar
+                class="bg-blue-600 shadow-md text-white px-4 py-2 rounded-2xl hover:bg-blue-600">Kommentar
                 hinzufügen</button>
             </div>
           </div>

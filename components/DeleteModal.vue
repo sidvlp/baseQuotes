@@ -17,11 +17,11 @@
           <p class="text-sm text-gray-600 mb-6">Sind Sie sicher, dass Sie das Zitat löschen möchten?</p>
           <div class="flex justify-end">
             <button @click="closeModal"
-              class="bg-gray-300 px-6 py-3 rounded-lg hover:bg-gray-400 mr-2 transition duration-200">
+              class="bg-blue-500 px-6 py-3 rounded-lg text-white hover:bg-blue-600 mr-2 transition duration-200">
               Abbrechen
             </button>
             <button @click="deleteQuote(quote.id)"
-              class="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition duration-200">
+              class="bg-red-500 text-white px-6 py-3 rounded-lg hover:bg-red-600 transition duration-200">
               Ja, löschen
             </button>
           </div>

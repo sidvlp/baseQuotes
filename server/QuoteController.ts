@@ -1,13 +1,8 @@
-//simport { SlackService } from "./services/SlackService";
-import { compileScript } from "vue/compiler-sfc";
 import { SupabaseService } from "./services/SupabaseService";
 import { SlackService } from "./services/SlackService";
 
-
-
 const database: DatabaseInterface = new SupabaseService();
 const client: MessengerInterface = new SlackService();
-
 
 export class QuoteController {
 
@@ -100,6 +95,10 @@ export class QuoteController {
   async getAllUsers(): Promise<User[] | null>{
    
     return await database.getAllUsers();
+  }
+
+  async getProfileUrl(userEmail: string): Promise<string | null>{
+    return await client.getProfilePicture(userEmail);
   }
 
   

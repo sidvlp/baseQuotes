@@ -4,7 +4,11 @@
 </head>
   <div class="min-h-screen p-6 bg-gray-50">
     <div class="max-w-screen-md mx-auto space-y-6 bg-white border border-gray-200 rounded-lg shadow-lg p-8">
-      <h2 class="underline text-3xl font-semibold font-crimson text-black mb-6">Neues Zitat anlegen</h2>
+      <h2 class="text-3xl font-semibold font-crimson text-black mb-6 flex items-center">
+  Neues Zitat anlegen
+ 
+</h2>
+
       <form>
         <div class="mb-6">
           <textarea v-model="quoteText" placeholder="Zitat hier eingeben"
@@ -108,19 +112,30 @@
           </div>
         </template>
         <template v-else>
-          <h3 class="text-lg font-semibold mb-4">Zitat posten?</h3>
-          <p class="text-sm text-gray-600 mb-6">Sind Sie sicher, dass Sie das Zitat posten möchten?</p>
-          <div class="flex justify-end">
-            <button @click="closeConfModal"
-              class="bg-gray-300 px-4 py-2  rounded-lg hover:bg-gray-400 mr-2 transition duration-200">
-              Abbrechen
-            </button>
-            <button @click="submitQuote"
-              class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-200">
-              Ja, posten
-            </button>
-          </div>
-        </template>
+  <h3 class="text-lg font-semibold mb-4 flex items-center">
+    Zitat posten? 
+    <span class="ml-2 relative group">
+      <img src="../public/img/info.png" alt="Info Icon" class="w-5 h-5 cursor-pointer">
+      <span
+        class="absolute left-1/2 transform -translate-x-1/2 mt-2 w-48 bg-gray-800 text-white text-sm rounded-lg px-4 py-2 opacity-0 group-hover:opacity-100 group-hover:scale-100 scale-0 transition-all duration-200">
+        Das Zitat wird hier und in dem Slack-Channel, 'Zitatesammlung' gepostet.
+      </span>
+    </span>
+  </h3>
+  <p class="text-sm text-gray-600 mb-6">Sind Sie sicher, dass Sie das Zitat posten möchten?</p>
+  <div class="flex justify-end">
+    <button @click="closeConfModal"
+      class="bg-gray-300 px-4 py-2 rounded-lg hover:bg-gray-400 mr-2 transition duration-200">
+      Abbrechen
+    </button>
+    <button @click="submitQuote"
+      class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-200">
+      Ja, posten
+    </button>
+  </div>
+</template>
+
+
       </div>
     </div>
   </div>

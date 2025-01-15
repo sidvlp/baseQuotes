@@ -1,7 +1,7 @@
 <template>
     <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
         <div class="bg-white rounded-lg p-6 w-96">
-            <h2 class="text-xl font-bold mb-4">Verlinke die beteiligten Personen</h2>
+            <h2 class="text-xl font-bold mb-4">Beteiligten Personen angeben</h2>
             <div class="grid grid-cols-2 gap-2 mb-4">
                 <button v-for="user in users" @click="toggleUser(user)" :class="[
                     'px-4 py-2 rounded-lg border text-sm',

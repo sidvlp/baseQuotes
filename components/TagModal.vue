@@ -47,6 +47,9 @@
     'Freundlich',
     'Kreativ',
     'Projektbezogen',
+    'Studierende',
+    'Ernsthaft',
+    'Provokativ'
   ]);
   
   const selectedTags = ref<string[]>([]);

@@ -6,6 +6,21 @@ interface SlackResponse {
 
 
 export class SlackService implements MessengerInterface {
+    async getProfilePicture(userEmail: string): Promise<string | null> {
+        try {
+            const data = await $fetch<{ profileImageUrl: string }>('http://localhost:3001/getProfileImage', {
+                method: 'POST',
+                body: { email: userEmail },
+            });
+            return data.profileImageUrl || null; 
+        } catch (error) {
+            console.log("Fehler beim Abrufen des Profilbilds: ", error);
+            return null;
+        }
+    }
+    
+
+
     async sendQuote(quote: Quote): Promise<SlackResponse> {
        /*  console.log("Zitat im Slack Service", quote);
         console.log("ins:", quote[0].quote); */

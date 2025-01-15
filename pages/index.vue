@@ -13,7 +13,7 @@
         <img
           src="../public/img/basecom.png"
           alt="basecom Logo"
-          class="w-full lg:w-96 h-auto object-cover rounded-lg shadow-lg"
+          class="w-full lg:w-96 h-auto object-cover rounded-lg "
         />
       </div>
 

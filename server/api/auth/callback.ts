@@ -1,14 +1,12 @@
-import { defineEventHandler, sendError, sendRedirect } from 'h3'
-import { useCookie } from 'nuxt/app';
-import { useRouter } from 'vue-router';
-
+import { defineEventHandler, sendRedirect } from 'h3'
+import { QuoteController } from '~/server/QuoteController';
+const controller: QuoteController = new QuoteController();
 export default defineEventHandler(async (event) => {
   const query = getQuery(event);
   const { code } = query;
 
-
   try {
-    const data = await $fetch<{ access_token: string, refresh_token: string }>(`${process.env.DOMAIN}/token`, {
+    const data = await $fetch<{ access_token: string}>(`${process.env.DOMAIN}/token`, {
       method: 'POST',
       headers: {
         'Accept': 'application/json',
@@ -25,24 +23,8 @@ export default defineEventHandler(async (event) => {
     //     console.log(data);
 
     const at = data.access_token;
-    const rt = data.refresh_token;
-    //       console.log(at);
-   /*  const response = await $fetch<{ username: string }>(`${process.env.DOMAIN}/introspect`, {
-      method: 'POST',
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/x-www-form-urlencoded',
-      },
-      body: new URLSearchParams({
-        token: `${at}`,
-        token_type_hint: 'access_token',
-        client_id: `${process.env.CLIENT_ID}`,
-        client_secret: `${process.env.CLIENT_SECRET}`,
-      }),
-    });
+   // const rt = data.refresh_token;
 
-    //    console.log('Introspect:',response);
-    const username = response.username; */
 
     const userinfo = await $fetch<{ email: string, given_name: string, family_name: string }>(`${process.env.DOMAIN}/userinfo`, {
       method: 'GET',
@@ -55,8 +37,8 @@ export default defineEventHandler(async (event) => {
     //    console.log("Username:", username);
     //     console.log("Userinfo:", userinfo);
     //  console.log("given_name:", userinfo.given_name)
- 
-   
+
+
     let imageURL = null;
 
     try {
@@ -67,8 +49,8 @@ export default defineEventHandler(async (event) => {
       imageURL = profileResponse?.profileImageUrl || null;
     } catch (error) {
       console.log("Fehler beim Abrufen des Profilbilds: ", error);
-      imageURL = null; 
-      
+      imageURL = null;
+
     }
     const userData = {
       email: userinfo.email,
@@ -115,13 +97,6 @@ export default defineEventHandler(async (event) => {
     console.log("Error beim Token-Exchange: ", error);
   }
 
-
-  /*   const tokenData = await response.json();
-    
-    if (!response.ok) {
-        console.error('Error response:', tokenData); // Log the error response
-        throw new Error('Error fetching the access token');
-    } */
 });
 
 

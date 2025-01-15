@@ -6,8 +6,6 @@ const supabaseUrl = process.env.SUPABASE_URL as string;
 const supabaseKey = process.env.SUPABASE_KEY as string;
 const supabaseClient = createClient(supabaseUrl, supabaseKey);
 
-
-
 export class SupabaseService implements DatabaseInterface {
     async updateQuote(quote: Quote): Promise<boolean> {
         console.log("qu:", quote.quotes_users);
@@ -292,73 +290,130 @@ const sortOrder = 'desc';
 
     async dislikeQuote(quoteId: number, userId: number): Promise<boolean> {
         try {
-            const { data, error } = await supabaseClient
+            // Prüfen, ob das Paar existiert
+            const { data: existingPair, error: checkError } = await supabaseClient
+                .from('quotes_likes')
+                .select('id')
+                .eq('quote_id', quoteId)
+                .eq('user_id', userId)
+                .single(); // Wir erwarten maximal einen Eintrag
+    
+            if (checkError && checkError.code !== 'PGRST116') { // 'PGRST116' bedeutet: kein Eintrag gefunden
+                console.error('Error checking existing pair for dislike:', checkError);
+                return false;
+            }
+    
+            if (!existingPair) {
+                console.log('Pair does not exist, skipping dislike.');
+                return true; // Kein Fehler, da es nichts zu entfernen gibt
+            }
+    
+            // Löschen des Eintrags
+            const { error: deleteError } = await supabaseClient
                 .from('quotes_likes')
                 .delete()
                 .eq('quote_id', quoteId)
                 .eq('user_id', userId);
+    
+            if (deleteError) {
+                console.error('Error deleting pair from quotes_likes:', deleteError);
+                return false;
+            }
+    
+            // Likes-Wert abrufen
+            const { data, error: fetchError } = await supabaseClient
+                .from('quotes')
+                .select('likes')
+                .eq('id', quoteId)
+                .single();
+    
+            if (fetchError) {
+                console.error('Error fetching the quote:', fetchError);
+                return false;
+            }
+    
+            const newLikes = Math.max((data.likes || 0) - 1, 0);
+    
+            const { error: updateError } = await supabaseClient
+                .from('quotes')
+                .update({ likes: newLikes })
+                .eq('id', quoteId);
+    
+            if (updateError) {
+                console.error('Error disliking the quote:', updateError);
+                return false;
+            }
+    
+            return true;
         } catch (error) {
-            console.log("Error beim Disliken:", error);
-        }
-
-        const { data, error: fetchError } = await supabaseClient
-            .from('quotes')
-            .select('likes')
-            .eq('id', quoteId)
-            .single();
-
-        if (fetchError) {
-            console.error('Error fetching the quote:', fetchError);
+            console.error('Unexpected error in dislikeQuote:', error);
             return false;
         }
-
-        const newLikes = (data.likes || 0) - 1;
-
-        const { error } = await supabaseClient
-            .from('quotes')
-            .update({ likes: newLikes })
-            .eq('id', quoteId);
-        if (error) {
-            console.error('Error disliking the quote:', error);
-            return false;
-        }
-
-        return true;
     }
+    
 
     async likeQuote(quoteId: number, userId: number): Promise<boolean> {
-
         try {
-             await supabaseClient.from('quotes_likes').insert({ quote_id: quoteId, user_id: userId });
+            // Prüfen, ob das Paar bereits existiert
+            const { data: existingPair, error: checkError } = await supabaseClient
+                .from('quotes_likes')
+                .select('id')
+                .eq('quote_id', quoteId)
+                .eq('user_id', userId)
+                .single(); // Wir erwarten maximal einen Eintrag
+    
+            if (checkError && checkError.code !== 'PGRST116') { // 'PGRST116' bedeutet: kein Eintrag gefunden
+                console.error('Error checking existing pair:', checkError);
+                return false;
+            }
+    
+            if (existingPair) {
+                console.log('Pair already exists, skipping insert.');
+                return true; // Kein Fehler, da das Paar bereits existiert
+            }
+    
+            // Das Paar existiert noch nicht, also Einfügen
+            const { error: insertError } = await supabaseClient
+                .from('quotes_likes')
+                .insert({ quote_id: quoteId, user_id: userId });
+    
+            if (insertError) {
+                console.error('Error inserting pair into quotes_likes:', insertError);
+                return false;
+            }
+    
+            // Likes-Wert abrufen
+            const { data, error: fetchError } = await supabaseClient
+                .from('quotes')
+                .select('likes')
+                .eq('id', quoteId)
+                .single();
+    
+            if (fetchError) {
+                console.error('Error fetching the quote:', fetchError);
+                return false;
+            }
+    
+            const newLikes = (data.likes || 0) + 1;
+    
+            // Likes-Wert aktualisieren
+            const { error: updateError } = await supabaseClient
+                .from('quotes')
+                .update({ likes: newLikes })
+                .eq('id', quoteId);
+    
+            if (updateError) {
+                console.error('Error liking the quote:', updateError);
+                return false;
+            }
+    
+            return true;
         } catch (error) {
-            console.log("Error bei Likes_quotes:", error);
-        }
-
-
-        const { data, error: fetchError } = await supabaseClient
-            .from('quotes')
-            .select('likes')
-            .eq('id', quoteId)
-            .single();
-
-        if (fetchError) {
-            console.error('Error fetching the quote:', fetchError);
+            console.error('Unexpected error in likeQuote:', error);
             return false;
         }
-
-        const newLikes = (data.likes || 0) + 1;
-
-        const { error } = await supabaseClient
-            .from('quotes')
-            .update({ likes: newLikes })
-            .eq('id', quoteId);
-        if (error) {
-            console.error('Error liking the quote:', error);
-            return false;
-        }
-
-        return true;
     }
+    
 
 
     async getCommentsById(id: number): Promise<Comment[] | null> {
