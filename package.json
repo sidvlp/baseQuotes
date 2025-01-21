@@ -16,6 +16,7 @@
     "flowbite": "^2.5.2",
     "node-cron": "^3.0.3",
     "nuxt": "^3.13.2",
+    "nuxt-emoji-picker": "^1.1.0",
     "ohmyfetch": "^0.4.21",
     "pinia": "^2.3.0",
     "pinia-plugin-persistedstate": "^4.1.3",

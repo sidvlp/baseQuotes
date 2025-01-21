@@ -9,9 +9,9 @@
               <input type="search" id="default-search" v-model="searchQuery"
                 class="block w-full p-4 text-gray-900 border border-gray-300 rounded-lg bg-white-300 dark:placeholder-gray-400 text-black-100"
                 placeholder="Starte die Suche..." />
-       <!--       <div class="absolute inset-y-0 right-0 flex items-center pr-5 pointer-events-none">
+             <div class="absolute inset-y-0 right-0 flex items-center pr-5 pointer-events-none">
                 <img src="../public/img/search.png" alt="search" class="h-6" />
-              </div>-->
+              </div>
             </div>
 
 

@@ -14,6 +14,7 @@
                 {{ new Date(quote.created_at).toLocaleString('de-DE', {
                   month: 'long',
                   day: 'numeric',
+                  year: 'numeric',
                   hour: '2-digit',
                   minute: '2-digit',
                 }) }}
@@ -58,7 +59,7 @@
 
 
         <div class="mt-4 p-4 font-serif text-lg italic text-black">
-          <p>{{ quote.quote }}</p>
+          <p>"{{ quote.quote }}"</p>
         </div>
 
         <div v-if="quote.tags && quote.tags.length" class="mt-2 ml-3 flex flex-wrap gap-2">
@@ -109,6 +110,7 @@
               <span class="text-black">{{ quote.likes || 0 }}</span>
             </button>
           </div>
+        
 
           <button @click="showComments(quote.id)"
             :class="['ml-2 w-16 px-4 py-2 rounded-xl hover:bg-blue-300 flex items-center justify-center', expandedComments.has(quote.id) ? 'bg-blue-200 shadow-lg text-white' : ' text-gray-700']">
@@ -118,6 +120,7 @@
         </div>
 
         <div v-if="expandedComments.has(quote.id)" class="mt-6">
+          
           <ul class="space-y-2">
             <li v-for="comment in quote.comments" class="p-2 rounded-lg bg-gray-50">
               <div class="flex items-center">
@@ -140,16 +143,42 @@
               </div>
             </li>
           </ul>
-          <div v-if="!isQuoteOfTheMonth">
-            <div class="mt-4">
-              <textarea v-model="newComment[quote.id]" placeholder="Schreibe einen Kommentar..."
-                class="w-full border p-2 rounded-lg mb-2"></textarea>
-              <button @click="submitComment(quote.id)"
-                class="bg-blue-600 shadow-md text-white px-4 py-2 rounded-2xl hover:bg-blue-600">Kommentar
-                hinzufügen</button>
-            </div>
-          </div>
-        </div>
+    <div v-if="isEmojiPickerOpen" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <NuxtEmojiPicker
+      :hide-search="false"
+      theme="light"
+      @select="onSelectEmoji"
+    />
+  </div>
+
+  <div v-if="!isQuoteOfTheMonth">
+    <div class="flex items-center mt-4 border rounded-lg p-2 shadow-sm bg-gray-50 focus-within:ring-2 focus-within:ring-blue-500">
+  <button
+    type="button"
+    @click="openEmojiPicker"
+    class="p-2 rounded-full hover:bg-gray-200">
+    <img src="../public/img/emojiadd.png" alt="Emoji Picker" class="h-6 w-6" />
+  </button>
+  
+  <div class="h-6 w-px bg-gray-300 mx-3"></div>
+  
+  <textarea
+    v-model="newComment[quote.id]"
+    placeholder="Schreibe einen Kommentar..."
+    class="flex-1 border-none bg-transparent focus:outline-none focus:ring-0"
+  ></textarea>
+</div>
+
+<div class="mt-2 flex">
+  <button
+    @click="submitComment(quote.id)"
+    class=" text-white px-4 py-2 rounded-2xl hover:bg-blue-700 bg-primaryBlue shadow-md">
+    Kommentar hinzufügen
+  </button>
+</div>
+
+</div>
+</div>
     
       </div>
     </div>
@@ -176,6 +205,19 @@ const newComment = ref<Record<number, string>>({});
 const userStore = useUserStore()
 const quotesStore = useQuotesStore();
 const commentsStore = useCommentsStore();
+const isEmojiPickerOpen = ref(false);
+
+const openEmojiPicker = () => {
+  isEmojiPickerOpen.value = true;
+};
+
+const onSelectEmoji = (emoji) => {
+  console.log(emoji);
+  const comment = newComment.value[quote.id] || '';
+  newComment.value[quote.id] = comment + emoji?.i;
+  
+  isEmojiPickerOpen.value = false;
+};
 
 
 const openEditModal = () => {

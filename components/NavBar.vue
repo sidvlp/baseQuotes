@@ -42,7 +42,7 @@
 
       <div class="flex rtl:space-x-reverse">
         <button @click="navigateToCreateQuote" type="button"
-          :class="['block', 'text-xl', isActive('/createQuote') ? 'text-sm px-4 py-2 text-center rounded-lg text-white bg-blue-900':'text-white bg-blue-c hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg  text-sm px-4 py-2 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800']">
+          :class="['block', 'text-xl', isActive('/createQuote') ? 'text-sm px-4 py-2 text-center rounded-lg text-white bg-blue-900':'text-white bg-blue-c hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg  text-sm px-4 py-2 text-center dark:bg-primaryBlue dark:hover:bg-blue-700 dark:focus:ring-blue-800']">
           Zitat anlegen
         </button>
         <div class="relative ml-4" ref="dropdownRef">
