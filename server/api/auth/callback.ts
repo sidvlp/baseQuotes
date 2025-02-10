@@ -6,7 +6,7 @@ export default defineEventHandler(async (event) => {
   const { code } = query;
 
   try {
-    const data = await $fetch<{ access_token: string}>(`${process.env.DOMAIN}/token`, {
+    const data = await $fetch<{ access_token: string }>(`${process.env.DOMAIN}/token`, {
       method: 'POST',
       headers: {
         'Accept': 'application/json',
@@ -20,11 +20,8 @@ export default defineEventHandler(async (event) => {
         code: `${code}`
       }),
     });
-    //     console.log(data);
 
     const at = data.access_token;
-   // const rt = data.refresh_token;
-
 
     const userinfo = await $fetch<{ email: string, given_name: string, family_name: string }>(`${process.env.DOMAIN}/userinfo`, {
       method: 'GET',
@@ -33,11 +30,6 @@ export default defineEventHandler(async (event) => {
         'Authorization': `Bearer ${at}`,
       },
     });
-
-    //    console.log("Username:", username);
-    //     console.log("Userinfo:", userinfo);
-    //  console.log("given_name:", userinfo.given_name)
-
 
     let imageURL = null;
 
@@ -83,16 +75,10 @@ export default defineEventHandler(async (event) => {
         path: '/',
       });
 
-      //  setCookie(event, 'user_id', String(user?.id), { httpOnly: true, secure: true })
       return sendRedirect(event, '/');
     } catch (error) {
       console.log("Error beim User callback: ", error);
     }
-
-
-
-
-
   } catch (error) {
     console.log("Error beim Token-Exchange: ", error);
   }

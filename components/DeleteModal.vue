@@ -14,7 +14,7 @@
         </template>
         <template v-else>
           <h3 class="text-lg font-semibold mb-4">Zitat löschen?</h3>
-          <p class="text-sm text-gray-600 mb-6">Sind Sie sicher, dass Sie das Zitat löschen möchten?</p>
+          <p class="text-sm text-gray-600 mb-6">Bist du sicher, dass du das Zitat löschen möchtest?</p>
           <div class="flex justify-end">
             <button @click="closeModal"
               class="bg-blue-500 px-6 py-3 rounded-lg text-white hover:bg-blue-600 mr-2 transition duration-200">

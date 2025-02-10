@@ -1,9 +1,9 @@
 import { useUserStore } from '~/stores/user';
 
 export default defineNuxtRouteMiddleware(async (to, from) => {
-  const nuxtApp = useNuxtApp(); 
-  const pinia = nuxtApp.$pinia; 
-  const userStore = useUserStore(pinia); 
+  const nuxtApp = useNuxtApp();
+  const pinia = nuxtApp.$pinia;
+  const userStore = useUserStore(pinia);
 
   if (!userStore.user) {
     const userCookie = useCookie('user_data');
@@ -21,9 +21,9 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
       } catch (error) {
         console.error('Fehler beim Laden des Benutzers:', error);
       }
-      
-    } 
-      return navigateTo('/login');
-    
+
+    }
+    return navigateTo('/login');
+
   }
 });

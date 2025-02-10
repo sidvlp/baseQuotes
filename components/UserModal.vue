@@ -37,9 +37,7 @@ const { preSelectedUsers } = defineProps<{ preSelectedUsers?: User[] }>();
 
 onMounted(() => {
 if(preSelectedUsers){
-    console.log("pres", preSelectedUsers);
  selectedUsers.value = preSelectedUsers.map(pre => toRaw(pre.users || pre));
-  //console.log("Updated selectedUsers:", selectedUsers.value);
 }
  
 });
@@ -47,10 +45,8 @@ if(preSelectedUsers){
 const toggleUser = (user: User) => {
     const userIndex = selectedUsers.value.findIndex(selected => selected.id === user.id);
     if (userIndex !== -1) {
-        // Wenn der Benutzer bereits ausgewählt ist, entfernen wir ihn
         selectedUsers.value.splice(userIndex, 1);
     } else {
-        // Wenn der Benutzer noch nicht ausgewählt ist, fügen wir ihn hinzu
         selectedUsers.value.push(user);
     }
 };

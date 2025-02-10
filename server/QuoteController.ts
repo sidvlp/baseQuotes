@@ -6,9 +6,7 @@ const client: MessengerInterface = new SlackService();
 
 export class QuoteController {
 
-
-  //Quotes
-  async getQuoteOfTheMonth(year: string, month : string): Promise<Quote | null> {
+  async getQuoteOfTheMonth(year: string, month: string): Promise<Quote | null> {
     return await database.getQutoteOfTheMonth(year, month);
   }
 
@@ -25,24 +23,20 @@ export class QuoteController {
   }
 
   async saveQuote(quoteData: QuoteData): Promise<boolean> {
-   // console.log("Quote im Controller", quoteData);
     const insertedQuote = await database.saveQuote(quoteData)
-    if(insertedQuote){
-   /*    console.log(insertedQuote);
-      console.log("ins:", insertedQuote.quote); */
+    if (insertedQuote) {
       await client.sendQuote(insertedQuote);
       return true;
     }
-    
-    // console.log("Response im COntroller", response);
-
-    //quote.slack_id = slack_ts;
-    //  console.log("Quote - Slack Id", quote.slack_id);
     return false;
   }
 
   async getBusinessUnits(): Promise<BusinessUnit[] | null> {
     return database.getBusinessUnits();
+  }
+
+  async getTags(): Promise<Tag[] | null> {
+    return database.getTags();
   }
 
   async deleteQuote(quoteId: number): Promise<boolean> {
@@ -51,10 +45,6 @@ export class QuoteController {
   }
 
   async likeQuote(quoteId: number, userId: number): Promise<boolean> {
-    // await client.sendLike()
-    //   const quote = await database.getQuoteBySlackId(slack_id);
-    //   console.log("Quote by slack_id", quote);
-
     return await database.likeQuote(quoteId, userId);
   }
 
@@ -62,29 +52,21 @@ export class QuoteController {
     return await database.dislikeQuote(quoteId, userId);
   }
 
-  async updateQuote(quote : Quote): Promise<boolean> {
-    console.log("Quote im controller", quote)
+  async updateQuote(quote: Quote): Promise<boolean> {
     return await database.updateQuote(quote);
-  
+
   }
 
-  //Comments
   async getCommentsById(id: number): Promise<Comment[] | null> {
     return await database.getCommentsById(id);
   }
 
   async saveComment(quoteId: number, comment: string, userId: number): Promise<boolean> {
-    //  console.log('Kommentar im Controller:', comment);
-    //  const quote = await database.getQuoteBySlackId(slack_id);
-    //  console.log("Quote by id", quote);
-
     return await database.saveComment(quoteId, comment, userId);
 
   }
 
-  //User
-  async fetchUser(email: string, vorname: string, nachname: string, imageURL : string): Promise<User | null> {
-    //   console.log("Test");
+  async fetchUser(email: string, vorname: string, nachname: string, imageURL: string): Promise<User | null> {
     return await database.fetchUser(email, vorname, nachname, imageURL);
   }
 
@@ -92,15 +74,13 @@ export class QuoteController {
     return await database.getUserById(id);
   }
 
-  async getAllUsers(): Promise<User[] | null>{
-   
+  async getAllUsers(): Promise<User[] | null> {
     return await database.getAllUsers();
   }
 
-  async getProfileUrl(userEmail: string): Promise<string | null>{
+  async getProfileUrl(userEmail: string): Promise<string | null> {
     return await client.getProfilePicture(userEmail);
   }
 
-  
 }
 

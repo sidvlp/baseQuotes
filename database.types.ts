@@ -310,6 +310,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      increment_likes: {
+        Args: {
+          quote_id: number
+        }
+        Returns: undefined
+      }
       send_post_request: {
         Args: Record<PropertyKey, never>
         Returns: undefined

@@ -7,7 +7,6 @@ export const useQuotesStore = () => {
   const allQuotesOfTheMonth = ref<QuoteOfTheMonth[] | null>([]);
   const userQuotes = useState<Quote[] | null>();
   const userStore = useUserStore();
-  //const comments = useState<Comment[]>();
 
   const loadQuotes = async () => {
 

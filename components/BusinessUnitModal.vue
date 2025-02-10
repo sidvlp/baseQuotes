@@ -25,7 +25,8 @@
 </template>
 
 <script setup lang="ts">
-const metadata = useMetadataStore();
+
+const metadata = useMetadata();
 
 const emit = defineEmits(['close', 'confirm']);
 const selectedBusinessUnits = ref<BusinessUnit[]>([]);
