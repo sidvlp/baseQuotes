@@ -62,10 +62,10 @@
           <p>"{{ quote.quote }}"</p>
         </div>
 
-        <div v-if="quote.tags && quote.tags.length" class="mt-2 ml-3 flex flex-wrap gap-2">
+        <div v-if="quote.quotes_tags && quote.quotes_tags.length" class="mt-2 ml-3 flex flex-wrap gap-2">
           <span v-for="tag in quote.quotes_tags" :key="tag"
             class="bg-gray-200 text-gray-700 text-sm px-3 py-1 rounded-full dark:bg-gray-600 dark:text-gray-300">
-            {{ tag.tags.name }}
+            {{ `${tag.tags.name}` }}
           </span>
         </div>
 

@@ -20,8 +20,7 @@ const redirectToOkta = () => {
     `redirect_uri=${redirectUri}&` +
     `scope=${scope}&` +
     `response_type=code&` +
-    `state=${state}&` +
-    'prompt=login';
+    `state=${state}`;
 
   window.location.href = authUrl;
 };

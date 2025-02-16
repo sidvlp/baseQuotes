@@ -38,8 +38,8 @@
           </button>
         </div>
         <div class="flex flex-wrap gap-2 mt-2">
-          <span v-for="tag in quote.tags" class="bg-gray-600 dark:text-gray-300 px-3 py-1 rounded-full text-sm">
-            {{ tag }}
+          <span v-for="tag in quote.quotes_tags" class="bg-gray-600 dark:text-gray-300 px-3 py-1 rounded-full text-sm">
+            {{ tag.tags.name }}
             <button type="button" @click="removeTag(tag)" class="ml-2 text-white hover:text-red-400">
               &times;
             </button>
@@ -104,10 +104,12 @@ const emit = defineEmits(['close', 'confirm']);
 const quoteStore = useQuotesStore();
 const quoteText = ref(quote.quote);
 const { openModal, isModalActive, closeModal } = useModal();
+console.log(quote);
 
-
-const removeTag = (tag: string) => {
-  quote.tags = quote.tags.filter((t: string) => t !== tag);
+const removeTag = (tag: Tag) => {
+  quote.quotes_tags = quote.quotes_tags.filter(
+    (t: { id: number }) => t.id !== tag.id
+  );
 };
 
 const removeUser = (user: User) => {
@@ -136,9 +138,15 @@ const closeEditModal = () => {
   emit('close');
 }
 
-const confirmTags = (selectedTags: string[]) => {
-  quote.tags = selectedTags;
-  closeModal();
+const confirmTags = (tags: Tag[]) => {
+  const formatedTags = tags.map(tags => ({
+    id: null,
+    tag_id: tags.id,
+    quote_id: quote.id,
+    tags: tags,
+  }));
+
+  quote.quotes_tags = formatedTags;
 };
 
 

@@ -71,7 +71,6 @@ export type Database = {
           isQuoteOfTheMonth: boolean
           likes: number | null
           quote: string | null
-          tags: string[] | null
           userId: number | null
         }
         Insert: {
@@ -80,7 +79,6 @@ export type Database = {
           isQuoteOfTheMonth?: boolean
           likes?: number | null
           quote?: string | null
-          tags?: string[] | null
           userId?: number | null
         }
         Update: {
@@ -89,7 +87,6 @@ export type Database = {
           isQuoteOfTheMonth?: boolean
           likes?: number | null
           quote?: string | null
-          tags?: string[] | null
           userId?: number | null
         }
         Relationships: [

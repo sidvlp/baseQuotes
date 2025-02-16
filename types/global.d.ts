@@ -21,7 +21,8 @@ declare global {
         tags: Tag[],
         users: User[],
         departments: BusinessUnit[],
-        emails: string[] | null
+        emails: string[] | null,
+        userEmail: string | null
     }
 
     type UpdatedQuoteData = {

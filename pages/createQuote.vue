@@ -172,7 +172,8 @@ const submitQuote = async () => {
       tags: selectedItems.tags,
       users: selectedItems.users,
       departments: selectedItems.businessUnits,
-      emails: null
+      emails: null,
+      userEmail: null
     };
     quotesStore.postQuote(quote);
     postSuccess.value = true;

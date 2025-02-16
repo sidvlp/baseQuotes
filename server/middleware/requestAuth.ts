@@ -4,7 +4,7 @@ export default defineEventHandler(async (event) => {
   const headers = getRequestHeaders(event);
   console.log(path);
 
-  if (!path || !path.startsWith('/api/quotes')) {
+  if (!path || !path.startsWith('/api/quotes') || !path.startsWith('/api/tags') || !path.startsWith('/api/users') || !path.startsWith('/api/comments') || !path.startsWith('/api/businessUnits')) {
     return;
   }
 

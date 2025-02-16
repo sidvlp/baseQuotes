@@ -126,7 +126,7 @@ export const useQuotesStore = () => {
 
  
   const postQuote = async(quote : QuoteData) => {
-  //  console.log("quote im Store:", quote);
+   console.log("quote im Store:", quote);
     try {
       await $api('/api/quotes/', {
         method: 'POST',
