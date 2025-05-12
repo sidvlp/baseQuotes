@@ -22,7 +22,7 @@ export default defineEventHandler(async (event) => {
     });
 
     const at = data.access_token;
-
+console.log(at);
     const userinfo = await $fetch<{ email: string, given_name: string, family_name: string }>(`${process.env.DOMAIN}/userinfo`, {
       method: 'GET',
       headers: {
@@ -57,7 +57,7 @@ export default defineEventHandler(async (event) => {
       });
       console.log(userData)
 
-      // console.log("User in callback:", user);
+       console.log("User in callback:", user);
 
       setCookie(event, 'user_data', String(user?.id), {
         httpOnly: false,

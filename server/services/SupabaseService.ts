@@ -2,18 +2,18 @@ import { createClient } from '@supabase/supabase-js'
 
 const supabaseUrl = process.env.SUPABASE_URL as string;
 const supabaseKey = process.env.SUPABASE_KEY as string;
-const supabaseClient = createClient(supabaseUrl, supabaseKey);
+const supabaseClient = createClient(supabaseUrl, supabaseKey, {db: {schema: "bachelor_basequotes_sid_wannink"} });
 
 export class SupabaseService implements DatabaseInterface {
 
     async updateQuote(quote: Quote): Promise<boolean> {
-    
+
         const tables = [
             { name: 'quotes_users', key: 'user_id', data: quote.quotes_users },
             { name: 'quotes_tags', key: 'tag_id', data: quote.quotes_tags },
             { name: 'quotes_bus', key: 'bu_id', data: quote.quotes_bus }
         ];
-    
+
         for (const table of tables) {
             if (table.data.length === 0) {
                 const { error } = await supabaseClient.from(table.name).delete().eq('quote_id', quote.id);
@@ -27,10 +27,10 @@ export class SupabaseService implements DatabaseInterface {
                     console.error(`Fehler beim Abrufen der Einträge von ${table.name}:`, existingEntries.error);
                     return false;
                 }
-    
+
                 const existingIds = new Set(existingEntries.data.map((entry: any) => entry[table.key]));
                 const currentIds = new Set(table.data.map((item: any) => item[table.key]));
-    
+
                 for (const item of table.data) {
                     if (!existingIds.has(item[table.key])) {
                         const { error } = await supabaseClient.from(table.name).insert([
@@ -42,7 +42,7 @@ export class SupabaseService implements DatabaseInterface {
                         }
                     }
                 }
-    
+
                 for (const id of existingIds) {
                     if (!currentIds.has(id)) {
                         const { error } = await supabaseClient.from(table.name).delete().eq('quote_id', quote.id).eq(table.key, id);
@@ -54,10 +54,10 @@ export class SupabaseService implements DatabaseInterface {
                 }
             }
         }
-    
+
         return true;
     }
-    
+
 
     async getBusinessUnits(): Promise<BusinessUnit[] | null> {
         const { data, error } = await supabaseClient.from('business_units').select('*');
@@ -96,15 +96,18 @@ export class SupabaseService implements DatabaseInterface {
 
 
     async fetchUser(email: string, vorname: string, nachname: string, imageURL: string): Promise<User | null> {
+        console.log("email in sb service:", email);
         const { data, error } = await supabaseClient.from('users').select().eq('email', email).single();
-
+        console.log("kek", error);
         if (error) {
             //Kann man in einer Anfrage lösen (direkt mit insert (Email auf unique stellen))
             const { error } = await supabaseClient.from('users').insert({ email: email, vorname: vorname, nachname: nachname, profile_image: imageURL });
             const { data } = await supabaseClient.from('users').select().eq('email', email).single();
+            console.log("user in sb service: ", data);
             if (error) {
                 return null;
             }
+
             return data;
         }
         return data;
@@ -189,9 +192,10 @@ export class SupabaseService implements DatabaseInterface {
     }
 
     async saveQuote(quoteData: QuoteData): Promise<Quote | null> {
+        console.log("Quote im sb service", quoteData);
         let userId = quoteData.userId;
-        if(!userId){
-            const {data: user} = await supabaseClient.from('users').select('id').eq('email', quoteData.userEmail);
+        if (!userId) {
+            const { data: user } = await supabaseClient.from('users').select('id').eq('email', quoteData.userEmail);
             userId = user?.[0].id;
         }
 
@@ -235,46 +239,89 @@ export class SupabaseService implements DatabaseInterface {
 
         }
 
-        if (quoteData.tags) {
-            const quoteTagLinks = quoteData.tags.map((tag) => ({
-                quote_id: quote.id,
-                tag_id: tag.id
-            }));
-            const { error: linkError } = await supabaseClient.from('quotes_tags').insert(quoteTagLinks);
-            if (linkError) {
-                console.log("Error beim Linken:", linkError);
+        if (quoteData.tags?.length) {
+            const hasTagIds = quoteData.tags.every(tag => typeof tag === "object" && "id" in tag);
+
+            if (hasTagIds) {
+                const quoteTagLinks = quoteData.tags.map(tag => ({
+                    quote_id: quote.id,
+                    tag_id: tag.id,
+                }));
+
+                const { error } = await supabaseClient.from('quotes_tags').insert(quoteTagLinks);
+                if (error) {
+                    console.log("Error beim Tag Linken:", error);
+                }
+            } else {
+                const allTags = await this.getTags();
+
+                const selectedTags = allTags?.filter(tag => tag.name && quoteData.tags.includes(tag.name));
+
+                if (selectedTags?.length) {
+                    const quoteTagLinks = selectedTags.map(tag => ({
+                        quote_id: quote.id,
+                        tag_id: tag.id,
+                    }));
+
+                    const { error } = await supabaseClient.from('quotes_tags').insert(quoteTagLinks);
+                    if (error) {
+                        console.log("Error beim Tag Linken:", error);
+                    }
+                } else {
+                    console.log("Keine passenden Tags gefunden!");
+                }
             }
         }
 
+        if (quoteData.departments?.length) {
+            const hasDepartmentIds = quoteData.departments.every(d => typeof d === "object" && "id" in d);
 
-        const quoteBusinessUnitLink = quoteData.departments.map((departments) => ({
-            quote_id: quote.id,
-            bu_id: departments.id,
-        }));
+            if (hasDepartmentIds) {
+                const quoteBusLinks = quoteData.departments.map(bu => ({
+                    quote_id: quote.id,
+                    bu_id: bu.id,
+                }));
 
-        const { error } = await supabaseClient.from('quotes_bus').insert(quoteBusinessUnitLink);
-        if (error) {
-            console.log("Error beim BU Linken:", error);
+                const { error } = await supabaseClient.from('quotes_bus').insert(quoteBusLinks);
+                if (error) {
+                    console.log("Error beim Bu Linken:", error);
+                }
+            } else {
+                const allBus = await this.getBusinessUnits();
+
+                const selectedBus = allBus?.filter(d => d.name && quoteData.departments.includes(d.name));
+
+                if (selectedBus?.length) {
+                    const quoteBusLinks = selectedBus.map(d => ({
+                        quote_id: quote.id,
+                        bu_id: d.id,
+                    }));
+
+                    const { error } = await supabaseClient.from('quotes_bus').insert(quoteBusLinks);
+                    if (error) {
+                        console.log("Error beim BU Linken:", error);
+                    }
+                } else {
+                    console.log("Keine passenden BU gefunden!");
+                }
+            }
         }
 
         const { data: insertedQuote } = await supabaseClient.from('quotes').select('*, users(*),quotes_bus(*, business_units(*)), quotes_tags(*, tags(*)), quotes_users(*, users(*))').eq('id', quote.id) as { data: Quote | null };
         console.log("Zitat:", insertedQuote);
-        if (error) {
-            console.log("Error beim Speichern des Zitats in SB:", error);
-            return null;
-        }
 
         return insertedQuote;
     }
 
     async getUserIdsByEmails(email: string[]): Promise<User[] | null> {
-        const { data, error } = await supabaseClient.from('users').select().eq('email', email);
+        const { data, error } = await supabaseClient.from('users').select().in('email', email);
         if (error) {
             console.log('Error beim Fetchen der UsersIDs', error);
             return null;
         }
         return data;
     }
+
 
 
     async deleteQuote(quoteId: number): Promise<boolean> {

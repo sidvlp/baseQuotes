@@ -62,7 +62,7 @@
               <div class="flex flex-wrap gap-3">
                 <div v-for="tag in selectedItems.tags" :key="tag.id"
                   class="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-300 px-4 py-2 mt-4 rounded-full text-sm flex items-center gap-2">
-                  <span>{{ tag }}</span>
+                  <span>{{ tag.name }}</span>
                   <button @click="removeItem('tags', tag)" class="text-gray-500 hover:text-red-500">
                     &times;
                   </button>
@@ -163,50 +163,61 @@ const showFilters = ref(false);
 
 const sortOrder = ref<'newest' | 'oldest'>('newest');
 
-const selectedTags = ref<string[]>([]);
-const selectedUsers = ref<User[]>([]);
-const selectedBusinessUnits = ref<BusinessUnit[]>([]);
-
-
 const filteredQuotes = computed(() => {
   let result = quotes.value || [];
 
   if (searchQuery.value) {
-    result = result.filter((quote) =>
-      quote.quote?.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
-      quote.users?.vorname.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
-      quote.users?.nachname.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
-      quote.tags?.some(
-        (tag) => tag.toLowerCase().includes(searchQuery.value.toLowerCase())
+  result = result.filter((quote) =>
+    quote.quote?.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
+    (quote.users?.vorname && quote.users?.nachname
+      ? `${quote.users.vorname} ${quote.users.nachname}`
+          .toLowerCase()
+          .includes(searchQuery.value.toLowerCase())
+      : false) ||
+    quote.quotes_tags?.some(
+      (tag) => tag.tags?.name.toLowerCase().includes(searchQuery.value.toLowerCase())
+    ) ||
+    quote.quotes_users?.some(
+      (users) =>
+        `${users.users?.vorname} ${users.users?.nachname}`
+          .toLowerCase()
+          .includes(searchQuery.value.toLowerCase())
+    ) ||
+    quote.quotes_bus?.some(
+      (bu) => bu.business_units?.name.toLowerCase().includes(searchQuery.value.toLowerCase())
+    )
+  );
+}
+
+if (selectedItems.tags.length) {
+  result = result.filter((quote) =>
+    selectedItems.tags.some(
+        (tag) =>
+          quote.quotes_tags?.some(
+            (tags) => tags.tags?.name === tag.name
+          )
       )
     );
-  }
+}
 
-  if (selectedTags.value.length) {
+  if (selectedItems.users.length) {
     result = result.filter((quote) =>
-      selectedTags.value.every((tag) => quote.tags?.includes(tag))
-    );
-  }
-
-  if (selectedUsers.value.length) {
-    result = result.filter((quote) =>
-      selectedUsers.value.some(
+    selectedItems.users.some(
         (user) =>
-          quote.quotes_users.some(
-            (users) =>
-              `${users.users?.vorname} ${users.users?.nachname}` === `${user.vorname} ${user.nachname}`
+          quote.quotes_users?.some(
+            (quoteUser) =>
+              `${quoteUser.users?.vorname} ${quoteUser.users?.nachname}` === `${user.vorname} ${user.nachname}`
           )
       )
     );
   }
 
-  if (selectedBusinessUnits.value.length) {
+  if (selectedItems.businessUnits.length) {
     result = result.filter((quote) =>
-      selectedBusinessUnits.value.some(
+    selectedItems.businessUnits.some(
         (bu) =>
-          quote.quotes_bus.some(
-            (bus: { business_units?: BusinessUnit }) =>
-              `${bus.business_units?.name}` === `${bu.name}`
+          quote.quotes_bus?.some(
+            (bus) => bus.business_units?.name === bu.name
           )
       )
     );
@@ -219,8 +230,10 @@ const filteredQuotes = computed(() => {
       return sortOrder.value === 'newest' ? dateB - dateA : dateA - dateB;
     });
   }
+
   return result;
 });
+
 
 
 const toggleFilters = () => {

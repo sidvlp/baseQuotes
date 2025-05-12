@@ -10,6 +10,6 @@ export default defineEventHandler(async event => {
    console.log("vorname", vorname);
    console.log("nachname", nachname); */
     const user = await controller.fetchUser(email, vorname, nachname, imageURL);
-  //  console.log("User aus SB:", user);
+    console.log("User aus SB:", user);
     return user;
 })

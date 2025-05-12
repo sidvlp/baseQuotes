@@ -1,10 +1,10 @@
 export default defineEventHandler(async (event) => {
 
-   const path = event.node.req.url;
+  const path = event.node.req.url;
   const headers = getRequestHeaders(event);
   console.log(path);
 
-  if (!path || !path.startsWith('/api/quotes') || !path.startsWith('/api/tags') || !path.startsWith('/api/users') || !path.startsWith('/api/comments') || !path.startsWith('/api/businessUnits')) {
+  if (!path || !path.startsWith('/api/quotes')) {
     return;
   }
 
@@ -42,7 +42,7 @@ export default defineEventHandler(async (event) => {
         statusMessage: 'Internal Server Error',
         message: 'An error occurred during token introspection.',
       });
-    } 
+    }
   }
 
 
