@@ -20,7 +20,7 @@ export default defineCronHandler(() => '0 9 1 * *', async () => {
     });
 
     try {
-      const resp = await $fetch('http:localhost:3001/quoteOfTheMonth', {
+      const resp = await $fetch('/api/slack/quoteOfTheMonth', {
         method: 'POST',
         body: { quoteOfTheMonth: quoteOfTheMonth }
       });

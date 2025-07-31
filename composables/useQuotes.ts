@@ -13,7 +13,6 @@ export const useQuotes = () => {
       const data = await $api<Quote[]>('/api/quotes/', {
         method: 'GET'
       });
-      console.log("response", data);
       if (data) {
         quotes.value = data;
       } else {

@@ -8,7 +8,7 @@ interface SlackResponse {
 export class SlackService implements MessengerInterface {
     async getProfilePicture(userEmail: string): Promise<string | null> {
         try {
-            const data = await $fetch<{ profileImageUrl: string }>('http://localhost:3001/getProfileImage', {
+            const data = await $fetch<{ profileImageUrl: string }>('/api/slack/getProfileImage', {
                 method: 'POST',
                 body: { email: userEmail },
             });
@@ -25,7 +25,7 @@ export class SlackService implements MessengerInterface {
         console.log("Zitat im Slack Service", quote);
         console.log("ins:", quote[0].quote);
         try {
-            const response = await $fetch<SlackResponse>('http://localhost:3001/postQuote', {
+            const response = await $fetch<SlackResponse>('/api/slack/postQuote', {
                 method: 'POST',
                 body: { quote: quote },
                 headers: {
